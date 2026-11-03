@@ -1,7 +1,10 @@
 import collections
 import re
 from symbol_table import Type, IntegerType, ArrayType, Symbol, SymbolTable # <-- ADICIONE ESTA LINHA
-from constants import STACK_WORDS, INITIAL_SP, DATA_SECTION_BASE
+from constants import (STACK_WORDS, INITIAL_SP, DATA_SECTION_BASE,
+                       MICROOS_DATA_WORDS, MICROOS_SERVICES,
+                       SOFTWARE_OS_STATIC_WORDS, SOFTWARE_OS_INITIAL_SP,
+                       SOFTWARE_OS_FRAME_WORDS, SOFTWARE_OS_INTRINSICS)
 
 IR_TO_ASSEMBLY_BRANCH = {
     # IR op: Assembly branch instruction
@@ -63,7 +66,7 @@ class DataMemoryManager:
         """
         return self.var_to_address[var_name]
     
-    def generate_data_directives(self, symbol_table):
+    def generate_data_directives(self, symbol_table, initial_values=None):
         """
         Gera listas de diretivas .word ou .space para inclusão na seção .data,
         usando a SymbolTable para determinar o tipo de cada variável.
@@ -83,7 +86,8 @@ class DataMemoryManager:
             elif isinstance(symbol.type, IntegerType):
                 # Se for um inteiro simples, gera a diretiva .word
                 # O valor inicial 0 é um padrão seguro.
-                directives.append(f"var_{symbol.name}: .word 0")
+                value = (initial_values or {}).get(symbol.name, 0)
+                directives.append(f"var_{symbol.name}: .word {value}")
                 
         return directives
 
@@ -108,6 +112,7 @@ class RegisterAllocator:
         
         # Estruturas para rastrear o estado dos registradores
         self.free_regs = collections.deque(self.reg_pool.copy())
+        self.pinned_regs = set()
         self.var_to_reg = {}
         self.reg_to_var = {}
         self.lru_order = collections.deque()
@@ -309,8 +314,10 @@ class RegisterAllocator:
         """
         Obtém um registrador livre ou derrama um, se necessário.
         """
-        if self.free_regs:
-            reg = self.free_regs.popleft()
+        available = next((reg for reg in self.free_regs if reg not in self.pinned_regs), None)
+        if available is not None:
+            reg = available
+            self.free_regs.remove(reg)
             self._mark_as_used(reg)
             print(f"[GET_FREE] -> Encontrado registrador livre: {reg}. Restantes: {len(self.free_regs)}.")
             return reg
@@ -320,6 +327,8 @@ class RegisterAllocator:
         reg_to_spill = None
         # Tenta primeiro encontrar um registrador com uma variável real para derramar
         for reg in self.lru_order:
+            if reg in self.pinned_regs:
+                continue
             var_name = self.reg_to_var.get(reg)
             if var_name and not is_ir_temp(var_name):
                 reg_to_spill = reg
@@ -327,8 +336,9 @@ class RegisterAllocator:
         
         # Se não encontrou, pega o menos usado recentemente, seja ele qual for
         if reg_to_spill is None:
-            if self.lru_order:
-                reg_to_spill = self.lru_order[0]
+            candidate = next((reg for reg in self.lru_order if reg not in self.pinned_regs), None)
+            if candidate is not None:
+                reg_to_spill = candidate
                 print(f"[GET_FREE] -> Nenhum candidato ideal para spill. Forçando o spill do menos usado: {reg_to_spill}.")
             else:
                 raise Exception("Erro de alocação: LRU vazia e sem registradores livres. Impossível continuar.")
@@ -352,6 +362,13 @@ class RegisterAllocator:
         if should_store:
             if not is_temp:
                 addr_reg = self.SPILL_TEMP_REG
+                if (self.func_context.microos or self.func_context.software_os) and var_name in self.func_context.stack_layout:
+                    self.func_context.emit_frame_address(
+                        addr_reg, self.func_context.stack_layout[var_name])
+                    self.func_context.add_instruction(f"\tstore: [{addr_reg}] = {reg}")
+                    self.dirty_regs.discard(reg)
+                    self._unassign_reg(reg)
+                    return
                 addr = self.func_context.data_manager.get_address(var_name)
                 print(f"[SPILL] -> '{var_name}' é uma variável real. Salvando em .data.")
                 self.func_context.add_instruction(f"\tmovi: {addr_reg} = {addr}")
@@ -394,6 +411,7 @@ class RegisterAllocator:
 
     def _unassign_reg(self, reg):
         """ Remove todos os mapeamentos de um registrador e o devolve à lista de livres. """
+        self.pinned_regs.discard(reg)
         if reg in self.reg_to_var:
             var_name = self.reg_to_var.pop(reg)
             if var_name in self.var_to_reg:
@@ -410,13 +428,18 @@ class RegisterAllocator:
 
     def _mark_as_used(self, reg):
         """ Marca um registrador como o mais recentemente usado. """
+        self.pinned_regs.add(reg)
+        if reg in self.free_regs:
+            self.free_regs.remove(reg)
         if reg in self.lru_order:
             self.lru_order.remove(reg)
         self.lru_order.append(reg)
 
 class FunctionContext:
-    def __init__(self, name, data_manager):
+    def __init__(self, name, data_manager, microos=False, software_os=False):
         self.name = name
+        self.microos = microos
+        self.software_os = software_os
         self.instructions = []
         self.data_manager = data_manager
         self.allocator = RegisterAllocator(self)
@@ -481,15 +504,77 @@ def cleanup_pending_args(func_ctx, pushed_count):
     func_ctx.pending_args.clear()
 
 
-def emit_call(func_ctx, func_name, dest=None):
+def emit_call(func_ctx, func_name, dest=None, argument_count=None):
     alloc = func_ctx.allocator
+    # Inner calls consume their own trailing ARGs, preserving the outer call.
+    if argument_count is None:
+        argument_count = len(func_ctx.pending_args)
+    if argument_count < 0 or argument_count > len(func_ctx.pending_args):
+        raise ValueError(f"invalid argument count for {func_name}")
+    split = len(func_ctx.pending_args) - argument_count
+    outer_args = func_ctx.pending_args[:split]
+    func_ctx.pending_args = func_ctx.pending_args[split:]
+    if func_ctx.software_os and func_name in SOFTWARE_OS_INTRINSICS:
+        expected = {'hw_switch': 2, 'hw_poll': 0, 'hw_send': 1, 'hw_entry': 1,
+                    'hw_available': 0, 'hw_arm': 2, 'hw_map': 1, 'hw_install': 2,
+                    'hw_trap': 2, 'hw_cause': 0, 'hw_read': 1, 'hw_write': 2}
+        if argument_count != expected[func_name]:
+            raise ValueError(f"{func_name} expects {expected[func_name]} arguments")
+        alloc.spill_all_for_call()
+        pushed_count = emit_pending_args(func_ctx)
+        if func_name == 'hw_switch':
+            func_ctx.add_instruction("\tctx: r1, r2")
+        elif func_name == 'hw_poll':
+            func_ctx.add_instruction("\trx: r0")
+        elif func_name == 'hw_available':
+            func_ctx.add_instruction("\tavail: r0")
+        elif func_name == 'hw_send':
+            func_ctx.add_instruction("\ttx: r0, r1")
+        elif func_name == 'hw_arm':
+            func_ctx.add_instruction("\tarm: r1, r2")
+        elif func_name == 'hw_map':
+            func_ctx.add_instruction("\tmap: r1")
+        elif func_name == 'hw_install':
+            func_ctx.add_instruction("\tinstall: r1, r2")
+        elif func_name == 'hw_trap':
+            func_ctx.add_instruction("\ttrap: r1, r2")
+        elif func_name == 'hw_cause':
+            func_ctx.add_instruction("\tcause: r0")
+        elif func_name == 'hw_read':
+            func_ctx.add_instruction("\tload: r0 = [r1]")
+        elif func_name == 'hw_write':
+            func_ctx.add_instruction("\tstore: [r1] = r2")
+        else:
+            func_ctx.add_instruction("\tmovi: r0 = -22")
+            for index in range(3):
+                func_ctx.add_instruction(f"\tsubis: r30 = r1, {index}")
+                func_ctx.add_instruction(f"\tmoveqi: r0 = task{index}")
+        cleanup_pending_args(func_ctx, pushed_count)
+        alloc.invalidate_all()
+        func_ctx.pending_args = outer_args
+        func_ctx.last_comparison = None
+        if dest is not None:
+            dest_reg = alloc.get_reg_for_temp(dest)
+            func_ctx.add_instruction(f"\tmov: {dest_reg} = {SPECIAL_REGS['retval']}")
+        return
+    if func_ctx.microos and func_name in MICROOS_SERVICES:
+        alloc.spill_all_dirty()
+        pushed_count = emit_pending_args(func_ctx)
+        func_ctx.add_instruction(f"\tsys: {MICROOS_SERVICES[func_name]}")
+        if dest is not None:
+            dest_reg = alloc.get_reg_for_temp(dest)
+            func_ctx.add_instruction(f"\tmov: {dest_reg} = {SPECIAL_REGS['retval']}")
+        cleanup_pending_args(func_ctx, pushed_count)
+        func_ctx.pending_args = outer_args
+        alloc.invalidate_non_temps()
+        return
     alloc.spill_all_for_call()
     pushed_count = emit_pending_args(func_ctx)
 
-    if func_name == 'input':
+    if func_name == 'input' and not func_ctx.software_os:
         dest_reg = alloc.get_reg_for_temp(dest)
         func_ctx.add_instruction(f"\tin: {dest_reg}")
-    elif func_name == 'output':
+    elif func_name == 'output' and not func_ctx.software_os:
         func_ctx.add_instruction(f"\tout: {ARG_REGS[0]}")
     else:
         return_label = func_ctx.new_label()
@@ -499,11 +584,19 @@ def emit_call(func_ctx, func_name, dest=None):
         func_ctx.add_instruction(f"\tbl: {func_name}")
         alloc.free_reg_if_temp(ret_reg)
         func_ctx.add_instruction(f"{return_label}:")
+        if func_ctx.software_os:
+            cleanup_pending_args(func_ctx, pushed_count)
+            alloc.invalidate_all()
+            func_ctx.pending_args = outer_args
+            func_ctx.last_comparison = None
         if dest is not None:
             dest_reg = alloc.get_reg_for_temp(dest)
             func_ctx.add_instruction(f"\tmov: {dest_reg} = {SPECIAL_REGS['retval']}")
+        if func_ctx.software_os:
+            return
 
     cleanup_pending_args(func_ctx, pushed_count)
+    func_ctx.pending_args = outer_args
 
 def translate_instruction(instr_parts, func_ctx):
     """
@@ -513,6 +606,8 @@ def translate_instruction(instr_parts, func_ctx):
     print(f"\n--- [TRANSLATE] Processando IR: {' '.join(instr_parts)} ---")
     alloc = func_ctx.allocator
     opcode = instr_parts[0]
+    # Operands acquired for this IR instruction must survive later allocations.
+    alloc.pinned_regs.clear()
     
     if opcode.endswith(':'):
         print(f"[TRANSLATE] -> Rótulo detectado: {opcode}")
@@ -571,7 +666,9 @@ def translate_instruction(instr_parts, func_ctx):
             reg1 = alloc.ensure_var_in_reg(arg1)
             assembly_op = op_map[op_str]
             
-            if is_integer_literal(arg2):
+            immediate_operand = is_integer_literal(arg2) and (
+                not (func_ctx.microos or func_ctx.software_os) or -512 <= int(arg2) <= 511)
+            if immediate_operand:
                 assembly_op += 'i'
                 op2_val = arg2
                 print(f"[TRANSLATE] -> Operando 2 é um imediato: {op2_val}")
@@ -582,7 +679,7 @@ def translate_instruction(instr_parts, func_ctx):
             func_ctx.add_instruction(f"\t{assembly_op}: {dest_reg} = {reg1}, {op2_val}")
             
             alloc.free_reg_if_temp(reg1)
-            if not is_integer_literal(arg2):
+            if not immediate_operand:
                 alloc.free_reg_if_temp(op2_val)
         
         elif expr_parts[0].startswith('&'):
@@ -652,13 +749,17 @@ def translate_instruction(instr_parts, func_ctx):
         elif 'call' in expr_parts:
             print("[TRANSLATE] -> Caminho: Chamada de Função")
             func_name = expr_parts[1].replace(',', '')
-            emit_call(func_ctx, func_name, dest=dest)
+            count = int(expr_parts[2]) if len(expr_parts) > 2 else None
+            emit_call(func_ctx, func_name, dest=dest, argument_count=count)
         
         elif opcode == "if_false":
             print(f"[TRANSLATE] -> Caminho: Desvio Condicional (if_false)")
             target_label = instr_parts[3]
+            if func_ctx.software_os:
+                alloc.spill_all_dirty()
             
-            if not hasattr(func_ctx, 'last_comparison'):
+            if (getattr(func_ctx, 'last_comparison', None) is None if func_ctx.software_os
+                    else not hasattr(func_ctx, 'last_comparison')):
                 print("[TRANSLATE] -> Sem comparação prévia, comparando condição com 0.")
                 cond_reg = alloc.ensure_var_in_reg(instr_parts[1])
                 zero_reg = alloc.ensure_var_in_reg("0")
@@ -706,7 +807,13 @@ def translate_instruction(instr_parts, func_ctx):
             #    ser marcadas como "dirty" para que o spill persista o valor em .data
             #    antes de chamadas, saltos ou retornos.
             if dest_var not in func_ctx.stack_layout and not is_ir_temp(dest_var):
-                alloc.dirty_regs.add(src_reg)
+                if func_ctx.software_os:
+                    addr = func_ctx.data_manager.get_address(dest_var)
+                    func_ctx.add_instruction(f"\tmovi: {alloc.SPILL_TEMP_REG} = {addr}")
+                    func_ctx.add_instruction(f"\tstore: [{alloc.SPILL_TEMP_REG}] = {src_reg}")
+                    alloc.dirty_regs.discard(src_reg)
+                else:
+                    alloc.dirty_regs.add(src_reg)
 
             # 5. Se a origem era um temporário (ex: b := t1), podemos liberar
             #    o registrador se ele não for mais necessário para `dest_var`.
@@ -717,7 +824,8 @@ def translate_instruction(instr_parts, func_ctx):
     elif opcode == 'call':
         print("[TRANSLATE] -> Caminho: Chamada de Procedimento")
         func_name = instr_parts[1].replace(',', '')
-        emit_call(func_ctx, func_name, dest=None)
+        count = int(instr_parts[2]) if len(instr_parts) > 2 else None
+        emit_call(func_ctx, func_name, dest=None, argument_count=count)
     
     
     elif opcode == 'arg':
@@ -738,8 +846,12 @@ def translate_instruction(instr_parts, func_ctx):
     elif opcode == 'if_false':
         print(f"[TRANSLATE] -> Caminho: Desvio Condicional (if_false)")
         target_label = instr_parts[3]
+        if func_ctx.software_os:
+            # Publish writes before either successor can bypass their stores.
+            alloc.spill_all_dirty()
         
-        if not hasattr(func_ctx, 'last_comparison'):
+        if (getattr(func_ctx, 'last_comparison', None) is None if func_ctx.software_os
+                else not hasattr(func_ctx, 'last_comparison')):
             print("[TRANSLATE] -> Sem comparação prévia, comparando condição com 0.")
             cond_reg = alloc.ensure_var_in_reg(instr_parts[1])
             zero_reg = alloc.ensure_var_in_reg("0")
@@ -757,7 +869,11 @@ def translate_instruction(instr_parts, func_ctx):
         del func_ctx.last_comparison
         return
 
-def generate_assembly(ir_list):
+def generate_assembly(ir_list, microos=False, software_os=False,
+                      static_words=SOFTWARE_OS_STATIC_WORDS,
+                      initial_sp=SOFTWARE_OS_INITIAL_SP):
+    if microos and software_os:
+        raise ValueError("software OS and microOS profiles are mutually exclusive")
     print("\n\n=== INICIANDO GERAÇÃO DE ASSEMBLY ===")
     functions = collections.OrderedDict()
     data_manager = DataMemoryManager(base_address=DATA_SECTION_BASE)
@@ -773,14 +889,20 @@ def generate_assembly(ir_list):
             if not func_name.startswith('L'):
                 if func_name not in functions:
                     print(f"[Passagem 1A] Função encontrada: '{func_name}'")
-                    functions[func_name] = FunctionContext(func_name, data_manager)
+                    functions[func_name] = FunctionContext(func_name, data_manager, microos, software_os)
 
     if not functions and any(ir_list):
-        functions['main'] = FunctionContext('main', data_manager)
+        functions['main'] = FunctionContext('main', data_manager, microos, software_os)
+
+    if microos and 'main' not in functions:
+        raise ValueError("microOS program requires main")
+    if software_os and 'main' not in functions:
+        raise ValueError("software OS program requires main")
 
     # 1B: Constrói a Tabela de Símbolos para variáveis GLOBAIS.
     print("\n--- Passagem 1B: Construindo a Tabela de Símbolos Globais ---")
     symbol_table = SymbolTable()
+    global_initial_values = {}
 
     # Itera sobre a IR para encontrar todas as declarações de dados globais.
     for line in ir_list:
@@ -819,6 +941,8 @@ def generate_assembly(ir_list):
             elif directive == '.word':
                 print(f"[Passagem 1B] Declaração de Inteiro Global encontrada: '{var_name}'")
                 symbol_type = IntegerType()
+                if microos or software_os:
+                    global_initial_values[var_name] = int(size_str)
             
             if symbol_type:
                 addr = data_manager.register_variable(var_name, size=allocated_size)
@@ -826,6 +950,11 @@ def generate_assembly(ir_list):
                 symbol_table.add_symbol(symbol)
     
     print(f"--- Fim da Passagem 1: {len(symbol_table.symbols)} símbolos globais encontrados. ---\n")
+    if microos and DATA_SECTION_BASE + data_manager.next_offset > MICROOS_DATA_WORDS:
+        raise ValueError("microOS globals exceed local data addresses 64..223")
+    if software_os and DATA_SECTION_BASE + data_manager.next_offset > static_words:
+        needed = DATA_SECTION_BASE + data_manager.next_offset
+        raise ValueError(f"software OS globals need {needed} words; limit is {static_words}")
     # --- Etapa 2: Geração de Código para cada função ---
     print("--- Passagem 2: Traduzindo o IR para cada função ---")
     for func_name, func_ctx in functions.items():
@@ -852,6 +981,10 @@ def generate_assembly(ir_list):
         ordered_vars = []
         seen_vars = set()
         IR_KEYWORDS = {'if_false', 'goto', 'call', 'arg', 'param', 'return', 'output', 'input'}
+        if microos:
+            IR_KEYWORDS.update(MICROOS_SERVICES)
+        if software_os:
+            IR_KEYWORDS.update(SOFTWARE_OS_INTRINSICS)
         LABEL_RE = re.compile(r'^L\d+$')   # L0, L1, L2...
         VAR_RE   = re.compile(r'\b([a-zA-Z_]\w*)\b')
         func_ctx.param_names = []
@@ -878,7 +1011,12 @@ def generate_assembly(ir_list):
                         except ValueError:
                             pass
                     
-            matches = VAR_RE.findall(line)
+            if software_os:
+                # Directive names are syntax; the same names remain valid C- identifiers.
+                scan_line = re.sub(r'(?<=:=)\s*\.(?:space|word)\b', '', line)
+            else:
+                scan_line = line
+            matches = VAR_RE.findall(scan_line)
             for var in matches:
                 if (var in functions                
                     or is_ir_temp(var)
@@ -892,7 +1030,7 @@ def generate_assembly(ir_list):
                     seen_vars.add(var)
 
         # Fallback para IRs antigos sem declarações formais explícitas.
-        if not func_ctx.param_names:
+        if not func_ctx.param_names and not software_os:
             func_ctx.param_names = [
                 var for var in ordered_vars
                 if var not in defined_vars and not symbol_table.get_symbol(var)
@@ -921,6 +1059,10 @@ def generate_assembly(ir_list):
             if var_name not in func_ctx.stack_layout:
                 func_ctx.stack_layout[var_name] = current_offset
                 size = func_ctx.local_array_sizes.get(var_name, 1)
+                if microos or software_os:
+                    if size <= 0:
+                        raise ValueError(f"invalid array size in {func_name}: {var_name}")
+                    func_ctx.stack_layout[var_name] = current_offset - size + 1
                 print(f"    -> Mapeando '{var_name}' para o offset [fp, #{current_offset}] (size={size})")
                 current_offset -= size
 
@@ -942,7 +1084,7 @@ def generate_assembly(ir_list):
         for var_name in func_ctx.local_vars:
             local_words += func_ctx.local_array_sizes.get(var_name, 1)
 
-        func_ctx.local_stack_size = local_words + len(temp_vars)
+        func_ctx.local_stack_size = local_words + (0 if microos or software_os else len(temp_vars))
         print(f"--> Tamanho total do frame para '{func_name}': {func_ctx.local_stack_size} palavras.")
         
         # Inicia a geração de código
@@ -962,6 +1104,13 @@ def generate_assembly(ir_list):
         
         print(f"-> Finalizando a função '{func_name}', fazendo spill de todos os registradores sujos.")
         func_ctx.allocator.spill_all_dirty()
+        if microos or software_os:
+            func_ctx.local_stack_size = -func_ctx.next_stack_slot - 1
+            frame_words = func_ctx.local_stack_size + (0 if func_name == 'main' else 2)
+            frame_limit = SOFTWARE_OS_FRAME_WORDS if software_os else INITIAL_SP
+            if frame_words > frame_limit:
+                profile_name = 'software OS' if software_os else 'microOS'
+                raise ValueError(f"{profile_name} stack frame for {func_name} needs {frame_words} words; maximum is {frame_limit}")
     print("--- Fim da Passagem 2 ---\n")
 
     # --- Etapa 3: Montagem Final ---
@@ -978,7 +1127,8 @@ def generate_assembly(ir_list):
         final_code.append(f"{func_name}:")
         
         if func_name == 'main':
-            final_code.append(f"\tmovi: {SPECIAL_REGS['sp']} = {INITIAL_SP}")
+            stack_top = initial_sp if software_os else INITIAL_SP
+            final_code.append(f"\tmovi: {SPECIAL_REGS['sp']} = {stack_top}")
             final_code.append(f"\tmov: {SPECIAL_REGS['fp']} = {SPECIAL_REGS['sp']}")
         else:
             final_code.append(f"\tsubi: {SPECIAL_REGS['sp']} = {SPECIAL_REGS['sp']}, 1") 
@@ -1004,7 +1154,11 @@ def generate_assembly(ir_list):
             final_code.append(f"\taddi: {SPECIAL_REGS['sp']} = {SPECIAL_REGS['sp']}, 1")
         
         if func_name == 'main':
-            final_code.append("\tret:")
+            if microos:
+                final_code.append("\tmovi: r1 = 0")
+                final_code.append("\tsys: 1")
+            else:
+                final_code.append("\tret:")
         else:
             final_code.append(f"\tb: {SPECIAL_REGS['lr']}") 
             
@@ -1013,7 +1167,7 @@ def generate_assembly(ir_list):
     print("[Montagem] Adicionando a seção .data.")
     final_code.append(".data")
     final_code.append(f"stack_space: .space {STACK_WORDS}")
-    directives = data_manager.generate_data_directives(symbol_table)
+    directives = data_manager.generate_data_directives(symbol_table, global_initial_values)
     print(f"[Montagem] -> Variáveis a serem declaradas: {[s.name for s in symbol_table.symbols.values()]}")
     final_code.extend(directives)
     

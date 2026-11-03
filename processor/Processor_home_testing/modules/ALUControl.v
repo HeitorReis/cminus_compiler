@@ -1,4 +1,4 @@
-module ALUControl (
+module ALUControl #(parameter SOFTWARE_OS=0) (
 
 	// Codes
 	input [3:0] OpCode,
@@ -10,6 +10,7 @@ module ALUControl (
 	input signed [31:0] RhValue,
 	input signed [31:0] RoValue,
 	input [31:0] peripheral_value,
+	input [31:0] software_div_result,
 	
 	// Outputs
 	output zero,
@@ -33,10 +34,11 @@ module ALUControl (
 		
 	end
 
-	alu alu (
+	alu #(.SOFTWARE_OS(SOFTWARE_OS)) alu (
 		.A(RhValue),
 		.B(operand2),
 		.peripheral_value(peripheral_value),
+		.software_div_result(software_div_result),
 		.TypeCode(TypeCode),
 		.OpCode(OpCode),
 		.result(result),

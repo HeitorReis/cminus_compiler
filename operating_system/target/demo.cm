@@ -1,0 +1,68 @@
+/* Report previous contents, then persist the new byte, all on the FPGA. */
+int demo(int byte) {
+    int fd;
+    int n;
+    int i;
+    if (byte < 0) return 0 - 22;
+    if (byte > 255) return 0 - 22;
+    fd = file_open(filename, 1);
+    if (fd < 0) return fd;
+    n = file_read(fd, filedata, 64);
+    output(n);
+    i = 0;
+    while (i < n) {
+        output(filedata[i]);
+        i = i + 1;
+    }
+    if (n >= 0) {
+        filedata[0] = byte;
+        n = file_write(fd, filedata, 1);
+    }
+    file_close(fd);
+    return n;
+}
+
+/* Menu: 0 exit, 1 demo, 2 confirmed format, 3 states, 4 saved task0 context. */
+void task2(void) {
+    int command;
+    int byte;
+    filename[0] = 100;
+    filename[1] = 101;
+    filename[2] = 109;
+    filename[3] = 111;
+    filename[4] = 0;
+    filename[5] = 0;
+    filename[6] = 0;
+    filename[7] = 0;
+    /* First INPUT deliberately precedes storage I/O. Peers must keep running. */
+    byte = input();
+    output(fs_mount());
+    output(demo(byte));
+    command = 1;
+    while (command != 0) {
+        output(700);
+        command = input();
+        if (command == 1) {
+            byte = input();
+            output(demo(byte));
+        } else if (command == 2) {
+            if (input() == 12345) output(fs_format());
+            else output(0 - 22);
+        } else if (command == 3) {
+            byte = 0;
+            while (byte < 3) {
+                output(state[byte]);
+                byte = byte + 1;
+            }
+        } else if (command == 4) {
+            byte = 0;
+            while (byte < 35) {
+                output(ctx0[byte]);
+                byte = byte + 1;
+            }
+        } else if (command != 0) output(0 - 22);
+        if (broken[0] != 0) task_exit();
+    }
+    task_exit();
+}
+

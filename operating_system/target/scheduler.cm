@@ -1,0 +1,62 @@
+void init_context(int context[], int id, int sp) {
+    int i;
+    i = 0;
+    while (i < 35) {
+        context[i] = 0;
+        i = i + 1;
+    }
+    context[29] = sp;
+    context[31] = sp;
+    context[32] = hw_entry(id);
+}
+
+void select_task(int pid) {
+    current[0] = pid;
+    last[0] = pid;
+    state[pid] = 2;
+}
+
+void main(void) {
+    int i;
+    int candidate;
+    int scanned;
+    owner[0] = 0 - 1;
+    mounted[0] = 0;
+    broken[0] = 0;
+    rxphase[0] = 0;
+    last[0] = 2;
+    i = 0;
+    while (i < 3) {
+        state[i] = 1;
+        pending[i] = 0;
+        token[i] = 0;
+        handle[i] = 0 - 1;
+        result[i] = 0;
+        value[i] = 0;
+        i = i + 1;
+    }
+    i = 0;
+    while (i < 35) {
+        kernelctx[i] = 0;
+        i = i + 1;
+    }
+    init_context(ctx0, 0, 1279);
+    init_context(ctx1, 1, 1535);
+    init_context(ctx2, 2, 1791);
+    while (1) {
+        poll();
+        candidate = last[0];
+        scanned = 0;
+        while (scanned < 3) {
+            candidate = candidate + 1;
+            if (candidate == 3) candidate = 0;
+            if (state[candidate] == 1) {
+                select_task(candidate);
+                if (candidate == 0) hw_switch(kernelctx, ctx0);
+                else if (candidate == 1) hw_switch(kernelctx, ctx1);
+                else hw_switch(kernelctx, ctx2);
+                scanned = 3;
+            } else scanned = scanned + 1;
+        }
+    }
+}

@@ -1,0 +1,343 @@
+% Conteúdo técnico destinado à inserção no relatório consolidado do projeto.
+% Requer: tikz, tabularx, longtable, booktabs, array, xcolor e float.
+% Bibliografia: referencias.bib.
+
+\providecommand{\estadoAtual}{\textcolor{blue!65!black}{\textbf{Confirmado}}}
+\providecommand{\decisaoProjeto}{\textcolor{green!45!black}{\textbf{Projetado}}}
+
+\chapter[Estudo dos mecanismos de Sistemas Operacionais]{Estudo dos mecanismos de\\Sistemas Operacionais}
+\label{cap:so-estudo}
+
+\section{Critério de seleção}
+
+Os mecanismos de processos, memória, arquivos e E/S foram escolhidos conforme os recursos comprovados do processador e do compilador, e não pela reprodução de um sistema de propósito geral. Ao longo do texto, \estadoAtual{} indica comportamento verificado no repositório e \decisaoProjeto{} indica uma escolha ainda não implementada.
+
+\section{Gerenciamento de processos}
+
+Na plataforma atual não há modo usuário/supervisor, trap, vetor de exceções, retorno de interrupção ou temporizador com interrupção comprovados. Portanto, a primeira versão tratará processos como \emph{tarefas cooperativas em um único espaço de endereçamento}, sem isolamento forte.
+
+\subsection{Estados e PCB}
+
+Cada PCB registrará PID, estado, partição de memória, SP, FP, ponto de retomada, motivo de espera, descritores e código de término. Serão usados cinco estados:
+
+\begin{itemize}
+  \item \textbf{NOVO}: PCB criado, mas tarefa ainda não admitida;
+  \item \textbf{PRONTO}: apta a executar e presente na fila circular;
+  \item \textbf{EXECUTANDO}: tarefa atualmente proprietária da CPU;
+  \item \textbf{BLOQUEADO}: espera entrada, saída ou outro evento identificável;
+  \item \textbf{TERMINADO}: execução concluída e recursos pendentes de liberação.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Latex,
+  node distance=14mm and 19mm,
+  state/.style={draw, rounded corners=2pt, minimum width=28mm, minimum height=9mm, align=center, fill=blue!7},
+  planned/.style={draw=green!45!black, fill=green!7},
+  every edge/.style={draw, ->, semithick},
+  note/.style={font=\scriptsize, align=center, text width=31mm}
+]
+  \node[state] (novo) {NOVO};
+  \node[state, planned, right=of novo] (pronto) {PRONTO};
+  \node[state, planned, right=of pronto] (exec) {EXECUTANDO};
+  \node[state, planned, below=of exec] (bloq) {BLOQUEADO};
+  \node[state, right=of exec] (term) {TERMINADO};
+
+  \draw[->] (novo) -- node[above, font=\scriptsize] {admitir} (pronto);
+  \draw[->] (pronto) -- node[above, font=\scriptsize] {despachar} (exec);
+  \draw[->] (exec.north) .. controls +(0,8mm) and +(0,8mm) .. node[midway, above, font=\scriptsize] {\texttt{yield}} (pronto.north);
+  \draw[->] (exec) -- node[right, font=\scriptsize] {esperar E/S} (bloq);
+  \draw[->] (bloq.west) -| node[pos=0.22, below, font=\scriptsize] {evento concluído} (pronto.south);
+  \draw[->] (exec) -- node[above, font=\scriptsize] {\texttt{exit}} (term);
+
+  \node[note, below=8mm of bloq, text=orange!75!black] {Evolução: a mesma transição poderá ocorrer por quantum após temporizador, interrupção e retorno de contexto.};
+\end{tikzpicture}
+}
+\caption{Estados propostos para as tarefas e transições do escalonador}
+\label{fig:so-estados}
+\legend{Fonte: O autor. Modelo adaptado à plataforma; a transição por quantum ainda não está implementada.}
+\end{figure}
+
+\subsection{Escalonamento escolhido}
+
+O escalonador será \textbf{cooperativo, circular e sem prioridades}. Uma fila FIFO selecionará a próxima tarefa quando a atual chamar \texttt{yield}, bloquear ou terminar \cite{freertosbook}. A solução dispensa temporizador e permite seleção em tempo constante, mas depende de chamadas periódicas a \texttt{yield}; uma tarefa que não cede pode impedir as demais de executar. Preempção e garantias de tempo real não integram a primeira versão.
+
+\subsection{Troca de contexto e chamadas ao núcleo}
+
+A ISA possui 32 registradores gerais, link dedicado, PC e flags; o contexto completo não cabe, com PCBs e pilhas, nos 64 endereços atuais. A multitarefa exige ampliar a RAM e definir uma ABI que estabeleça o estado salvo por \texttt{yield}. Até que gerador de código, montador, simulador e RTL comprovem uma convenção menor, a troca preservará todo estado arquitetural observável. Sem modo privilegiado, a chamada ao núcleo por \emph{branch-and-link} será uma convenção de software, não uma fronteira de segurança.
+
+\section{Gerenciamento de memória}
+
+\subsection{Situação atual}
+
+\estadoAtual{}. Como registrado no capítulo sobre o processador, a RAM possui 64 endereços, diverge em largura entre RTL e software e sobrepõe a pilha lógica aos globais a partir do endereço 64. A primeira etapa do SO deve corrigir esses três pontos.
+
+\subsection{Técnica escolhida}
+
+\decisaoProjeto{}. O SO usará \textbf{particionamento fixo contíguo}. O código continuará na ROM Harvard; a RAM de dados será dividida em região do núcleo, buffers e partições de tarefas. Não haverá paginação, memória virtual, \emph{swap} ou alocador de heap geral na primeira versão.
+
+Partições fixas podem desperdiçar espaço dentro de uma partição, mas eliminam fragmentação externa e mantêm alocação, limites e consumo previsíveis \cite{ostep}. Essas propriedades são mais importantes para esta plataforma do que a ocupação máxima da RAM.
+
+O requisito inicial proposto é elevar a RAM de dados para \textbf{1024 palavras de 32 bits}, usando \texttt{ADDR\_WIDTH=10}. A viabilidade física deverá ser confirmada pela síntese nas duas FPGAs. O mapa abaixo é uma base de dimensionamento, não uma afirmação sobre o RTL presente.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.012cm, font=\small]
+  \draw[fill=blue!12] (0,960) rectangle (9,1024);
+  \node[align=center] at (4.5,992) {Núcleo, PCBs, filas e tabela de dispositivos\\endereços 0--63 (64 palavras)};
+  \draw[fill=cyan!14] (0,896) rectangle (9,960);
+  \node[align=center] at (4.5,928) {Buffers de E/S e sistema de arquivos\\endereços 64--127 (64 palavras)};
+  \draw[fill=green!12] (0,672) rectangle (9,896);
+  \node[align=center] at (4.5,784) {Partição da tarefa 0\\128--351 (224 palavras)};
+  \draw[fill=green!18] (0,448) rectangle (9,672);
+  \node[align=center] at (4.5,560) {Partição da tarefa 1\\352--575 (224 palavras)};
+  \draw[fill=green!12] (0,224) rectangle (9,448);
+  \node[align=center] at (4.5,336) {Partição da tarefa 2\\576--799 (224 palavras)};
+  \draw[fill=green!18] (0,0) rectangle (9,224);
+  \node[align=center] at (4.5,112) {Partição da tarefa 3\\800--1023 (224 palavras)};
+  \draw[<->, semithick] (-0.45,0) -- (-0.45,1024);
+  \node[rotate=90] at (-0.9,512) {1024 palavras de 32 bits};
+\end{tikzpicture}
+\caption{Mapa de RAM proposto para a primeira versão multitarefa}
+\label{fig:so-memoria}
+\legend{Fonte: O autor. Valores sujeitos à medição do núcleo e à síntese FPGA.}
+\end{figure}
+
+Cada partição conterá contexto, dados estáticos e pilha descendente. O PCB guardará base, limite, SP e maior uso da pilha; um bitmap de quatro bits controlará a alocação. Sem unidade de proteção, base e limite só podem ser verificados por software, e uma sentinela apenas detecta alguns estouros de pilha. Isolamento efetivo depende de suporte arquitetural \cite{saltzer1975}.
+
+\section{Gerenciamento de sistemas de arquivos}
+
+\subsection{Suporte físico}
+
+A plataforma não possui controlador de disco. O Arduino funcionará apenas como dispositivo de blocos externo, executando \texttt{READ\_BLOCK}, \texttt{WRITE\_BLOCK} e \texttt{FLUSH} sobre EEPROM, cartão SD ou imagem persistente de teste. Nomes, diretório, alocação e descritores permanecerão no núcleo.
+
+\subsection{Formato MicroFS}
+
+\decisaoProjeto{}. O sistema de arquivos, denominado \textbf{MicroFS}, terá as seguintes características:
+
+\begin{itemize}
+  \item volume único e diretório raiz único;
+  \item nomes curtos de tamanho fixo e no máximo 16 entradas;
+  \item blocos lógicos de 64 bytes, equivalentes a 16 palavras do processador;
+  \item bitmap para indicar blocos livres;
+  \item tabela de encadeamento do tipo FAT para localizar o próximo bloco de cada arquivo;
+  \item descritores por tarefa com posição corrente, modo e entrada de diretório;
+  \item operações \texttt{format}, \texttt{mount}, \texttt{list}, \texttt{create}, \texttt{open}, \texttt{read}, \texttt{write}, \texttt{close}, \texttt{remove} e \texttt{rename};
+  \item sem subdiretórios, permissões, links, execução de binários, cache de múltiplos blocos ou journaling na primeira versão.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, minimum height=11mm, align=center, font=\small},
+  >=Latex
+]
+  \node[box, fill=blue!10, minimum width=25mm] (sb) {Superbloco\\duas cópias};
+  \node[box, fill=cyan!12, minimum width=22mm, right=0pt of sb] (bm) {Bitmap\\livre/ocupado};
+  \node[box, fill=green!12, minimum width=24mm, right=0pt of bm] (fat) {Tabela FAT\\próximo bloco};
+  \node[box, fill=orange!12, minimum width=27mm, right=0pt of fat] (dir) {Diretório raiz\\16 entradas};
+  \node[box, fill=gray!12, minimum width=39mm, right=0pt of dir] (data) {Blocos de dados\\cadeias de arquivos};
+  \draw[->, semithick] (dir.south) .. controls +(0,-8mm) and +(0,-8mm) .. node[midway, below=1mm, font=\scriptsize] {primeiro bloco} (fat.south);
+  \draw[->, semithick] (fat.north) to[bend left=20] node[above, font=\scriptsize] {encadeamento} (data.north);
+\end{tikzpicture}
+\caption{Organização lógica proposta para o MicroFS}
+\label{fig:so-microfs}
+\legend{Fonte: O autor. Estrutura deliberadamente reduzida para o laboratório.}
+\end{figure}
+
+O bitmap localizará blocos livres e a FAT permitirá crescimento sem alocação contígua. O acesso sequencial à cadeia é aceitável para os volumes pequenos previstos \cite{mckusick1984}.
+
+\subsection{Consistência}
+
+Uma escrita reservará blocos, gravará dados e FAT e, por fim, publicará diretório e bitmap. Duas cópias versionadas do superbloco permitirão escolher a mais recente com checksum válido. O \texttt{fsck} reconstruirá o bitmap, detectará ciclos e liberará blocos órfãos. Essa ordem reduz inconsistências, mas não oferece journaling transacional.
+
+\section{Gerenciamento de dispositivos de entrada e saída}
+
+\subsection{Interface existente}
+
+\estadoAtual{}. A instrução \texttt{in} mantém o PC parado até a confirmação da entrada; na RZ301, três bits representam valores de 0 a 7 e um quarto sinal funciona como \emph{submit} ativo em nível baixo. A instrução \texttt{out} atualiza o registrador exibido no display. Não há \emph{ready}, fila ou confirmação de saída, e o Arduino atual somente envia um dígito à FPGA.
+
+\subsection{Abstração do núcleo}
+
+\decisaoProjeto{}. Uma tabela estática exporá console e armazenamento por descritores. Leitura sem dados e escrita com fila cheia bloquearão a tarefa; a conclusão da operação a devolverá à fila de prontas. A primeira versão usará \emph{polling}; interrupções dependem de vetor, máscara, salvamento de contexto e retorno comprovados.
+
+\subsection{Ligação Arduino--FPGA}
+
+A entrada manual de três bits mais \emph{strobe} será preservada. O armazenamento usará ligação bidirecional separada, inicialmente SPI com Arduino mestre e FPGA escrava, condicionada à validação de pinos e níveis elétricos. Os quadros terão versão, opcode, sequência, comprimento, dados e CRC; cada requisição produzirá ACK, NACK ou resposta com a mesma sequência, e o Arduino controlará timeout e repetição.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[x=2.55cm,y=0.78cm, >=Latex, font=\small]
+  \node (task) at (0,0) {Tarefa};
+  \node (kernel) at (1.7,0) {Núcleo};
+  \node (fpga) at (3.4,0) {Interface FPGA};
+  \node (arduino) at (5.1,0) {Arduino};
+  \node (media) at (6.8,0) {Armazenamento};
+  \foreach \x in {0,1.7,3.4,5.1,6.8} {\draw[densely dashed, gray] (\x,-0.3) -- (\x,-7.3);}
+
+  \draw[->] (0,-1) -- node[above, font=\scriptsize] {\texttt{read(fd)}} (1.7,-1);
+  \draw[->] (1.7,-1.8) -- node[above, font=\scriptsize] {comando + sequência} (3.4,-1.8);
+  \draw[->] (3.4,-2.6) -- node[above, font=\scriptsize] {quadro SPI + CRC} (5.1,-2.6);
+  \draw[->] (5.1,-3.4) -- node[above, font=\scriptsize] {ler bloco} (6.8,-3.4);
+  \draw[->] (6.8,-4.2) -- node[above, font=\scriptsize] {dados/erro} (5.1,-4.2);
+  \draw[->] (5.1,-5.0) -- node[above, font=\scriptsize] {resposta + sequência} (3.4,-5.0);
+  \draw[->] (3.4,-5.8) -- node[above, font=\scriptsize] {evento concluído} (1.7,-5.8);
+  \draw[->] (1.7,-6.6) -- node[above, font=\scriptsize] {desbloquear + retornar} (0,-6.6);
+
+  \node[draw, fill=orange!8, align=center, font=\scriptsize] at (0.85,-3.7) {Tarefa fica\\BLOQUEADA};
+\end{tikzpicture}
+}
+\caption{Fluxo planejado de uma leitura persistente}
+\label{fig:so-io-sequencia}
+\legend{Fonte: O autor. O transporte SPI e o armazenamento ainda dependem de implementação e validação elétrica.}
+\end{figure}
+
+\chapter{Definição do Sistema Operacional proposto}
+\label{cap:so-definicao}
+
+\section{Identidade, objetivo e escopo}
+
+O \textbf{microOS} será um núcleo monolítico educacional de imagem estática. Inicialização, núcleo, drivers e até quatro tarefas de demonstração serão compilados na ROM; não haverá carregamento dinâmico nem compatibilidade POSIX.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  layer/.style={draw, minimum width=13.6cm, minimum height=10mm, align=center},
+  current/.style={fill=blue!8, draw=blue!55!black},
+  planned/.style={fill=green!8, draw=green!45!black},
+  future/.style={fill=orange!9, draw=orange!75!black},
+  node distance=2mm,
+  font=\small
+]
+  \node[layer, current] (hw) {FPGA e processador: ISA de 32 bits, ROM, RAM, \texttt{in}, \texttt{out}, PC e registradores};
+  \node[layer, planned, above=of hw] (hal) {HAL e drivers: console manual, interface Arduino, transporte e dispositivo de blocos};
+  \node[layer, planned, above=of hal] (kernel) {Núcleo microOS: escalonador, PCBs, memória, MicroFS, filas e chamadas ao núcleo};
+  \node[layer, planned, above=of kernel] (tasks) {Tarefas C- estáticas: shell, diagnóstico, produtor/consumidor e teste de arquivos};
+  \node[layer, current, below=of hw] (tool) {Compilador C-, assembler, gerador de MIF e simulador};
+  \node[layer, future, right=3mm of kernel, minimum width=28mm, text width=25mm] (future) {Evolução:\\timer, interrupções, privilégio e preempção};
+  \draw[<->, semithick] (tool) -- (hw);
+  \draw[<->, semithick] (hw) -- (hal);
+  \draw[<->, semithick] (hal) -- (kernel);
+  \draw[<->, semithick] (kernel) -- (tasks);
+  \draw[->, dashed, orange!75!black] (kernel) -- (future);
+\end{tikzpicture}
+}
+\caption{Arquitetura em camadas do microOS}
+\label{fig:so-arquitetura}
+\legend{Fonte: O autor. Azul: base existente; verde: escopo projetado; laranja: evolução condicionada.}
+\end{figure}
+
+\section{Requisitos funcionais}
+
+\begin{enumerate}
+  \item Inicializar de forma determinística o estado arquitetural e as estruturas do núcleo.
+  \item Criar até quatro tarefas estáticas e atribuir a cada uma PID, partição e contexto.
+  \item Escalonar tarefas de forma cooperativa, com bloqueio de E/S e liberação de recursos no término.
+  \item Fornecer console e comandos de diagnóstico.
+  \item Expor o armazenamento externo por driver de blocos independente do MicroFS.
+  \item Formatar, montar, listar, criar, ler, escrever, renomear e remover arquivos.
+  \item Propagar erros de protocolo, timeout, volume, espaço e descritores.
+\end{enumerate}
+
+Os limites de tarefas, descritores, filas e diretório serão estáticos. O núcleo não usará recursão nem alocação dinâmica geral; toda API retornará código de erro, e simulador e RTL deverão concordar para as instruções utilizadas.
+
+\section{Chamadas ao núcleo}
+
+A ABI usará um identificador de serviço, argumentos em registradores definidos e retorno em \texttt{r0}. Enquanto não houver trap, \texttt{syscall} será uma função de biblioteca que executa \emph{branch-and-link} para o despachante.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Interface inicial de serviços do microOS}
+\label{tab:so-syscalls}
+\begin{tabularx}{\textwidth}{p{0.18\textwidth} p{0.15\textwidth} X}
+\toprule
+Serviço & Classe & Semântica \\
+\midrule
+\texttt{yield()} & processo & Devolve voluntariamente a CPU e coloca a tarefa em PRONTO. \\
+\texttt{exit(code)} & processo & Termina a tarefa e libera seus recursos. \\
+\texttt{getpid()} & processo & Retorna o identificador da tarefa corrente. \\
+\texttt{read(fd,buf,n)} & E/S/arquivo & Lê até \texttt{n} bytes; pode bloquear. \\
+\texttt{write(fd,buf,n)} & E/S/arquivo & Escreve até \texttt{n} bytes; pode bloquear. \\
+\texttt{open(name,mode)} & arquivo & Abre ou cria arquivo conforme modo e devolve descritor. \\
+\texttt{close(fd)} & arquivo & Persiste metadados pendentes e libera descritor. \\
+\texttt{remove(name)} & arquivo & Remove entrada e devolve seus blocos ao bitmap. \\
+\texttt{rename(old,new)} & arquivo & Troca o nome dentro do diretório raiz. \\
+\texttt{ioctl(fd,op,arg)} & dispositivo & Executa controle específico explicitamente enumerado. \\
+\bottomrule
+\end{tabularx}
+\legend{Fonte: O autor.}
+\end{table}
+
+Descritores 0 e 1 serão reservados para entrada e saída do console. Cada tarefa terá no máximo dois descritores adicionais. Valores negativos em \texttt{r0} representarão erro; valores não negativos representarão quantidade transferida, PID ou descritor.
+
+\section{Inicialização e shell}
+
+O boot testará a memória, inicializará tabelas e console, montará ou formatará o MicroFS, criará as tarefas e iniciará o escalonador. Falha de armazenamento manterá disponível o diagnóstico por console. O shell será uma tarefa comum com comandos para inspecionar tarefas, memória e dispositivos e operar o MicroFS; listagens extensas serão enviadas ao terminal serial pelo Arduino.
+
+\section{O que não integra a primeira versão}
+
+Ficam fora da primeira entrega: memória virtual, paginação, \emph{swap}, carregamento dinâmico, permissões, subdiretórios, rede, DMA, preempção, isolamento forte e compatibilidade POSIX.
+
+\chapter{Plano de desenvolvimento e validação}
+\label{cap:so-plano}
+
+\section{Pré-requisitos técnicos}
+
+Antes do núcleo, a fase 0 deverá uniformizar a RAM em 32 bits, eliminar a sobreposição entre pilha e globais, definir o estado após reset e validar clocks, restrições SDC e cruzamentos de sinais. Também deverá fixar uma ABI de contexto para argumentos, retorno, temporários, registradores preservados, SP, FP, links, PC e flags. O desenvolvimento do SO não avançará enquanto esses contratos divergirem entre compilador, montador, simulador e RTL.
+
+\section{Etapas}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.10\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.51\textwidth}}
+\caption{Roteiro incremental do microOS}\label{tab:so-roadmap}\\
+\toprule
+Fase & Entrega & Critério de conclusão \\
+\midrule
+\endfirsthead
+\toprule
+Fase & Entrega & Critério de conclusão \\
+\midrule
+\endhead
+0 & Base arquitetural & RAM, mapa, reset, clocks e ABI coerentes; síntese e testes do processador aprovados. \\
+1 & Núcleo mínimo & Boot, tabela de serviços, console e tratamento uniforme de erros funcionando em simulador. \\
+2 & Tarefas cooperativas & Quatro tarefas alternam por \texttt{yield}; bloqueio de E/S não congela tarefas prontas; contextos são restaurados bit a bit. \\
+3 & Driver Arduino & Protocolo bidirecional com sequência, CRC, ACK/NACK, timeout e testes de falha. \\
+4 & MicroFS & Formatação, montagem e operações de arquivo persistem após reset; \texttt{fsck} recupera falhas injetadas. \\
+5 & Integração em FPGA & Mesmos programas e resultados em simulador, simulação RTL e placa RZ301; limites documentados. \\
+6 & Evolução opcional & Timer, interrupção, retorno e round-robin preemptivo somente após especificação e testes próprios. \\
+\bottomrule
+\end{longtable}
+
+\section{Evidências e aceitação}
+
+Serão mantidos três níveis de evidência:
+
+\begin{enumerate}
+  \item \textbf{Modelo de máquina}: valida semântica da ISA e algoritmos do núcleo.
+  \item \textbf{Simulação RTL}: valida bordas de clock, sinais de espera, RAM e protocolo.
+  \item \textbf{Placa}: valida pinagem, polaridade, temporização, níveis e persistência real.
+\end{enumerate}
+
+Resultados do modelo Python não serão atribuídos à FPGA, e resultados antigos da DE2-115 não provarão a versão RZ301. Cada ensaio registrará data, commit, programa, imagem MIF, comandos e saída.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Evidências mínimas para aceitar os gerenciamentos}
+\label{tab:so-aceitacao}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Área & Demonstração obrigatória & Falhas que devem ser observáveis \\
+\midrule
+Processos & alternância determinística; bloqueio; retomada; término; contexto íntegro & tarefa sem \texttt{yield}; fila vazia; limite de PCBs; contexto inválido \\
+Memória & partições distintas; alocação e liberação; marca máxima de pilha & sem partição; sentinela corrompida; endereço fora do mapa no simulador \\
+Arquivos & persistência após reset; arquivo multi-bloco; volume cheio; \texttt{fsck} & superbloco inválido; FAT cíclica; falta de bloco; nome duplicado \\
+E/S & console e blocos bidirecionais; fila e desbloqueio & CRC, timeout, NACK, quadro truncado e sequência duplicada \\
+\bottomrule
+\end{tabularx}
+\legend{Fonte: O autor.}
+\end{table}

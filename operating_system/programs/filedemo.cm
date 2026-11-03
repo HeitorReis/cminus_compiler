@@ -1,0 +1,28 @@
+int name[5];
+int payload[3];
+int buffer[3];
+
+void main(void) {
+    int fd;
+    int count;
+    name[0] = 100;
+    name[1] = 101;
+    name[2] = 109;
+    name[3] = 111;
+    name[4] = 0;
+    payload[0] = 65;
+    payload[1] = 66;
+    payload[2] = 10;
+    fd = os_open(name, 1);
+    if (fd >= 0) {
+        count = os_write(fd, payload, 3);
+        output(count);
+        os_close(fd);
+        fd = os_open(name, 0);
+        if (fd >= 0) {
+            count = os_read(fd, buffer, 3);
+            output(count);
+            os_close(fd);
+        }
+    }
+}

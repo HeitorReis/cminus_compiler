@@ -1,0 +1,20 @@
+/* Fonte editavel: soma automatica, N = 10. Saida: 55. */
+
+void main(void)
+{
+    int n;
+    int i;
+    int sum;
+
+    n = 10;
+    i = 1;
+    sum = 0;
+
+    while (i <= n) {
+        sum = sum + i;
+        i = i + 1;
+    }
+
+    output(sum);
+    return;
+}

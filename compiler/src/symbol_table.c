@@ -8,6 +8,11 @@
 #define TYPE_VOID 2
 #define TYPE_ARRAY 3
 
+static int softwareOsEnabled(void) {
+    const char *profile = getenv("CMINUS_SOFTWARE_OS");
+    return profile && strcmp(profile, "1") == 0;
+}
+
 static void appendLine(LineNode **head, int line) {
     LineNode *node = malloc(sizeof(*node));
     if (!node) {
@@ -84,6 +89,53 @@ Symbol *resolveSymbol(
 
 void initSymbolTable(SymbolTable *table) {
     table->head = NULL;
+    const char *profile = getenv("CMINUS_MICROOS");
+    if (softwareOsEnabled()) {
+        struct {
+            const char *name;
+            int result, count, args[2];
+        } builtins[] = {
+            {"hw_switch", TYPE_VOID, 2, {TYPE_ARRAY, TYPE_ARRAY}},
+            {"hw_poll", TYPE_INT, 0, {0}},
+            {"hw_available", TYPE_INT, 0, {0}},
+            {"hw_send", TYPE_INT, 1, {TYPE_INT}},
+            {"hw_entry", TYPE_INT, 1, {TYPE_INT}},
+            {"hw_arm", TYPE_VOID, 2, {TYPE_ARRAY, TYPE_ARRAY}},
+            {"hw_map", TYPE_VOID, 1, {TYPE_INT}},
+            {"hw_install", TYPE_VOID, 2, {TYPE_INT, TYPE_INT}},
+            {"hw_trap", TYPE_INT, 2, {TYPE_INT, TYPE_INT}},
+            {"hw_cause", TYPE_INT, 0, {0}},
+            {"hw_read", TYPE_INT, 1, {TYPE_INT}},
+            {"hw_write", TYPE_VOID, 2, {TYPE_INT, TYPE_INT}},
+        };
+        for (size_t i = 0; i < sizeof(builtins) / sizeof(builtins[0]); ++i) {
+            declareSymbol(table, builtins[i].name, "global", SYMBOL_FUNC,
+                          0, builtins[i].result, 0);
+            setFunctionParams(table, builtins[i].name, "global",
+                              builtins[i].count, builtins[i].args);
+        }
+    } else if (profile && strcmp(profile, "1") == 0) {
+        struct {
+            const char *name;
+            int result, count, args[3];
+        } builtins[] = {
+            {"yield", TYPE_VOID, 0, {0}},
+            {"exit", TYPE_VOID, 1, {TYPE_INT}},
+            {"getpid", TYPE_INT, 0, {0}},
+            {"os_open", TYPE_INT, 2, {TYPE_ARRAY, TYPE_INT}},
+            {"os_read", TYPE_INT, 3, {TYPE_INT, TYPE_ARRAY, TYPE_INT}},
+            {"os_write", TYPE_INT, 3, {TYPE_INT, TYPE_ARRAY, TYPE_INT}},
+            {"os_close", TYPE_INT, 1, {TYPE_INT}},
+            {"os_remove", TYPE_INT, 1, {TYPE_ARRAY}},
+            {"os_rename", TYPE_INT, 2, {TYPE_ARRAY, TYPE_ARRAY}},
+        };
+        for (size_t i = 0; i < sizeof(builtins) / sizeof(builtins[0]); ++i) {
+            declareSymbol(table, builtins[i].name, "global", SYMBOL_FUNC,
+                          0, builtins[i].result, 0);
+            setFunctionParams(table, builtins[i].name, "global",
+                              builtins[i].count, builtins[i].args);
+        }
+    }
 }
 
 void freeSymbolTable(SymbolTable *table) {
@@ -125,6 +177,11 @@ void declareSymbol(
     int          dataType,
     int          array_size
 ) {
+    /* main.c registers legacy I/O at line zero before parsing user code. */
+    if (softwareOsEnabled() && declLine == 0 &&
+        (strcmp(name, "input") == 0 || strcmp(name, "output") == 0)) {
+        return;
+    }
     Symbol *sym = getSymbol(table, name, scope);
     if (sym) {
         appendLine(&sym->declLines, declLine);

@@ -2,7 +2,7 @@ import collections
 import re
 from dataclasses import dataclass
 
-from constants import STACK_WORDS
+from constants import STACK_WORDS, SOFTWARE_OS_STATIC_WORDS
 
 CONDITION_CODES = {
     'do': '0000',
@@ -37,6 +37,17 @@ INSTRUCTION_INFO = {
     'load': ('01', '0001'),
     'b': ('11', '0000'),
     'bl': ('11', '1000'),
+    'sys': ('10', '0000'),
+    'ctx': ('10', '0001'),
+    'rx': ('10', '0010'),
+    'tx': ('10', '0011'),
+    'avail': ('10', '0100'),
+    'arm': ('10', '0101'),
+    'map': ('10', '0110'),
+    'install': ('10', '0111'),
+    'trap': ('10', '1000'),
+    'cause': ('10', '1001'),
+    'lit': ('10', '1010'),
 }
 
 CONDITION_SUFFIXES = sorted([suffix for suffix in CONDITION_CODES if suffix != 'do'], key=len, reverse=True)
@@ -80,8 +91,23 @@ class ParsedInstruction:
 
 
 class FullCode:
-    def __init__(self, assembly_code_lines):
+    def __init__(self, assembly_code_lines, microos=False, data_limit=None, software_os=False,
+                 text_origin=0, compact_literals=False):
         self.assembly_list = [line.strip() for line in assembly_code_lines if line.strip()]
+        self.microos = microos
+        self.software_os = software_os
+        if compact_literals and not software_os:
+            raise ValueError("compact literals require the software OS profile")
+        self.compact_literals = compact_literals
+        self._literal_move_size = 1 if compact_literals else (4 if software_os else 2)
+        if microos and software_os:
+            raise ValueError("microOS hardware and software OS profiles are distinct")
+        self.data_limit = data_limit
+        if not isinstance(text_origin, int) or isinstance(text_origin, bool) or text_origin < 0:
+            raise ValueError("text_origin must be a nonnegative word address")
+        self.text_origin = text_origin
+        self.text_words = []
+        self.data_image = []
         self.response = '-> Success'
         self.debug_output = ''
         self.full_code = ''
@@ -129,9 +155,13 @@ class FullCode:
                 label, directive = [part.strip() for part in line.split(':', 1)]
                 if directive.startswith('.space'):
                     amount = int(directive.split(None, 1)[1], 0)
+                    if (self.microos or self.software_os) and amount < 0:
+                        raise ValueError("negative .space size")
                     self.data_entries.append((label, 'space', amount))
                 elif directive.startswith('.word'):
                     value = int(directive.split(None, 1)[1], 0)
+                    if (self.microos or self.software_os) and not -(1 << 31) <= value <= WORD_MASK_32:
+                        raise ValueError(".word value does not fit in 32 bits")
                     self.data_entries.append((label, 'word', value))
                 else:
                     raise ValueError(f"unsupported data directive '{line}'")
@@ -145,6 +175,19 @@ class FullCode:
 
         mnemonic, operands_text = [part.strip() for part in line.split(':', 1)]
         base_name, cond, supp = self._split_mnemonic(mnemonic)
+
+        if base_name == 'lit' and (not self.compact_literals or mnemonic != 'lit'):
+            raise ValueError("LIT requires compact_literals and canonical spelling")
+
+        if base_name == 'sys' and mnemonic != 'sys':
+            raise ValueError("SYS only accepts the canonical unconditional 'sys: N' form")
+        if base_name == 'sys' and not self.microos:
+            raise ValueError("SYS requires the microOS assembly profile")
+        if base_name in ('ctx', 'rx', 'tx', 'avail', 'arm', 'map', 'install', 'trap', 'cause'):
+            if not self.software_os or mnemonic != base_name:
+                raise ValueError("CTX/RX/TX require the software OS profile and canonical spelling")
+        if (self.microos or self.software_os) and base_name in ('load', 'store') and 'i' in supp:
+            raise ValueError("microOS memory instructions require a register address")
 
         if base_name not in INSTRUCTION_INFO:
             raise ValueError(f"unknown opcode '{base_name}'")
@@ -193,6 +236,28 @@ class FullCode:
     def _parse_operands(self, base_op, operands_text, supp):
         operands = {}
 
+        if base_op in ('ctx', 'rx', 'tx', 'avail', 'arm', 'map', 'install', 'trap', 'cause'):
+            registers = [part.strip() for part in operands_text.split(',')]
+            expected = 1 if base_op in ('rx', 'avail', 'map', 'cause') else 2
+            if len(registers) != expected:
+                raise ValueError(f"{base_op} expects {expected} register operands")
+            for register in registers:
+                register_bits(register)
+            if base_op in ('ctx', 'arm', 'install', 'trap'):
+                return {'rd': 'r0', 'rh': registers[0], 'op2': registers[1]}
+            if base_op == 'map':
+                return {'rd': 'r0', 'rh': registers[0], 'op2': 'r0'}
+            return {'rd': registers[0], 'rh': registers[1] if base_op == 'tx' else 'r0',
+                    'op2': 'r0'}
+
+        if base_op == 'sys':
+            if not re.fullmatch(r'[0-9]+', operands_text):
+                raise ValueError("SYS requires an unsigned decimal service ID")
+            service = int(operands_text)
+            if not 0 <= service <= 1023:
+                raise ValueError("SYS service ID must be in 0..1023")
+            return {'service': service}
+
         if base_op in ('b', 'bl'):
             target = operands_text.strip()
             if not target:
@@ -223,14 +288,14 @@ class FullCode:
 
         left_side, right_side = [part.strip() for part in operands_text.split('=', 1)]
 
-        if base_op == 'load':
+        if base_op in ('load', 'lit'):
             if not (right_side.startswith('[') and right_side.endswith(']')):
                 raise ValueError(f"invalid load source '{right_side}'")
             address = right_side[1:-1].strip()
             operands['rd'] = left_side
             operands['rh'] = 'r0'
             operands['op2'] = address
-            operands['resolved_supp'] = 'na' if REGISTER_PATTERN.fullmatch(address) else 'i'
+            operands['resolved_supp'] = 'na' if base_op == 'lit' or REGISTER_PATTERN.fullmatch(address) else 'i'
             return operands
 
         if base_op == 'store':
@@ -285,7 +350,7 @@ class FullCode:
             new_sizes = {}
             plans = {}
             instruction_index = 0
-            current_address = 0
+            current_address = self.text_origin
 
             for entry_type, payload in self.text_entries:
                 if entry_type == 'label':
@@ -306,7 +371,7 @@ class FullCode:
 
     def _rebuild_text_labels(self):
         self.text_labels = {}
-        current_address = 0
+        current_address = self.text_origin
         instruction_index = 0
         for entry_type, payload in self.text_entries:
             if entry_type == 'label':
@@ -336,9 +401,11 @@ class FullCode:
 
         if instruction.base_op == 'mov' and 'i' in instruction.supp:
             value = self._resolve_symbol_or_int(instruction.operands['op2'])
+            if (self.microos or self.software_os) and not -(1 << 31) <= value <= WORD_MASK_32:
+                raise ValueError("MOV constant does not fit in 32 bits")
             if -512 <= value <= 511:
                 return {'kind': 'single', 'size': 1}
-            return {'kind': 'literal_move', 'size': 2, 'value': value}
+            return {'kind': 'literal_move', 'size': self._literal_move_size, 'value': value}
 
         if instruction.base_op in ('b', 'bl') and not REGISTER_PATTERN.fullmatch(instruction.operands['target']):
             target = instruction.operands['target']
@@ -352,7 +419,7 @@ class FullCode:
             offset = target_address - current_address
             if -512 <= offset <= 511:
                 return {'kind': 'single', 'size': 1}
-            move_size = 1 if -512 <= target_address <= 511 else 2
+            move_size = 1 if -512 <= target_address <= 511 else self._literal_move_size
             return {
                 'kind': 'long_branch',
                 'size': move_size + 1,
@@ -383,6 +450,8 @@ class FullCode:
             next_address += 1
 
         self.symbol_table.update(self.literal_addresses)
+        if self.data_limit is not None and next_address > self.data_limit:
+            raise ValueError(f"data/globals/literals need {next_address} words; limit is {self.data_limit}")
 
     def _encode(self):
         encoded_lines = []
@@ -390,7 +459,7 @@ class FullCode:
         listing_lines = []
 
         instruction_index = 0
-        current_address = 0
+        current_address = self.text_origin
         for entry_type, payload in self.text_entries:
             if entry_type == 'label':
                 continue
@@ -405,6 +474,8 @@ class FullCode:
                 current_address += 1
             instruction_index += 1
 
+        self.text_words = [int(word, 2) for word in encoded_lines]
+        data_start = len(encoded_lines)
         for label, directive, value in self.data_entries:
             if directive == 'word':
                 encoded_lines.append(format(value & WORD_MASK_32, '032b'))
@@ -421,6 +492,11 @@ class FullCode:
             debug_lines.append(f"{encoded_lines[-1]} -> literal {label} = {value}")
             listing_lines.append(f"literal {label} = {value}")
 
+        self.data_image = [int(word, 2) for word in encoded_lines[data_start:]]
+        if self.microos or self.software_os:
+            encoded_lines = encoded_lines[:data_start]
+            debug_lines = debug_lines[:data_start]
+            listing_lines = listing_lines[:data_start]
         self.full_code = '\n'.join(encoded_lines)
         self.debug_output = '\n'.join(debug_lines)
         self.machine_code_listing = listing_lines
@@ -433,6 +509,32 @@ class FullCode:
         if plan['kind'] == 'literal_move':
             literal_label = self.literal_pool[plan['value']]
             literal_address = self.literal_addresses[literal_label]
+            if self.software_os:
+                limit = self.data_limit if self.data_limit is not None else SOFTWARE_OS_STATIC_WORDS
+                if not 0 <= literal_address < limit:
+                    raise ValueError("software OS literal is outside static memory")
+                if self.compact_literals:
+                    concrete = ParsedInstruction(instruction.original, 'lit', 'lit', instruction.cond,
+                                                 'na', {'rd': instruction.operands['rd'],
+                                                        'op2': str(literal_address)})
+                    return [{'instruction': concrete, 'debug':
+                             f"{instruction.original} -> lit [{literal_address}]"}]
+                # Fixed-size expansion keeps label relaxation stable above addr511.
+                scratch = 'r27'
+                operations = [('mov', 'r0', literal_address // 16),
+                              ('mul', scratch, 16), ('add', scratch, literal_address % 16)]
+                expanded = []
+                for opcode, source, value in operations:
+                    concrete = ParsedInstruction(instruction.original, opcode + 'i', opcode,
+                                                 instruction.cond, 'i',
+                                                 {'rd': scratch, 'rh': source, 'op2': str(value)})
+                    expanded.append({'instruction': concrete, 'debug':
+                                     f"{instruction.original} -> literal address {literal_address}"})
+                concrete = ParsedInstruction(instruction.original, 'load', 'load', instruction.cond,
+                                             'na', {'rd': instruction.operands['rd'],
+                                                    'rh': 'r0', 'op2': scratch})
+                return expanded + [{'instruction': concrete, 'debug':
+                                    f"{instruction.original} -> load literal"}]
             if not (-512 <= literal_address <= 511):
                 raise ValueError(f"literal address {literal_address} out of 10-bit range")
             scratch = 'r27'
@@ -478,7 +580,8 @@ class FullCode:
             )
             move_plan = {'kind': 'single', 'size': 1}
             if not (-512 <= target_address <= 511):
-                move_plan = {'kind': 'literal_move', 'size': 2, 'value': target_address}
+                move_plan = {'kind': 'literal_move', 'size': self._literal_move_size,
+                             'value': target_address}
             move_sequence = self._expand_instruction(first_phase, move_plan, current_address)
             return move_sequence + [{'instruction': branch_to_reg, 'debug': f"{instruction.original} -> long branch"}]
 
@@ -492,6 +595,15 @@ class FullCode:
         supp_bits = SUPPORT_BITS[instruction.supp]
 
         binary = cond_bits + type_bits + supp_bits + funct_bits
+
+        if instruction.base_op == 'lit':
+            address = self._resolve_symbol_or_int(instruction.operands['op2'])
+            if not 0 <= address < (1 << 15):
+                raise ValueError("LIT address does not fit in 15 bits")
+            return binary + register_bits(instruction.operands['rd']) + format(address, '015b')
+
+        if instruction.base_op == 'sys':
+            return binary + '0' * 10 + format(instruction.operands['service'], '010b')
 
         if instruction.base_op in ('b', 'bl'):
             target = instruction.operands['target']
@@ -552,7 +664,9 @@ class FullCode:
             supp_name = next((name for name, bits in SUPPORT_BITS.items() if bits == supp_bits), 'unknown')
             opcode_name = next((name for name, info in INSTRUCTION_INFO.items() if info == (type_bits, funct_bits)), 'data')
 
-            if type_bits == '11':
+            if opcode_name == 'lit':
+                opcode_text = f"lit {cond_name} r{int(line[12:17], 2)} = [{int(line[17:], 2)}]"
+            elif type_bits == '11':
                 target_payload = line[12:]
                 if supp_name == 'na':
                     opcode_text = f"{opcode_name} {cond_name} r{int(target_payload[10:15], 2)}"

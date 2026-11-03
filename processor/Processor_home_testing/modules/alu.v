@@ -1,7 +1,8 @@
-module alu (
+module alu #(parameter SOFTWARE_OS=0) (
 	input signed [31:0] A,
 	input signed [31:0] B,
 	input signed [31:0] peripheral_value,
+	input [31:0] software_div_result,
 	input [1:0] TypeCode,
 	input [3:0] OpCode,
 	output reg signed [31:0] result,
@@ -26,7 +27,10 @@ module alu (
 						4'b0000: result = A + B; // ADD
 						4'b0001: result = A - B; // SUB
 						4'b0010: result = A * B; // MUL
-						4'b0011: result = A / B; // DIV
+						4'b0011: begin
+							if (SOFTWARE_OS) result = software_div_result;
+							else result = A / B;
+						end
 						4'b0100: result = A & B; // AND
 						4'b0101: result = A | B; // OR
 						4'b0110: result = A ^ B; // XOR

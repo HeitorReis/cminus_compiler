@@ -1,0 +1,192 @@
+\documentclass[
+  12pt,
+  oneside,
+  a4paper,
+  english,
+  brazilian
+]{abntex2}
+
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{indentfirst}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\titulo{Planejamento do Sistema Operacional microOS}
+\autor{Heitor Gabriel Barroso Reis}
+\local{São José dos Campos, Brasil}
+\data{Setembro de 2026}
+\instituicao{
+  Docente: Prof. Dr. Luiz Eduardo Galvão Martins
+  \par
+  Universidade Federal de São Paulo, UNIFESP
+  \par
+  Instituto de Ciência e Tecnologia, Campus São José dos Campos
+}
+\tipotrabalho{Relatório Técnico de Planejamento}
+\preambulo{Relatório apresentado à Universidade Federal de São Paulo como parte das atividades da disciplina de Laboratório de Sistemas Operacionais.}
+
+\makeatletter
+\hypersetup{
+  pdftitle={\@title},
+  pdfauthor={\@author},
+  pdfsubject={\imprimirpreambulo},
+  pdfcreator={LaTeX with abnTeX2},
+  pdfkeywords={sistemas operacionais}{microOS}{FPGA}{Arduino},
+  hidelinks,
+  bookmarksdepth=4,
+  hypertexnames=false
+}
+\makeatother
+
+\setlength{\parindent}{1.3cm}
+\setlength{\parskip}{0.2cm}
+\renewcommand{\arraystretch}{1.12}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\ABNTEXcaptiondelim}{. }
+
+\begin{document}
+\selectlanguage{brazilian}
+\frenchspacing
+
+\imprimircapa
+
+\textual
+
+\section{Introdução}
+
+O projeto possui um processador de 32 bits descrito em Verilog, com memória de instruções, memória de dados, banco de registradores e instruções de entrada e saída. O objetivo desta etapa é definir o Sistema Operacional que será desenvolvido para essa plataforma.
+
+O microOS será um sistema pequeno, voltado ao estudo dos mecanismos básicos de um Sistema Operacional. Os programas serão compilados externamente e armazenados como imagens binárias. O microOS ficará responsável por carregá-los, controlar sua execução e fornecer acesso aos dispositivos.
+
+A proposta considera os requisitos apresentados para o laboratório: escalonamento e troca de contexto, organização da memória, criação, renomeação e remoção de arquivos, modularização dos dispositivos de entrada e saída, BIOS, HD simulado e shell de comandos.
+
+\section{Definição do microOS}
+
+O microOS será organizado como um núcleo monolítico. Os serviços de processos, memória, arquivos e entrada e saída serão executados no mesmo núcleo. Essa organização foi escolhida por ser adequada ao tamanho do projeto e por facilitar a integração com o processador desenvolvido.
+
+A organização prevista é a seguinte:
+
+\begin{itemize}
+  \item \textbf{Tarefas C- estáticas}: shell, diagnóstico, teste de concorrência e teste de arquivos.
+  \item \textbf{microOS}: escalonador, PCBs, partições de memória, MicroFS, filas e chamadas ao núcleo.
+  \item \textbf{Drivers}: console, entrada manual, interface Arduino e dispositivo de armazenamento.
+  \item \textbf{Processador e FPGA}: ISA de 32 bits, ROM, RAM, instruções \texttt{in} e \texttt{out}, PC e registradores.
+\end{itemize}
+
+O processador atual não possui temporizador, mecanismo completo de interrupção, modo privilegiado ou proteção de memória. Esses recursos deverão ser adicionados somente quando forem necessários para a implementação. A primeira validação poderá utilizar troca cooperativa de tarefas, mas a versão final deverá permitir preempção por temporizador.
+
+\section{Gerenciamentos do Sistema Operacional}
+
+\subsection{Gerenciamento de processos}
+
+Cada programa em execução terá um Bloco de Controle de Processo, denominado PCB. Essa estrutura guardará o identificador do processo, seu estado, o contador de programa, o ponteiro de pilha, os registradores salvos, a região de memória utilizada e o motivo de um possível bloqueio.
+
+Os processos poderão estar nos estados NOVO, PRONTO, EXECUTANDO, BLOQUEADO e TERMINADO. O escalonador utilizará o algoritmo \emph{round-robin}. Os processos prontos serão mantidos em uma fila circular. Quando o tempo de execução de um processo terminar, seu contexto será salvo e o próximo processo da fila receberá a CPU. Processos que aguardam uma operação de entrada e saída permanecerão bloqueados até a conclusão dessa operação.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  >=Latex,
+  state/.style={draw, minimum width=23mm, minimum height=8mm, align=center, font=\small},
+  node distance=8mm and 9mm
+]
+  \node[state] (new) {NOVO};
+  \node[state, right=of new] (ready) {PRONTO};
+  \node[state, right=of ready] (run) {EXECUTANDO};
+  \node[state, below=of run] (block) {BLOQUEADO};
+  \node[state, right=of run] (end) {TERMINADO};
+  \draw[->] (new) -- (ready);
+  \draw[->] (ready) -- (run);
+  \draw[->] (run.north) .. controls +(0,6mm) and +(0,6mm) .. (ready.north);
+  \draw[->] (run) -- (block);
+  \draw[->] (block.west) -| (ready.south);
+  \draw[->] (run) -- (end);
+\end{tikzpicture}
+\caption{Estados previstos para os processos}
+\label{fig:estados-processos}
+\legend{Fonte: O autor.}
+\end{figure}
+
+O shell permitirá executar um programa sem preempção ou até dez programas em modo multitarefa. Para a preempção, o processador deverá receber um temporizador e um mecanismo de interrupção capaz de salvar o estado atual e transferir o controle ao núcleo. Enquanto esse suporte não estiver pronto, a troca de tarefas será testada por chamadas voluntárias ao escalonador.
+
+\subsection{Gerenciamento de memória}
+
+A memória de dados atual possui apenas 64 posições endereçáveis e deverá ser ampliada. A nova capacidade será definida após a medição do espaço utilizado pelo núcleo e pelos programas de teste.
+
+A RAM será dividida em uma área do núcleo, uma área de buffers e até dez partições fixas destinadas aos programas. Cada PCB guardará a base e o limite da partição atribuída ao processo. Um mapa de ocupação indicará quais partições estão livres.
+
+O uso de partições fixas simplifica a alocação e evita fragmentação externa. Pode ocorrer desperdício dentro de uma partição, mas essa limitação é aceitável para o projeto. A primeira versão não utilizará paginação, memória virtual ou \emph{swap}.
+
+\subsection{Gerenciamento de arquivos}
+
+O sistema de arquivos do projeto será chamado MicroFS. Sua função será organizar os programas e demais arquivos armazenados no HD simulado. O sistema terá um único diretório e uma tabela simples para controlar os blocos livres e a sequência de blocos pertencentes a cada arquivo.
+
+O MicroFS deverá permitir listar, criar, abrir, ler, escrever, fechar, renomear e remover arquivos. As funções mínimas exigidas pelo laboratório são criar, renomear e remover. As demais operações são necessárias para o uso dos arquivos pelo shell.
+
+O HD simulado será implementado com um cartão SD, uma EEPROM ou outro meio persistente conectado ao Arduino. O Arduino fará a leitura e a escrita de blocos. O controle de nomes, tamanhos e espaço livre permanecerá no microOS.
+
+\subsection{Gerenciamento de entrada e saída}
+
+Os dispositivos serão acessados por drivers com funções de inicialização, leitura, escrita e controle. Essa separação permitirá substituir um dispositivo sem alterar o restante do núcleo.
+
+A entrada manual continuará utilizando três bits de valor e um sinal de confirmação para a instrução \texttt{in}. A saída produzida por \texttt{out} será exibida no display da placa. O Arduino fornecerá um console serial para os comandos do shell e controlará o armazenamento externo.
+
+A comunicação entre Arduino e FPGA deverá ser bidirecional. A proposta inicial utiliza uma ligação serial síncrona, preferencialmente SPI. Cada operação terá confirmação e tempo limite. Quando um processo solicitar um dado que ainda não está disponível, ele será colocado no estado BLOQUEADO. Ao término da operação, retornará para a fila de processos prontos.
+
+\section{BIOS, shell e desenvolvimento}
+
+\subsection{BIOS}
+
+A BIOS fará o teste inicial dos componentes, identificará o dispositivo de armazenamento, localizará a imagem do microOS, carregará o sistema na memória e iniciará o processador. Parte dessa rotina poderá ficar no firmware do Arduino e parte em um pequeno controlador de partida na FPGA.
+
+A memória de instruções atual é inicializada como ROM. Para carregar o microOS a partir do HD simulado, será necessário permitir a escrita durante a inicialização ou reservar uma pequena ROM somente para a rotina de partida.
+
+\subsection{Shell}
+
+O shell será a interface do usuário. Ele deverá executar um programa sem preempção, executar até dez programas com preempção, listar arquivos, criar arquivos, renomear arquivos, remover arquivos, consultar o estado dos processos e iniciar o diagnóstico do sistema.
+
+\subsection{Etapas de desenvolvimento}
+
+\begin{table}[H]
+\centering
+\ABNTEXfontereduzida
+\caption{Etapas previstas para o desenvolvimento}
+\label{tab:etapas}
+\begin{tabularx}{\textwidth}{p{0.10\textwidth} p{0.24\textwidth} X}
+\toprule
+\textbf{Etapa} & \textbf{Entrega} & \textbf{Resultado esperado} \\
+\midrule
+1 & Base do sistema & Memória, reset, temporizador e comunicação definidos. \\
+2 & Núcleo & PCBs, chamadas ao núcleo e partições funcionando. \\
+3 & Processos & Troca de contexto e escalonamento de até dez programas. \\
+4 & Arduino e drivers & Console, entrada, saída e armazenamento acessíveis. \\
+5 & MicroFS e shell & Operações de arquivos e comandos do usuário funcionando. \\
+\bottomrule
+\end{tabularx}
+\legend{Fonte: O autor.}
+\end{table}
+
+Os testes serão realizados no modelo do processador, na simulação do circuito e na placa. Serão verificados a troca de contexto, o bloqueio por entrada e saída, a falta de memória, os erros de arquivo, a falha de comunicação e a reinicialização.
+
+\section{Conclusão}
+
+O microOS utilizará PCBs e escalonamento \emph{round-robin}, memória dividida em partições fixas, MicroFS e drivers. O Arduino fornecerá o console e o armazenamento externo. O desenvolvimento exige a ampliação da memória e a inclusão de temporizador e interrupções. Ao final, a plataforma deverá executar o microOS, oferecer um shell e demonstrar os quatro gerenciamentos solicitados no laboratório.
+
+\subsection*{Referências}
+
+{\footnotesize
+\noindent ARPACI-DUSSEAU, R.; ARPACI-DUSSEAU, A. \emph{Operating Systems: Three Easy Pieces}. Version 1.10, 2023.
+
+\noindent TANENBAUM, A.; BOS, H. \emph{Modern Operating Systems}. 4. ed. Pearson, 2015.
+}
+
+\end{document}

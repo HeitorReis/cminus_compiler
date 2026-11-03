@@ -1,4 +1,4 @@
-module CPSR_module	(
+module CPSR_module #(parameter SOFTWARE_OS=0) (
 
 	input [31:0] ALUresult,
 	
@@ -13,12 +13,17 @@ module CPSR_module	(
 	
 	output write_condition,
 	
-	output [3:0] current_flags // Test
+	output [3:0] current_flags,
+	input reset,
+	input context_hold,
+	input context_load,
+	input [3:0] context_flags
 	
 );
 
 	wire [3:0] currrent_flags;
 	wire [3:0] new_flags;
+	assign current_flags = currrent_flags;
 
 	FlagVerifier FlagVerifier(
 
@@ -29,7 +34,7 @@ module CPSR_module	(
 
 	);
 
-	CPSRegister CPSRegister(
+	CPSRegister #(.SOFTWARE_OS(SOFTWARE_OS)) CPSRegister(
 		// Set Condition code
 		.should_set(set_cond_bit),
 		.write_condition(write_condition),
@@ -39,7 +44,9 @@ module CPSR_module	(
 		
 		.clock(clock),
 		
-		.current_states_reg(currrent_flags)
+		.current_states_reg(currrent_flags),
+		.reset(reset), .context_hold(context_hold),
+		.context_load(context_load), .context_flags(context_flags)
 	);
 
 

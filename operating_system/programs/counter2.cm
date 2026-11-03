@@ -1,0 +1,9 @@
+void main(void) {
+    int count;
+    count = 101;
+    while (count <= 104) {
+        output(count);
+        yield();
+        count = count + 1;
+    }
+}

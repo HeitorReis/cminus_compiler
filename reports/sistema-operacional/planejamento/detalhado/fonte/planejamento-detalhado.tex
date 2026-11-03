@@ -1,0 +1,105 @@
+\documentclass[
+  12pt,
+  oneside,
+  a4paper,
+  brazilian
+]{abntex2}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\usepackage[alf]{abntex2cite}
+\citebrackets()
+
+\titulo{Planejamento do Sistema Operacional microOS}
+\autor{Heitor Gabriel Barroso Reis}
+\local{São José dos Campos -- Brasil}
+\data{Setembro de 2026}
+\instituicao{
+  Universidade Federal de São Paulo -- UNIFESP
+  \par
+  Instituto de Ciência e Tecnologia -- Campus São José dos Campos
+}
+\tipotrabalho{Relatório Técnico de Planejamento}
+\preambulo{Entrega de planejamento do Sistema Operacional educacional proposto para o processador ARM-like e para a cadeia de compilação C- do projeto.}
+
+\definecolor{linkblue}{RGB}{24,76,124}
+\makeatletter
+\hypersetup{
+  pdftitle={\@title},
+  pdfauthor={\@author},
+  pdfsubject={\imprimirpreambulo},
+  pdfcreator={LaTeX with abnTeX2},
+  pdfkeywords={sistemas operacionais}{planejamento}{microOS}{FPGA}{C-minus},
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  bookmarksdepth=4,
+  hypertexnames=false
+}
+\makeatother
+
+\setlength{\parindent}{1.3cm}
+\setlength{\parskip}{0.18cm}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+\selectlanguage{brazilian}
+\frenchspacing
+
+\imprimircapa
+\imprimirfolhaderosto*
+
+\begin{resumo}
+Este relatório apresenta o planejamento do microOS, Sistema Operacional educacional proposto para a plataforma ARM-like e para o compilador C- do projeto. A primeira versão prevê até quatro tarefas cooperativas, memória dividida em partições fixas, sistema de arquivos MicroFS e E/S mediada por drivers. O texto distingue recursos comprovados no repositório, decisões ainda não implementadas e evoluções que dependem de suporte arquitetural. Também define requisitos, chamadas ao núcleo, etapas de desenvolvimento e critérios de aceitação.
+
+\vspace{\onelineskip}
+\noindent
+\textbf{Palavras-chave}: Sistemas Operacionais. Escalonamento cooperativo. Gerenciamento de memória. Sistema de arquivos. FPGA.
+\end{resumo}
+
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\clearpage
+
+\textual
+
+\chapter{Introdução}
+\label{cap:planejamento-introducao}
+
+O projeto já dispõe de um processador ARM-like, um compilador C-, um montador e um modelo executável. O Sistema Operacional ainda não foi implementado. Esta entrega usa a plataforma existente como restrição de projeto e define o que deverá ser construído no próximo laboratório.
+
+O objetivo é selecionar mecanismos para processos, memória, arquivos e dispositivos de E/S, transformá-los em uma especificação verificável e organizar sua implementação em etapas. As propostas não são apresentadas como funcionalidades concluídas.
+
+O primeiro capítulo confronta as alternativas com as limitações da plataforma. O segundo define o microOS e sua interface. O terceiro estabelece pré-requisitos, fases e evidências de aceitação.
+
+\input{conteudo.tex}
+
+\chapter{Conclusão}
+\label{cap:planejamento-conclusao}
+
+O microOS foi delimitado como um núcleo monolítico de imagem estática, com tarefas cooperativas, quatro partições fixas de memória, MicroFS e dispositivos acessados por descritores. Essas escolhas reduzem dependências de hardware e mantêm os mecanismos observáveis e testáveis no contexto do laboratório.
+
+A implementação depende primeiro da uniformização da RAM, da eliminação da sobreposição entre pilha e globais, da definição do reset, da validação dos clocks e da formalização da ABI de contexto. Preempção, isolamento forte e memória virtual permanecem fora da primeira versão.
+
+Assim, esta entrega encerra a etapa de planejamento: define os contratos do sistema e as evidências exigidas, mas reserva ao relatório final a apresentação da implementação e dos resultados obtidos no modelo, na simulação RTL e na placa.
+
+\postextual
+\bibliographystyle{abntex2-alf}
+\bibliography{referencias}
+
+\end{document}

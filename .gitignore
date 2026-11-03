@@ -92,5 +92,46 @@ entrega1
 !/processor/Processor_home_testing/tests/*.v
 /reference
 
-.agents\skills\home-testing-fpga\RZ301 EP4CE6 development board
-/.agents/skills/home-testing-fpga/RZ301 EP4CE6 development board
+# Artefatos intermediários de LaTeX; PDFs de entrega permanecem versionáveis.
+/reports/**/*.aux
+/reports/**/*.bbl
+/reports/**/*.blg
+/reports/**/*.brf
+/reports/**/*.fdb_latexmk
+/reports/**/*.fls
+/reports/**/*.idx
+/reports/**/*.ilg
+/reports/**/*.ind
+/reports/**/*.lof
+/reports/**/*.log
+/reports/**/*.lot
+/reports/**/*.synctex.gz
+/reports/**/*.toc
+/reports/**/.preview/
+
+# Generated microOS images and local tool caches.
+/operating_system/build/
+/operating_system/target/build/
+/operating_system/target/build-shell/
+/operating_system/preempt/build/
+!/processor/Processor_home_testing/PreemptOS*.v
+!/processor/Processor_home_testing/PreemptOS*.qpf
+!/processor/Processor_home_testing/PreemptOS*.qsf
+**/__pycache__/
+!/processor/Processor_home_testing/MicroOS*.v
+!/processor/Processor_home_testing/MicroOS*.qpf
+!/processor/Processor_home_testing/MicroOS*.qsf
+!/processor/Processor_home_testing/MicroOS*.sdc
+!/processor/Processor_home_testing/SoftwareOS*.v
+!/processor/Processor_home_testing/SoftwareOS*.qpf
+!/processor/Processor_home_testing/SoftwareOS*.qsf
+!/processor/Processor_home_testing/SoftwareOS*.sdc
+!/processor/Processor_home_testing/microos/
+/processor/Processor_home_testing/microos/*
+!/processor/Processor_home_testing/microos/*.v
+!/processor/Processor_home_testing/microos/*.qpf
+!/processor/Processor_home_testing/microos/*.qsf
+!/processor/Processor_home_testing/microos/*.sdc
+!/processor/Processor_home_testing/microos/tests/
+/processor/Processor_home_testing/microos/tests/*
+!/processor/Processor_home_testing/microos/tests/*.v

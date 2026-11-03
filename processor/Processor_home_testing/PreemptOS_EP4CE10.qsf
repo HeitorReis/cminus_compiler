@@ -1,0 +1,81 @@
+# OMDAZZ physical pin selection. Electrical/SPI bench acceptance remains required.
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE10E22C8
+set_global_assignment -name TOP_LEVEL_ENTITY PreemptOS
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY preempt_os_ep4ce10_output
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 4
+set_global_assignment -name OPTIMIZATION_TECHNIQUE SPEED
+set_global_assignment -name FITTER_EFFORT "STANDARD FIT"
+set_global_assignment -name AUTO_RESOURCE_SHARING OFF
+set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to "*|sck_sync[0]"
+set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to "*|mosi_sync[0]"
+set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to "*|cs_sync[0]"
+set_instance_assignment -name SYNCHRONIZER_TOGGLE_RATE 250000 -to "*|sck_sync[0]"
+set_instance_assignment -name SYNCHRONIZER_TOGGLE_RATE 125000 -to "*|mosi_sync[0]"
+set_instance_assignment -name SYNCHRONIZER_TOGGLE_RATE 2000 -to "*|cs_sync[0]"
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+# Internal clock timing only; external SPI paths still require bench qualification.
+set_global_assignment -name SDC_FILE SoftwareOS.sdc
+set_global_assignment -name VERILOG_FILE SoftwareOS.v
+set_global_assignment -name VERILOG_FILE PreemptOS.v
+set_global_assignment -name VERILOG_FILE integrated.v
+set_global_assignment -name VERILOG_FILE mux_write_in_reg.v
+set_global_assignment -name VERILOG_FILE modules/registerBank.v
+set_global_assignment -name VERILOG_FILE modules/PC_main.v
+set_global_assignment -name VERILOG_FILE modules/output_module.v
+set_global_assignment -name VERILOG_FILE modules/output_manager.v
+set_global_assignment -name VERILOG_FILE modules/InstructionMemory.v
+set_global_assignment -name VERILOG_FILE modules/FlagVerifier.v
+set_global_assignment -name VERILOG_FILE modules/FlagDecoder.v
+set_global_assignment -name VERILOG_FILE modules/DataMemory.v
+set_global_assignment -name VERILOG_FILE modules/CPSRegister.v
+set_global_assignment -name VERILOG_FILE modules/CPSR_module.v
+set_global_assignment -name VERILOG_FILE modules/ControlUnit.v
+set_global_assignment -name VERILOG_FILE modules/ALUControl.v
+set_global_assignment -name VERILOG_FILE modules/alu.v
+set_global_assignment -name VERILOG_FILE modules/home_display.v
+set_global_assignment -name VERILOG_FILE modules/software_os_extensions.v
+set_global_assignment -name VERILOG_FILE modules/software_os_divider.v
+set_global_assignment -name VERILOG_FILE modules/software_os_spi.v
+set_location_assignment PIN_23 -to CLOCK_50
+set_location_assignment PIN_25 -to RESET_N
+set_location_assignment PIN_87 -to LED
+set_location_assignment PIN_133 -to DIG[0]
+set_location_assignment PIN_135 -to DIG[1]
+set_location_assignment PIN_136 -to DIG[2]
+set_location_assignment PIN_137 -to DIG[3]
+set_location_assignment PIN_128 -to SEG[0]
+set_location_assignment PIN_121 -to SEG[1]
+set_location_assignment PIN_125 -to SEG[2]
+set_location_assignment PIN_129 -to SEG[3]
+set_location_assignment PIN_132 -to SEG[4]
+set_location_assignment PIN_126 -to SEG[5]
+set_location_assignment PIN_124 -to SEG[6]
+set_location_assignment PIN_127 -to SEG[7]
+set_location_assignment PIN_11 -to SPI_CS_N
+set_location_assignment PIN_7 -to SPI_MOSI
+set_location_assignment PIN_2 -to SPI_SCK
+set_location_assignment PIN_3 -to SPI_MISO
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SPI_CS_N
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SPI_MOSI
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SPI_SCK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SPI_MISO
+set_parameter -name ROM_MIF "../../operating_system/preempt/build/rom.mif"
+set_parameter -name DATA_MIF "../../operating_system/preempt/build/ram.mif"
+
+set_global_assignment -name LAST_QUARTUS_VERSION "20.1.1 Lite Edition"
+set_global_assignment -name ENABLE_OCT_DONE OFF
+set_global_assignment -name USE_CONFIGURATION_DEVICE OFF
+set_global_assignment -name CRC_ERROR_OPEN_DRAIN OFF
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED"
+set_global_assignment -name OUTPUT_IO_TIMING_NEAR_END_VMEAS "HALF VCCIO" -rise
+set_global_assignment -name OUTPUT_IO_TIMING_NEAR_END_VMEAS "HALF VCCIO" -fall
+set_global_assignment -name OUTPUT_IO_TIMING_FAR_END_VMEAS "HALF SIGNAL SWING" -rise
+set_global_assignment -name OUTPUT_IO_TIMING_FAR_END_VMEAS "HALF SIGNAL SWING" -fall
+set_global_assignment -name CDF_FILE output_files/Chain1.cdf
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+# ROM8192 + RAM3072 + cache512:11776 words, exactly46 M9K at32 bits. Original GPIO/SDC.
+
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

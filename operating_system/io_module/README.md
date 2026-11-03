@@ -1,51 +1,64 @@
-# Arduino FPGA input module
+# Modulo E/S do SO: Arduino UNO R3
 
-This sketch converts a digit received over the Arduino serial port into the
-home FPGA processor's parallel `IN` interface. Values are limited to `0` through
-`7` and are zero-extended to 32 bits by the FPGA wrapper.
+**Nova versao preemptiva:** [preempt_os_io.ino](preempt_os_io/preempt_os_io.ino)
+com `catalog.h` na mesma pasta, para `PreemptOS_EP4CE10.qpf`.
+Roteiro completo em [preempt/README.md](../preempt/README.md). Oferece vinte
+imagens nativas em PROGMEM, mantendo blocos EEPROM e texto. Nao interpreta
+comandos nem escolhe processos. A versao abaixo permanece para o perfil
+cooperativo; as duas versoes de protocolo nao devem ser misturadas.
+O catalogo novo inclui dez versoes automaticas em C-minus (prefixo a) e
+compartilha arrays identicos para caber na flash. Atualizar sketch e SOF
+para selecionar `run auto`; o UNO nao fornece entradas artificiais.
 
-## Wiring
+O firmware atual e
+[software_os_io.ino](software_os_io/software_os_io.ino).
+O UNO faz E/S serial e oferece blocos persistentes em EEPROM; o kernel e o
+sistema de arquivos ficam em C-minus na FPGA. O projeto FPGA e
+[SoftwareOS_EP4CE10.qpf](../../processor/Processor_home_testing/SoftwareOS_EP4CE10.qpf),
+para o chip EP4CE10 da foto. O PC e somente terminal serial textual a115200baud.
 
-| Arduino default | FPGA signal | FPGA package pin | Purpose |
+O console mostra BOOT, INPUT e OUTPUT. Nao ha STATUS periodico: avisos SPI
+aparecem apenas quando o estado de erro muda, com uma mensagem de recuperacao.
+Para aplicar essa versao, reabrir o sketch atualizado e carregar no UNO;
+nao e necessario recompilar a FPGA. Detalhes em [IO.md](../target/IO.md#terminal-usb).
+
+## Guias atuais
+
+- [Shell interpretada na FPGA: comandos e atualizacao das duas placas](../target/SHELL.md).
+- [Implementacao e validacao](../target/README.md).
+- [Uso e comandos](../target/USAGE.md).
+- [Montagem e sequencia de bancada](../target/HARDWARE.md).
+
+## Ligacao logica SPI
+
+| UNO R3 | Sinal FPGA | Sentido | Conversao obrigatoria |
 |---|---|---|---|
-| D2 | `KEY[0]` | `PIN_88` | Value bit 0 (LSB) |
-| D3 | `KEY[1]` | `PIN_89` | Value bit 1 |
-| D4 | `KEY[2]` | `PIN_90` | Value bit 2 (MSB) |
-| D5 | `KEY[3]` | `PIN_91` | Active-low submit/strobe |
-| GND | GND | Board GND | Common reference |
+| D10 | `SPI_CS_N` (CS) | UNO -> FPGA | 5 para 3,3 V |
+| D11 | `SPI_MOSI` | UNO -> FPGA | 5 para 3,3 V |
+| D13 | `SPI_SCK` | UNO -> FPGA | 5 para 3,3 V |
+| D12 | `SPI_MISO` | FPGA -> UNO | Buffer de 3,3 para 5 V |
+| GND | GND | Referencia comum | Sem conversao |
 
-Connect through the development board's header or expansion-board nets that
-route to these FPGA pins; do not attempt to wire directly to the FPGA package.
-The onboard keys/dial switches share these signals on the documented board
-revision. Keep them inactive and ensure they cannot drive against the Arduino.
+Nunca conectar GPIO de 5 V diretamente a FPGA nem unir as linhas de 5 V
+das placas. Alimentar cada placa pela entrada apropriada e compartilhar GND.
+O buffer de MISO deve liberar a saida quando CS estiver alto.
 
-### Voltage warning
+Posicoes definidas em 2026-10-26 no [guia fio a fio](../target/HARDWARE.md):
+P1 11/7/2/3 para CS/MOSI/SCK/MISO e GND na extrema direita. O chip fotografado
+e EP4CE10E22C8N. Os quatro sinais SPI no baseline antigo
+[SoftwareOS.qsf](../../processor/Processor_home_testing/SoftwareOS.qsf)
+estao como `VIRTUAL_PIN`. Nao programar o SOF virtual; seguir o guia de
+hardware para validar conversor/VCCIO antes da montagem. O novo projeto
+SoftwareOS_EP4CE10 ja passou fit/timing interno com pinos reais; nao e teste
+eletrico. Roteiro atual: [WSL/Quartus](../target/PASSO_A_PASSO_WSL.md).
 
-The FPGA interface is **3.3-V LVTTL**. Do not connect 5-V Arduino GPIO directly
-to it. An Arduino Uno, classic Nano, or Mega requires a 5-to-3.3-V logic-level
-shifter on all four Arduino-to-FPGA signals. A 3.3-V Arduino may connect directly
-when its GPIO levels and board power arrangement are compatible. Always connect
-grounds, and do not power the FPGA board from an Arduino GPIO or 3.3-V pin.
+## Historico
 
-## Protocol
+Para medir os divisores com FPGA desconectada existe o sketch temporario
+[voltage_check](voltage_check/README.md). Nao e o firmware do SO: depois da
+medicao restaurar software_os_io. Nao usa SPI nem grava EEPROM.
 
-1. The Arduino holds submit high while idle.
-2. It places the value on the three data lines and waits 3 ms.
-3. It holds submit low for 5 ms, producing the falling edge expected by the
-   processor.
-4. It returns submit high and holds the data for another 3 ms.
-
-The processor remains blocked at `IN` until step 3. There is currently no READY
-or ACK wire from the FPGA, so send a serial digit only when the running program
-is waiting for input. Sending a value before the processor reaches `IN` does not
-queue it; another submit event will be required.
-
-## Use
-
-Open `io_module.ino` in the Arduino IDE, select the correct board and serial
-port, then upload it. Open the Serial Monitor at **115200 baud** and send one
-digit from `0` through `7`. Newline and whitespace are ignored. Send `?` or `h`
-to print the command summary.
-
-The default Arduino pins are declared at the top of the sketch and can be
-changed without altering the FPGA protocol.
+A entrada paralela 0..7 de `io_module.ino`, com D2 a D5, esta preservada no
+[README historico](README-historico.md). Ela nao corresponde ao SPI do SO.
+O firmware `microos_bridge` pertence ao prototipo anterior; para este perfil,
+usar `software_os_io.ino`.

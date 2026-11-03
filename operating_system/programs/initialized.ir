@@ -1,0 +1,8 @@
+value := .word , 123
+main:
+arg value
+call output, 1
+t0 := 700
+arg t0
+call output, 1
+return

@@ -1,0 +1,56 @@
+# Virtual SPI only. This SOF is not qualified for programming the board.
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE6E22C8
+set_global_assignment -name TOP_LEVEL_ENTITY SoftwareOS
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY software_os_output
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 4
+set_global_assignment -name OPTIMIZATION_TECHNIQUE SPEED
+set_global_assignment -name AUTO_RESOURCE_SHARING OFF
+set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to "*|sck_sync[0]"
+set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to "*|mosi_sync[0]"
+set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to "*|cs_sync[0]"
+set_instance_assignment -name SYNCHRONIZER_TOGGLE_RATE 250000 -to "*|sck_sync[0]"
+set_instance_assignment -name SYNCHRONIZER_TOGGLE_RATE 125000 -to "*|mosi_sync[0]"
+set_instance_assignment -name SYNCHRONIZER_TOGGLE_RATE 2000 -to "*|cs_sync[0]"
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name SDC_FILE SoftwareOS.sdc
+set_global_assignment -name VERILOG_FILE SoftwareOS.v
+set_global_assignment -name VERILOG_FILE integrated.v
+set_global_assignment -name VERILOG_FILE mux_write_in_reg.v
+set_global_assignment -name VERILOG_FILE modules/registerBank.v
+set_global_assignment -name VERILOG_FILE modules/PC_main.v
+set_global_assignment -name VERILOG_FILE modules/output_module.v
+set_global_assignment -name VERILOG_FILE modules/output_manager.v
+set_global_assignment -name VERILOG_FILE modules/InstructionMemory.v
+set_global_assignment -name VERILOG_FILE modules/FlagVerifier.v
+set_global_assignment -name VERILOG_FILE modules/FlagDecoder.v
+set_global_assignment -name VERILOG_FILE modules/DataMemory.v
+set_global_assignment -name VERILOG_FILE modules/CPSRegister.v
+set_global_assignment -name VERILOG_FILE modules/CPSR_module.v
+set_global_assignment -name VERILOG_FILE modules/ControlUnit.v
+set_global_assignment -name VERILOG_FILE modules/ALUControl.v
+set_global_assignment -name VERILOG_FILE modules/alu.v
+set_global_assignment -name VERILOG_FILE modules/home_display.v
+set_global_assignment -name VERILOG_FILE modules/software_os_extensions.v
+set_global_assignment -name VERILOG_FILE modules/software_os_divider.v
+set_global_assignment -name VERILOG_FILE modules/software_os_spi.v
+set_location_assignment PIN_23 -to CLOCK_50
+set_location_assignment PIN_25 -to RESET_N
+set_location_assignment PIN_87 -to LED
+set_location_assignment PIN_133 -to DIG[0]
+set_location_assignment PIN_135 -to DIG[1]
+set_location_assignment PIN_136 -to DIG[2]
+set_location_assignment PIN_137 -to DIG[3]
+set_location_assignment PIN_128 -to SEG[0]
+set_location_assignment PIN_121 -to SEG[1]
+set_location_assignment PIN_125 -to SEG[2]
+set_location_assignment PIN_129 -to SEG[3]
+set_location_assignment PIN_132 -to SEG[4]
+set_location_assignment PIN_126 -to SEG[5]
+set_location_assignment PIN_124 -to SEG[6]
+set_location_assignment PIN_127 -to SEG[7]
+set_instance_assignment -name VIRTUAL_PIN ON -to SPI_SCK
+set_instance_assignment -name VIRTUAL_PIN ON -to SPI_MOSI
+set_instance_assignment -name VIRTUAL_PIN ON -to SPI_CS_N
+set_instance_assignment -name VIRTUAL_PIN ON -to SPI_MISO
