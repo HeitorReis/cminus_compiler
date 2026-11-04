@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Mon Nov 02 19:57:49 2026
+Quartus Prime Version : 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+Revision Name : SoftwareOS_EP4CE10
+Top-level Entity Name : SoftwareOS
+Family : Cyclone IV E
+Total logic elements : 4,434
+    Total combinational functions : 3,381
+    Dedicated logic registers : 1,869
+Total registers : 1869
+Total pins : 19
+Total virtual pins : 0
+Total memory bits : 196,608
+Embedded Multiplier 9-bit elements : 6
+Total PLLs : 0

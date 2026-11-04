@@ -1,0 +1,214 @@
+[
+  {
+    "id": "header",
+    "title": "Header da imagem",
+    "panels": [
+      {
+        "label": "Criador · Python no PC",
+        "language": "python",
+        "module": "operating_system.preempt.programs",
+        "file": "operating_system/preempt/programs.py",
+        "anchor": "compile_program",
+        "code": "# Recorte simplificado de compile_program\nheader = [0] * 32\nheader[:7] = [\n    MAGIC, 1, code_count, entry, data_count,\n    sum(machine.text_words) & 0xFFFFFFFF, index\n]\nheader[8:8 + len(name)] = name.encode('ascii')\n# MAGIC = 0x434D5032; entrada relativa a 8192"
+      },
+      {
+        "label": "Intérprete · C-minus na FPGA",
+        "language": "C-minus",
+        "module": "processos e carregador",
+        "file": "operating_system/preempt/process.cm",
+        "anchor": "start_image",
+        "code": "/* Recorte: start_image; demais limites omitidos */\nstatus = request(11, program);\nif (status != 0) return status;\nif (rxdata[0] != 1129140274) return 0 - 8;\nif (rxdata[1] != 1) return 0 - 8;\nif (rxdata[2] < 1) return 0 - 8;\nif (rxdata[2] > 512) return 0 - 8;\nif (rxdata[6] != program) return 0 - 8;\nentries[pid] = rxdata[3] + 8192;\ncodewords[pid] = rxdata[2];\nchecksums[pid] = rxdata[5];"
+      }
+    ],
+    "summary": "Código simplificado/recortado para exposição; não é um arquivo executável completo. O Python cria o cabeçalho de 32 palavras; start_image pede OP_HEADER=11 e interpreta os mesmos campos na FPGA. Também valida entrada e dados, omitidos no recorte. O checksum é armazenado aqui e conferido ao terminar a carga em load_step. Nome ocupa posições 8..15; campos reservados permanecem zero."
+  },
+  {
+    "id": "flash",
+    "title": "Catálogo na flash",
+    "panels": [
+      {
+        "label": "Resposta do Arduino",
+        "language": "cpp",
+        "module": "SoftwareOsIo::Device",
+        "file": "operating_system/io_module/preempt_os_io/preempt_os_io.ino",
+        "anchor": "bool execute(uint32_t arg)",
+        "code": "// Recorte de execute: ramo do catálogo\nif (op == OP_CODE || op == OP_HEADER || op == OP_DATA) {\n  uint32_t program = op == OP_HEADER ? arg\n      : arg / (op == OP_CODE ? 512 : 64);\n  uint16_t offset = op == OP_HEADER ? 0\n      : uint16_t(arg % (op == OP_CODE ? 512 : 64));\n  if (program >= NativeCatalog::COUNT || offset % 32)\n    r.status = STATUS_EINVAL;\n  else for (uint8_t i = 0; i < 32; ++i)\n    r.words[i] = NativeCatalog::read(program, op, offset + i);\n}"
+      },
+      {
+        "label": "Geração de PROGMEM",
+        "language": "python",
+        "module": "operating_system.preempt.programs",
+        "file": "operating_system/preempt/programs.py",
+        "anchor": "catalog_header",
+        "code": "# Recorte: arrays iguais compartilham símbolo\nwords = program[field]\nkey = (field, tuple(words))\nsymbol = arrays.get(key)\nif symbol is not None:\n    symbols[index][field] = symbol\n    continue\nsymbol = f'{field}_{index}'\narrays[key] = symbols[index][field] = symbol\nlines.append(f'const uint32_t {symbol}[{len(words)}] PROGMEM = {{')"
+      }
+    ],
+    "summary": "Código simplificado/recortado para exposição; não é um arquivo executável completo. O gerador emite arrays PROGMEM e deduplica blocos idênticos; NativeCatalog::read usa pgm_read_dword. O firmware apenas entrega blocos de 32 palavras de código, cabeçalho ou dados. Flash de programas é somente leitura e separada dos arquivos EEPROM."
+  },
+  {
+    "id": "eeprom",
+    "title": "Publicação na EEPROM",
+    "panels": [
+      {
+        "label": "Snapshot antes do marcador",
+        "language": "cpp",
+        "module": "SoftwareOsIo::Disk",
+        "file": "operating_system/io_module/preempt_os_io/preempt_os_io.ino",
+        "anchor": "void step() {",
+        "code": "// Recorte das fases finais de Disk::step\ncase VERIFY:\n  for (uint8_t i = 0; i < 8 && offset < 456; ++i, ++offset) {\n    if (EEPROM.read(base + offset) != expected(offset)) {\n      finish(STATUS_EIO); return;\n    }\n  }\n  if (offset == 456) phase = PUBLISH;\n  break;\ncase PUBLISH:\n  EEPROM.update(base, 0xA5);\n  phase = CONFIRM; break;"
+      }
+    ],
+    "summary": "Código simplificado/recortado para exposição; não é um arquivo executável completo. Disk mantém dois bancos de 512 bytes. start escolhe o banco alternativo; step copia snapshot, invalida o destino, escreve, verifica e só então publica 0xA5. valid/mount usam CRC16 e sequência. Trata-se de mecanismo implementado; não substitui o ensaio físico de desligamento ainda pendente na revisão atual."
+  },
+  {
+    "id": "spi",
+    "title": "Integridade do enlace",
+    "panels": [
+      {
+        "label": "Quadro, CRC e sequência",
+        "language": "cpp",
+        "module": "SoftwareOsIo::Device",
+        "file": "operating_system/io_module/preempt_os_io/preempt_os_io.ino",
+        "anchor": "void acceptFrame(",
+        "code": "// Recorte: validação antes da entrega\nif (frame[0] != 0xA5 || frame[1] != 0x5A ||\n    (frame[2] & 0xF8) || crc8(frame, 7) != frame[7]) {\n  if (badFrames != 65535) ++badFrames;\n  return;\n}\nif (txBusy && bool(frame[2] & 2) == txSequence) txBusy = false;\nbool sequence = bool(frame[2] & 4);\nif ((frame[2] & 1) && sequence != lastReceived) {\n  // Reconstrução little-endian de word omitida\n  if (receive(word)) lastReceived = sequence;\n}"
+      }
+    ],
+    "summary": "Código simplificado/recortado para exposição; não é um arquivo executável completo. poll transfere oito bytes por SPI_MODE0 a 125 kHz. acceptFrame verifica sincronismo, bits reservados e CRC8 antes de confirmar sequência e entregar a palavra; o bit de sequência evita reentrega. word é reconstruída dos bytes 3..6 no trecho omitido. Não confundir CRC de quadro com checksum de imagem ou CRC16 do disco."
+  },
+  {
+    "id": "terminal",
+    "title": "Terminal como dispositivo",
+    "panels": [
+      {
+        "label": "Coleta, conclusão e resposta",
+        "language": "cpp",
+        "module": "SoftwareOsIo::Device",
+        "file": "operating_system/io_module/preempt_os_io/preempt_os_io.ino",
+        "anchor": "void terminal()",
+        "code": "// Recorte do fim de linha; parsing anterior omitido\nint8_t slot = text ? lineReply : freeReply();\nif (!text) prepare(slot, OP_INPUT,\n    inputs[inputHead].pid, inputs[inputHead].token);\nreplies[slot].status = invalidLine || (!text && !digits)\n    ? STATUS_EINVAL : STATUS_OK;\nreplies[slot].value = negative ? uint32_t(0) - magnitude : magnitude;\nenqueue(slot);\ninputHead = (inputHead + 1) % 4;\n--inputCount;\nresetLine();\nswallowLF = c == '\\r';"
+      }
+    ],
+    "summary": "Código simplificado/recortado para exposição; não é um arquivo executável completo. terminal coleta bytes e responde ao pedido identificado por PID/token. Texto vai no buffer da resposta; inteiros vão em value. O firmware não interpreta comandos da shell: essa política está em shell.cm na FPGA. begin configura Serial a 115200; o texto de linha é limitado a 63 bytes mais NUL."
+  },
+  {
+    "id": "compiler",
+    "title": "Compilação dos programas",
+    "panels": [
+      {
+        "label": "C-minus → IR → assembly → palavras",
+        "language": "python",
+        "module": "operating_system.preempt.programs",
+        "file": "operating_system/preempt/programs.py",
+        "anchor": "compile_program",
+        "code": "# Recorte do pipeline; staging temporário omitido\ncombined = compose_user_source(original.decode('utf-8'))\nir = compile_source(staged, frontend=frontend, distro=distro)\nassembly = generate_assembly(ir, software_os=True, static_words=128)\nmachine = FullCode(assembly.splitlines(), software_os=True,\n                   data_limit=128, text_origin=TEXT_ORIGIN)\nif machine.response != '-> Success':\n    raise ValueError(f'{source.name}: {machine.response}')\ncode_count = len(machine.text_words)\ndata_count = len(machine.data_image) - DATA_BASE\nentry = machine.text_labels['task0'] - TEXT_ORIGIN"
+      }
+    ],
+    "summary": "Código simplificado/recortado para exposição; não é um arquivo executável completo. compile_source está em operating_system/target/build.py e chama o frontend compiler/bin/c-c com CMINUS_SOFTWARE_OS=1. O frontend Flex/Bison/C gera IR; generate_assembly está em compiler/codegen/codegen.py e FullCode em compiler/codegen/assembler.py. São ferramentas offline do PC. O recorte omite a gravação de combined em staged e o redirecionamento de stdout."
+  },
+  {
+    "id": "images",
+    "title": "Imagem do kernel",
+    "panels": [
+      {
+        "label": "Fontes combinadas e limites",
+        "language": "python",
+        "module": "operating_system.preempt.build",
+        "file": "operating_system/preempt/build.py",
+        "anchor": "build_image",
+        "code": "assembly = generate_assembly(ir, software_os=True,\n                             static_words=1536, initial_sp=3071)\nmachine = FullCode(assembly.splitlines(), software_os=True,\n                   data_limit=1536, compact_literals=True)\nif machine.response != '-> Success':\n    raise ValueError(machine.response)\nif len(machine.text_words) > 8192 or len(machine.data_image) > 1536:\n    raise ValueError('kernel excede ROM ou dados estáticos')\nold.write_images(manifest, output_dir, assembly)"
+      },
+      {
+        "label": "Produtos para o hardware",
+        "language": "python",
+        "module": "operating_system.target.build",
+        "file": "operating_system/target/build.py",
+        "anchor": "write_images",
+        "code": "output_dir = Path(output_dir)\noutput_dir.mkdir(parents=True, exist_ok=True)\nfor name, words in ((\"rom\", manifest[\"words\"]),\n                    (\"ram\", manifest[\"data\"])):\n    (output_dir / f\"{name}.hex\").write_text(\n        \"\".join(f\"{word:08x}\\n\" for word in words), encoding=\"ascii\")\n    (output_dir / f\"{name}.mif\").write_text(_mif(words), encoding=\"ascii\")"
+      }
+    ],
+    "summary": "Código simplificado/recortado para exposição; não é um arquivo executável completo. build_image combina fontes C-minus e inicializa mensagens nos dados. write_images produz HEX/MIF, manifest.json e image.asm. Quartus usa as imagens para compor a configuração FPGA. A mensagem de erro do recorte foi encurtada; a origem inclui contagens. Essa preparação não é uma BIOS carregando o kernel do disco em runtime."
+  },
+  {
+    "id": "programs",
+    "title": "Entradas no C-minus",
+    "panels": [
+      {
+        "label": "Syscalls dos usuários",
+        "language": "C-minus",
+        "module": "WRAPPERS / compose_user_source",
+        "file": "operating_system/preempt/programs.py",
+        "anchor": "WRAPPERS",
+        "code": "/* C-minus inserido por compose_user_source */\nint input(void) { return hw_trap(1, 0); }\nvoid output(int value) { hw_trap(2, value); return; }\nint fork(void) { return hw_trap(4, 0); }\nvoid yield(void) { hw_trap(5, 0); return; }\n/* main do usuário vira user_main; task0 chama user_main\n   e termina com hw_trap(3, 0). */"
+      },
+      {
+        "label": "Versão automática · soma",
+        "language": "C-minus",
+        "module": "programa asoma",
+        "file": "operating_system/preempt/programs_auto/asoma.cm",
+        "anchor": "main",
+        "code": "/* Recorte: declarações locais omitidas */\nn = 10;\ni = 1;\nsum = 0;\nwhile (i <= n) {\n    sum = sum + i;\n    i = i + 1;\n}\noutput(sum);\nreturn;"
+      }
+    ],
+    "summary": "Código simplificado/recortado para exposição; não é um arquivo executável completo. As versões automáticas usam atribuições reais em suas fontes C-minus. O Arduino não injeta respostas. compose_user_source renomeia main por tokens e insere wrappers de trap e encerramento; o catálogo contém dez originais e dez automáticos, com no máximo dez usuários ativos simultaneamente."
+  },
+  {
+    "id": "validation",
+    "title": "Oráculo dos resultados",
+    "panels": [
+      {
+        "label": "Término e valores canônicos",
+        "language": "python",
+        "module": "tools.run_preempt_kernel",
+        "file": "tools/run_preempt_kernel.py",
+        "anchor": "verify_results",
+        "code": "# Recorte de verify_results; mensagens encurtadas\nif values(cpu, manifest, 'state', 11)[1:] != [4] * 10:\n    raise AssertionError('dez usuários devem terminar')\nif values(cpu, manifest, 'exitcode', 11)[1:] != [0] * 10:\n    raise AssertionError('todos devem retornar zero')\nexpected = {pid: list(SELECTED_TEN_PRESET_VECTORS[index][2])\n            for pid, index in enumerate(BATCH_ORDER, 1)}\nactual = {pid: [v for owner, v in peripheral.outputs if owner == pid]\n          for pid in range(1, 11)}\nif actual != expected:\n    raise AssertionError('saídas canônicas divergentes')"
+      }
+    ],
+    "summary": "Código simplificado/recortado para exposição; não é um arquivo executável completo. O runner compara modelo/RTL e também exige valores canônicos independentes, estado terminal e exit zero. BATCH_ORDER coloca carga primeiro. Resultado numérico não é sinônimo de exit. Este slide explica a verificação implementada; não afirma execução nova de testes nem prova física da atualização automática."
+  },
+  {
+    "id": "frontend",
+    "title": "Frontend em C",
+    "panels": [
+      {
+        "label": "Flex · Bison · AST · semântica",
+        "language": "C",
+        "module": "driver do compilador",
+        "file": "compiler/main.c",
+        "anchor": "int main(",
+        "code": "/* Fluxo condensado de main: verificações resumidas */\nresetAnalysisState();\nsyntax_tree = NULL;\ninitScopeStack();\ninitSymbolTable(&symtab);\ndeclareBuiltins(&symtab);\nint parseResult = yyparse(); /* Bison chama Flex */\n/* Erros léxicos/sintáticos impedem análise seguinte */\nif (syntax_tree) {\n    writeAstFile(syntax_tree);\n    SemanticReport report =\n        semanticAnalyze(syntax_tree, &symtab);\n}"
+      }
+    ],
+    "summary": "Código simplificado/recortado para exposição. Flex está em compiler/parser/lexer.l; Bison em compiler/parser/parser.y; AST em compiler/src/syntax_tree.c; semanticAnalyze em compiler/src/semantic.c verifica tipos/escopos e condiciona geração de IR. O recorte não representa os ramos de erro completos de main."
+  },
+  {
+    "id": "backend",
+    "title": "Backend em Python",
+    "panels": [
+      {
+        "label": "Montagem do assembly",
+        "language": "python",
+        "module": "gerador de assembly",
+        "file": "compiler/codegen/codegen.py",
+        "anchor": "def generate_assembly(",
+        "code": "# Recorte final de generate_assembly\nfinal_code.append(\".data\")\nfinal_code.append(f\"stack_space: .space {STACK_WORDS}\")\ndirectives = data_manager.generate_data_directives(\n    symbol_table, global_initial_values)\nfinal_code.extend(directives)\nreturn \"\\n\".join(final_code)"
+      }
+    ],
+    "summary": "Código simplificado/recortado para exposição. generate_assembly recebe IR textual, coleta funções/globais e gera instruções, prólogos, epílogos e diretivas de dados. O fragmento mostra a seção final; DataMemoryManager, FunctionContext e as passagens anteriores fazem o restante. Esse Python roda no PC, não como kernel."
+  },
+  {
+    "id": "assembler",
+    "title": "Codificação em Python",
+    "panels": [
+      {
+        "label": "Rótulos · layout · palavras",
+        "language": "python",
+        "module": "assembler.FullCode",
+        "file": "compiler/codegen/assembler.py",
+        "anchor": "class FullCode:",
+        "code": "# Recorte de FullCode.__init__\ntry:\n    self._parse_source()\n    self._build_data_labels()\n    self._stabilize_text_layout()\n    self._assign_literal_addresses()\n    self._encode()\nexcept Exception as error:\n    self.response = f\"Error: {error}\""
+      }
+    ],
+    "summary": "Código simplificado/recortado para exposição. FullCode organiza texto/dados, estabiliza tamanhos e endereços, posiciona literais e codifica instruções. text_words e data_image alimentam os builders; text_origin permite endereçar usuários a partir de 8192. Erros deixam response diferente de Success."
+  }
+]

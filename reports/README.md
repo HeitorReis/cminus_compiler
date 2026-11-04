@@ -1,45 +1,7 @@
-# Relatórios do projeto
+# Relatórios por disciplina e ordem
 
-Os documentos atuais e os materiais históricos são mantidos separadamente.
-Cada relatório atual divide a fonte LaTeX da entrega em PDF.
+1. [Arquitetura e Organização de Computadores](01-arquitetura-e-organizacao-de-computadores/processador-arm-2024-2/) — processadorARM,2024/2.
+2. [Compiladores](02-compiladores/compilador-cminus-2025/) — fontes e figuras do relatório C-minus de2025; o conteúdo recebeu revisões posteriores.
+3. [Sistemas Operacionais](03-sistemas-operacionais/README.md) — preparação, evolução C-minus e organização final,2026.
 
-## Estrutura
-
-- `sistema-operacional/relatorio-final/`: relatório técnico consolidado.
-- `sistema-operacional/planejamento/resumido/`: entrega oficial e concisa do
-  planejamento do microOS.
-- `sistema-operacional/planejamento/detalhado/`: versão técnica ampliada do
-  planejamento, preservada como documento independente.
-- `compilador-cminus-2025/`: relatório e imagens do compilador usados
-  como evidência histórica.
-- `processador-arm-2024-2/`: relatório histórico do processador de 2024.
-
-Dentro dos relatórios atuais, `fonte/` contém os arquivos editáveis e
-`entrega/` contém somente o PDF correspondente. As versões resumida e detalhada
-do planejamento não compartilham fontes nem bibliografias.
-
-## Compilação
-
-Relatório final:
-
-```sh
-cd reports/sistema-operacional/relatorio-final/fonte
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=../entrega relatorio-final.tex
-latexmk -c -outdir=../entrega relatorio-final.tex
-```
-
-Planejamento detalhado:
-
-```sh
-cd reports/sistema-operacional/planejamento/detalhado/fonte
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=../entrega planejamento-detalhado.tex
-latexmk -c -outdir=../entrega planejamento-detalhado.tex
-```
-
-Planejamento resumido:
-
-```sh
-cd reports/sistema-operacional/planejamento/resumido/fonte
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=../entrega planejamento-resumido.tex
-latexmk -c -outdir=../entrega planejamento-resumido.tex
-```
+A ordem registra a progressão das disciplinas, sem inferir datas de entrega não documentadas. Fontes, bibliografia, figuras e PDFs de cada trabalho ficam juntos.

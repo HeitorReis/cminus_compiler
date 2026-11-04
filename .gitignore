@@ -109,7 +109,7 @@ entrega1
 /reports/**/*.toc
 /reports/**/.preview/
 
-# Generated microOS images and local tool caches.
+# Generated images and local Arduino tool caches.
 /operating_system/build/
 /operating_system/target/build/
 /operating_system/target/build-shell/
@@ -118,20 +118,7 @@ entrega1
 !/processor/Processor_home_testing/PreemptOS*.qpf
 !/processor/Processor_home_testing/PreemptOS*.qsf
 **/__pycache__/
-!/processor/Processor_home_testing/MicroOS*.v
-!/processor/Processor_home_testing/MicroOS*.qpf
-!/processor/Processor_home_testing/MicroOS*.qsf
-!/processor/Processor_home_testing/MicroOS*.sdc
 !/processor/Processor_home_testing/SoftwareOS*.v
 !/processor/Processor_home_testing/SoftwareOS*.qpf
 !/processor/Processor_home_testing/SoftwareOS*.qsf
 !/processor/Processor_home_testing/SoftwareOS*.sdc
-!/processor/Processor_home_testing/microos/
-/processor/Processor_home_testing/microos/*
-!/processor/Processor_home_testing/microos/*.v
-!/processor/Processor_home_testing/microos/*.qpf
-!/processor/Processor_home_testing/microos/*.qsf
-!/processor/Processor_home_testing/microos/*.sdc
-!/processor/Processor_home_testing/microos/tests/
-/processor/Processor_home_testing/microos/tests/*
-!/processor/Processor_home_testing/microos/tests/*.v

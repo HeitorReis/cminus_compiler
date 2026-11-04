@@ -1,1 +1,1 @@
-"""Cooperative microOS tooling, model and external peripheral services."""
+"""Build and validation support for the C-minus operating system on FPGA."""

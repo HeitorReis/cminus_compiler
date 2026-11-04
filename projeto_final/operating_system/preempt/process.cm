@@ -1,0 +1,275 @@
+/* C-minus owns creation, ready queues, code loading, fork and termination. */
+int batch[1];
+
+int free_process(void) {
+    int pid;
+    pid = 1;
+    while (pid < 11) {
+        if (pending[pid] == 0) {
+            if (state[pid] == 0) return pid;
+            if (state[pid] == 4) return pid;
+        }
+        pid = pid + 1;
+    }
+    return 0 - 11;
+}
+
+int start_image(int program) {
+    int pid;
+    int status;
+    int i;
+    int base;
+    int part;
+    pid = free_process();
+    if (pid < 0) return pid;
+    status = request(11, program);
+    if (status != 0) return status;
+    if (rxdata[0] != 1129140274) return 0 - 8;
+    if (rxdata[1] != 1) return 0 - 8;
+    if (rxdata[2] < 1) return 0 - 8;
+    if (rxdata[2] > 512) return 0 - 8;
+    if (rxdata[3] < 0) return 0 - 8;
+    if (rxdata[3] >= rxdata[2]) return 0 - 8;
+    if (rxdata[4] < 0) return 0 - 8;
+    if (rxdata[4] > 64) return 0 - 8;
+    if (rxdata[6] != program) return 0 - 8;
+    entries[pid] = rxdata[3] + 8192;
+    codewords[pid] = rxdata[2];
+    checksums[pid] = rxdata[5];
+    base = 1536 + (pid - 1) * 96;
+    part = 0;
+    while (part < 2) {
+        status = request(12, program * 64 + part * 32);
+        if (status != 0) return status;
+        i = 0;
+        while (i < 32) {
+            hw_write(base + part * 32 + i, rxdata[i]);
+            i = i + 1;
+        }
+        part = part + 1;
+    }
+    i = 64;
+    while (i < 96) { hw_write(base + i, 0); i = i + 1; }
+    i = 0;
+    while (i < 35) { processctx[(pid - 1) * 35 + i] = 0; i = i + 1; }
+    processctx[(pid - 1) * 35 + 29] = 159;
+    processctx[(pid - 1) * 35 + 31] = 159;
+    processctx[(pid - 1) * 35 + 32] = entries[pid];
+    parent[pid] = current[0];
+    image[pid] = program;
+    syscall[pid] = 0;
+    exitcode[pid] = 0;
+    state[pid] = 1;
+    if (batch[0] == 1) state[pid] = 5;
+    return pid;
+}
+
+int fork_user(int source) {
+    int child;
+    int i;
+    child = free_process();
+    if (child < 0) return child;
+    i = 0;
+    while (i < 96) {
+        hw_write(1536 + (child - 1) * 96 + i,
+                 hw_read(1536 + (source - 1) * 96 + i));
+        i = i + 1;
+    }
+    i = 0;
+    while (i < 35) {
+        processctx[(child - 1) * 35 + i] = ctx1[i];
+        i = i + 1;
+    }
+    processctx[(child - 1) * 35] = 0;
+    parent[child] = source;
+    image[child] = image[source];
+    entries[child] = entries[source];
+    codewords[child] = codewords[source];
+    checksums[child] = checksums[source];
+    exitcode[child] = 0;
+    syscall[child] = 0;
+    state[child] = 1;
+    return child;
+}
+
+int queue_io(int pid, int op, int argument) {
+    if (pending[pid] != 0) return 0 - 16;
+    token[pid] = token[pid] + 1;
+    if (token[pid] == 256) token[pid] = 0;
+    pending[pid] = op;
+    result[pid] = 0 - 5;
+    if (send_word((0 - 1073741824) + op * 65536 + pid * 256 + token[pid]) < 0)
+        return 0 - 5;
+    if (op > 1) {
+        if (send_word(argument) < 0) return 0 - 5;
+    }
+    return 0;
+}
+
+/* Loader request PID11 is not a process; progress never switches its context. */
+void load_step(void) {
+    int i;
+    int word;
+    int status;
+    if (loading[0] == 0) return;
+    if (pending[11] != 0) return;
+    if (loadpos[0] > 0) {
+        if (result[11] != 0) {
+            exitcode[loading[0]] = result[11];
+            state[loading[0]] = 4;
+            loading[0] = 0;
+            cached[0] = 0 - 1;
+            return;
+        }
+        i = 0;
+        while (i < 32) {
+            word = rxdata[64 + i];
+            if (loadpos[0] - 32 + i < codewords[loading[0]])
+                loadsum[0] = loadsum[0] + word;
+            hw_install(loadpos[0] - 32 + i, word);
+            i = i + 1;
+        }
+    }
+    if (loadpos[0] >= codewords[loading[0]]) {
+        if (loadsum[0] != checksums[loading[0]]) {
+            exitcode[loading[0]] = 0 - 8;
+            state[loading[0]] = 4;
+            cached[0] = 0 - 1;
+        } else {
+            cached[0] = image[loading[0]];
+            last[0] = loading[0] - 1;
+        }
+        loading[0] = 0;
+    } else {
+        status = queue_io(11, 10, image[loading[0]] * 512 + loadpos[0]);
+        if (status != 0) {
+            exitcode[loading[0]] = status;
+            state[loading[0]] = 4;
+            loading[0] = 0;
+            cached[0] = 0 - 1;
+        } else loadpos[0] = loadpos[0] + 32;
+    }
+}
+
+void user_return(int pid) {
+    int cause;
+    int i;
+    int status;
+    cause = hw_cause();
+    state[pid] = 1;
+    if (cause == 2) {
+        exitcode[pid] = 0 - 14;
+        state[pid] = 4;
+    } else if (cause == 1) {
+        if (ctx1[1] == 3) {
+            exitcode[pid] = ctx1[2];
+            state[pid] = 4;
+        } else if (ctx1[1] == 4) ctx1[0] = fork_user(pid);
+        else if (ctx1[1] == 5) ctx1[0] = 0;
+        else if (ctx1[1] == 1) {
+            syscall[pid] = 1;
+            state[pid] = 3;
+        } else if (ctx1[1] == 2) {
+            status = queue_io(pid, 2, ctx1[2]);
+            if (status != 0) ctx1[0] = status;
+            else { syscall[pid] = 2; state[pid] = 3; }
+        } else ctx1[0] = 0 - 38;
+    }
+    i = 0;
+    while (i < 35) {
+        processctx[(pid - 1) * 35 + i] = ctx1[i];
+        i = i + 1;
+    }
+}
+
+void service_users(void) {
+    int pid;
+    pid = 1;
+    while (pid < 11) {
+        if (syscall[pid] == 2) {
+            if (state[pid] == 1) {
+                if (pending[pid] == 0) {
+                    processctx[(pid - 1) * 35] = result[pid];
+                    syscall[pid] = 0;
+                }
+            }
+        }
+        pid = pid + 1;
+    }
+}
+
+/* Unused labels required by the shared hw_entry ABI; only task0 is entered.
+   User programs have their own ROM entry and terminate through TRAP. */
+void task1(void) { return; }
+void task2(void) { return; }
+
+void main(void) {
+    int i;
+    int pid;
+    int scanned;
+    owner[0] = 0 - 1;
+    mounted[0] = 0;
+    broken[0] = 0;
+    rxphase[0] = 0;
+    cached[0] = 0 - 1;
+    loading[0] = 0;
+    batch[0] = 0;
+    last[0] = 0;
+    i = 0;
+    while (i < 12) {
+        state[i] = 0;
+        pending[i] = 0;
+        token[i] = 0;
+        handle[i] = 0 - 1;
+        i = i + 1;
+    }
+    i = 0;
+    while (i < 35) { ctx0[i] = 0; kernelctx[i] = 0; i = i + 1; }
+    ctx0[29] = 2783;
+    ctx0[31] = 2783;
+    ctx0[32] = hw_entry(0);
+    state[0] = 1;
+    while (1) {
+        poll();
+        service_users();
+        load_step();
+        pid = last[0];
+        scanned = 0;
+        while (scanned < 11) {
+            pid = pid + 1;
+            if (pid == 11) pid = 0;
+            if (state[pid] == 1) {
+                if (pid == 0) {
+                    current[0] = 0;
+                    last[0] = 0;
+                    state[0] = 2;
+                    hw_switch(kernelctx, ctx0);
+                    scanned = 11;
+                } else if (loading[0] == 0) {
+                    if (cached[0] != image[pid]) {
+                        loading[0] = pid;
+                        loadpos[0] = 0;
+                        loadsum[0] = 0;
+                        cached[0] = 0 - 1;
+                        load_step();
+                    } else {
+                        i = 0;
+                        while (i < 35) {
+                            ctx1[i] = processctx[(pid - 1) * 35 + i];
+                            i = i + 1;
+                        }
+                        current[0] = pid;
+                        last[0] = pid;
+                        state[pid] = 2;
+                        hw_map(1536 + (pid - 1) * 96);
+                        hw_arm(ctx1, kernelctx);
+                        hw_switch(kernelctx, ctx1);
+                        user_return(pid);
+                        scanned = 11;
+                    }
+                }
+            }
+            scanned = scanned + 1;
+        }
+    }
+}

@@ -1,0 +1,125 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'CLOCK_50'
+Slack : 2.292
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Setup 'CPU'
+Slack : 4.082
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'CLOCK_50'
+Slack : 0.432
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'CPU'
+Slack : 0.666
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Recovery 'CLOCK_50'
+Slack : 14.939
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Recovery 'CPU'
+Slack : 18.009
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Removal 'CPU'
+Slack : 1.128
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Removal 'CLOCK_50'
+Slack : 3.203
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'CLOCK_50'
+Slack : 9.404
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'CPU'
+Slack : 49999.740
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'CLOCK_50'
+Slack : 3.455
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'CPU'
+Slack : 5.229
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'CLOCK_50'
+Slack : 0.381
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'CPU'
+Slack : 0.650
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Recovery 'CLOCK_50'
+Slack : 15.218
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Recovery 'CPU'
+Slack : 17.970
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Removal 'CPU'
+Slack : 0.959
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Removal 'CLOCK_50'
+Slack : 2.869
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'CLOCK_50'
+Slack : 9.425
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'CPU'
+Slack : 49999.772
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'CLOCK_50'
+Slack : 12.132
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'CPU'
+Slack : 12.999
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'CLOCK_50'
+Slack : 0.165
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'CPU'
+Slack : 0.258
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Recovery 'CLOCK_50'
+Slack : 17.578
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Recovery 'CPU'
+Slack : 18.980
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Removal 'CPU'
+Slack : 0.396
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Removal 'CLOCK_50'
+Slack : 1.385
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'CLOCK_50'
+Slack : 9.198
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'CPU'
+Slack : 49999.721
+TNS   : 0.000
+
+------------------------------------------------------------

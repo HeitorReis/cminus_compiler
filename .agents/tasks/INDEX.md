@@ -1,13 +1,12 @@
 # Índice de tarefas persistentes
 
-Consulte este arquivo somente para planejar, retomar ou atualizar trabalho que
-precisa atravessar chats. Detalhes vivem em um arquivo por tarefa nesta pasta.
+Consulte somente ao retomar ou planejar trabalho persistente. O pedido atual prevalece sobre o histórico.
 
 | Tarefa | Estado | Atualizada | Resumo |
 | --- | --- | --- | --- |
-| [03-microos-preemptivo](03-microos-preemptivo.md) | active | 2026-11-03 | Primeiro lote fisico trouxe todos os resultados; falta ps final. Catalogo20 com run all/run auto implementado:60 testes,RTL dos dois modos e fit/timing PASS. Carga agora primeiro nos lotes;debriefing conceitual iniciado. Falta ensaio automatico; mistura textual OUTPUT/shell pendente. |
-| [02-microos-cooperativo](02-microos-cooperativo.md) | active | 2026-11-02 | Perfil cooperativo preservado em checkpoint; falta prova de persistencia apos desligamento. Melhorias ps/eco/editor/resultado implementadas no novo perfil03, ainda sem ensaio fisico. |
-| [01-so-criar-relatorio-inicial](01-so-criar-relatorio-inicial.md) | done | 2026-09-26 | Relatório central ampliado em `reports/SO/`, com diagramas do compilador validados, conteúdo técnico atualizado e lacunas do próximo Lab explicitadas. |
-
-Ao criar a primeira tarefa, substitua a linha vazia por um link relativo para o
-arquivo correspondente.
+| [01-so-criar-relatorio-inicial](01-so-criar-relatorio-inicial.md) | done | 2026-09-26 | Relatório-base preservado em reports/03-sistemas-operacionais/01-preparacao/relatorio-base. |
+| [02-microos-cooperativo](02-microos-cooperativo.md) | done | 2026-11-03 | Baseline C-minus preservado em versoes/02; suporte compartilhado em target; pendências físicas seguem tarefa03. |
+| [03-microos-preemptivo](03-microos-preemptivo.md) | active | 2026-11-04 | Perfil atual20imagens; pendências físicas/serial; mapa virtual0 futuro; perguntar ao professor sobre BIOS e programas/arquivos no mesmo armazenamento, sem implementação. |
+| [04-auditoria-entrega](04-auditoria-entrega.md) | done | 2026-11-03 | Primeira entrega autocontida e validação isolada; manifestos históricos em reports/03-sistemas-operacionais/03-auditoria-entrega. |
+| [05-limpeza-organizacao](05-limpeza-organizacao.md) | done | 2026-11-03 | Limpeza posterior, versões numeradas e relatórios por disciplina;60+71testes e assemblerPASS. |
+| [06-entrega-sem-testes](06-entrega-sem-testes.md) | done | 2026-11-03 | Entrega reduzida a91arquivos; sem testes/simuladores/evidências; build isolado aprovado. |

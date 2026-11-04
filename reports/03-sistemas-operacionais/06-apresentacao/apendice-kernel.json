@@ -1,0 +1,337 @@
+[
+  {
+    "id": "architecture",
+    "title": "SO em C-minus",
+    "summary": "O núcleo decide; o hardware executa os mecanismos e o UNO fornece os dispositivos.",
+    "panels": [
+      {
+        "label": "Núcleo e contextos",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/kernel.cm",
+        "anchor": "int kernelctx[35];",
+        "code": "int kernelctx[35];\nint ctx0[35];          // shell\nint ctx1[35];          // usuário em execução\nint processctx[350];   // 10 × 35\nint state[12];\nint pending[12];\nint metadata[64];      // sistema de arquivos"
+      },
+      {
+        "label": "Laço do sistema",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/process.cm",
+        "anchor": "void main(void)",
+        "code": "while (1) {\n    poll();           // respostas de E/S\n    service_users();  // concluir syscalls\n    load_step();      // avançar carregamento\n    // percorrer prontos e restaurar contexto\n}"
+      }
+    ]
+  },
+  {
+    "id": "loader",
+    "title": "Carregador",
+    "summary": "Dados e contexto ficam no slot; o código é instalado no cache compartilhado.",
+    "panels": [
+      {
+        "label": "Preparar processo",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/process.cm",
+        "anchor": "int start_image(int program)",
+        "code": "pid = free_process();\nstatus = request(11, program); // header\n// validar header antes de preparar o slot\nentries[pid] = rxdata[3] + 8192;\ncodewords[pid] = rxdata[2];\nchecksums[pid] = rxdata[5];\nbase = 1536 + (pid - 1) * 96;\n// request(12, ...) traz dados em blocos de 32\n// zerar pilha e contexto; iniciar SP/FP/PC\nstate[pid] = 1;"
+      },
+      {
+        "label": "Instalar próximo bloco",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/process.cm",
+        "anchor": "void load_step(void)",
+        "code": "i = 0;\nwhile (i < 32) {\n    word = rxdata[64 + i];\n    if (loadpos[0] - 32 + i < codewords[loading[0]])\n        loadsum[0] = loadsum[0] + word;\n    hw_install(loadpos[0] - 32 + i, word);\n    i = i + 1;\n}"
+      }
+    ]
+  },
+  {
+    "id": "checksum",
+    "title": "Checksum do executável",
+    "summary": "Soma das palavras válidas do código; não é o CRC8 dos quadros SPI.",
+    "panels": [
+      {
+        "label": "Acumular e conferir",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/process.cm",
+        "anchor": "void load_step(void)",
+        "code": "if (loadpos[0] - 32 + i < codewords[loading[0]])\n    loadsum[0] = loadsum[0] + word;\n// ao completar a imagem:\nif (loadsum[0] != checksums[loading[0]]) {\n    exitcode[loading[0]] = 0 - 8;\n    state[loading[0]] = 4;\n    cached[0] = 0 - 1;\n} else {\n    cached[0] = image[loading[0]];\n}"
+      }
+    ]
+  },
+  {
+    "id": "pcb",
+    "title": "Estado por processo",
+    "summary": "PCB implementado como vetores paralelos: o índice identifica o PID.",
+    "panels": [
+      {
+        "label": "Estruturas",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/kernel.cm",
+        "anchor": "int parent[11];",
+        "code": "int parent[11];\nint image[11];\nint entries[11];\nint codewords[11];\nint checksums[11];\nint syscall[11];\nint exitcode[11];\nint state[12];\nint processctx[350];"
+      },
+      {
+        "label": "Retorno da CPU",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/process.cm",
+        "anchor": "void user_return(int pid)",
+        "code": "cause = hw_cause();\nstate[pid] = 1;             // pronto\nif (cause == 2) {\n    exitcode[pid] = 0 - 14; // falha\n    state[pid] = 4;         // terminado\n}\n// syscall pode bloquear ou terminar\ni = 0;\nwhile (i < 35) {\n    processctx[(pid - 1) * 35 + i] = ctx1[i];\n    i = i + 1;\n}"
+      }
+    ]
+  },
+  {
+    "id": "scheduler",
+    "title": "Round-robin",
+    "summary": "A escolha do PID é software; o RTL salva e restaura o estado da CPU.",
+    "panels": [
+      {
+        "label": "Percorrer prontos",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/process.cm",
+        "anchor": "void main(void)",
+        "code": "pid = last[0];\nscanned = 0;\nwhile (scanned < 11) {\n    pid = pid + 1;\n    if (pid == 11) pid = 0;\n    if (state[pid] == 1) {\n        // shell: contexto ctx0\n        // usuário: carregar imagem se necessário\n        // ou restaurar processctx e executar\n    }\n    scanned = scanned + 1;\n}"
+      },
+      {
+        "label": "Retomar usuário",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/process.cm",
+        "anchor": "hw_map(1536 + (pid - 1) * 96);",
+        "code": "// ctx1 recebe as 35 palavras salvas\ncurrent[0] = pid;\nlast[0] = pid;\nstate[pid] = 2;\nhw_map(1536 + (pid - 1) * 96);\nhw_arm(ctx1, kernelctx);\nhw_switch(kernelctx, ctx1);\nuser_return(pid);"
+      }
+    ]
+  },
+  {
+    "id": "cooperative",
+    "title": "Cooperativo",
+    "summary": "Baseline preservado: a tarefa devolve a CPU ao ceder, bloquear ou terminar.",
+    "panels": [
+      {
+        "label": "Ceder a CPU · baseline",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/target/kernel.cm",
+        "anchor": "void suspend(void)",
+        "code": "void suspend(void) {\n    if (current[0] == 0) hw_switch(ctx0, kernelctx);\n    else if (current[0] == 1) hw_switch(ctx1, kernelctx);\n    else hw_switch(ctx2, kernelctx);\n}\nvoid yield(void) {\n    state[current[0]] = 1;\n    suspend();\n}"
+      },
+      {
+        "label": "Esperar E/S · baseline",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/target/kernel.cm",
+        "anchor": "int request(int op, int arg)",
+        "code": "// após enviar o pedido ao dispositivo\nwhile (pending[pid] != 0) {\n    state[pid] = 3;\n    suspend();\n}\nreturn result[pid];"
+      }
+    ]
+  },
+  {
+    "id": "syscalls",
+    "title": "Chamadas de sistema",
+    "summary": "TRAP entrega o pedido ao kernel; o retorno depende do serviço solicitado.",
+    "panels": [
+      {
+        "label": "Despacho do usuário",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/process.cm",
+        "anchor": "void user_return(int pid)",
+        "code": "if (cause == 1) {\n    if (ctx1[1] == 3) {\n        exitcode[pid] = ctx1[2];\n        state[pid] = 4;             // exit\n    } else if (ctx1[1] == 4)\n        ctx1[0] = fork_user(pid);   // fork\n    else if (ctx1[1] == 5) ctx1[0] = 0; // yield\n    else if (ctx1[1] == 1) {\n        syscall[pid] = 1; state[pid] = 3; // input\n    }\n    // output usa queue_io e bloqueio\n}"
+      }
+    ]
+  },
+  {
+    "id": "fork",
+    "title": "fork",
+    "summary": "Cópia dos dados e do contexto; pai recebe o PID, filho recebe zero.",
+    "panels": [
+      {
+        "label": "Duplicar processo",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/process.cm",
+        "anchor": "int fork_user(int source)",
+        "code": "child = free_process();\n// copiar 96 palavras do slot source para child\ni = 0;\nwhile (i < 35) {\n    processctx[(child - 1) * 35 + i] = ctx1[i];\n    i = i + 1;\n}\nprocessctx[(child - 1) * 35] = 0;\nparent[child] = source;\nimage[child] = image[source];\nstate[child] = 1;\nreturn child;"
+      }
+    ]
+  },
+  {
+    "id": "io",
+    "title": "E/S e tokens",
+    "summary": "PID + operação + token associam a resposta ao pedido; token não é o bit de sequência SPI.",
+    "panels": [
+      {
+        "label": "Emitir pedido",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/process.cm",
+        "anchor": "int queue_io(int pid, int op, int argument)",
+        "code": "token[pid] = token[pid] + 1;\nif (token[pid] == 256) token[pid] = 0;\npending[pid] = op;\nresult[pid] = 0 - 5;\nsend_word((0 - 1073741824)\n    + op * 65536 + pid * 256 + token[pid]);\nif (op > 1) send_word(argument);\n// tratamento de erro omitido"
+      },
+      {
+        "label": "Concluir resposta",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/kernel.cm",
+        "anchor": "void complete(void)",
+        "code": "if (rxmatch[0] != 0) {\n    result[rxpid[0]] = rxstatus[0];\n    pending[rxpid[0]] = 0;\n    if (state[rxpid[0]] == 3)\n        state[rxpid[0]] = 1;\n}\nrxphase[0] = 0;"
+      }
+    ]
+  },
+  {
+    "id": "microfs",
+    "title": "MicroFS",
+    "summary": "Quatro entradas: nome, tamanho e uso; o kernel organiza, o Arduino lê/grava blocos.",
+    "panels": [
+      {
+        "label": "Encontrar arquivo",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/kernel.cm",
+        "anchor": "int find(int name[])",
+        "code": "slot = 0;\nwhile (slot < 4) {\n    if (metadata[slot * 10 + 9] == 1) {\n        same = 1; i = 0;\n        while (i < 8) {\n            if (metadata[slot * 10 + i] != name[i])\n                same = 0;\n            i = i + 1;\n        }\n        if (same == 1) return slot;\n    }\n    slot = slot + 1;\n}"
+      },
+      {
+        "label": "Persistir metadados",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/kernel.cm",
+        "anchor": "int commit(void)",
+        "code": "i = 0;\nwhile (i < 64) {\n    blockdata[i] = metadata[i];\n    i = i + 1;\n}\nstatus = request(4, 0); // gravar bloco zero\nif (status != 0) mounted[0] = 0;\nreturn status;"
+      }
+    ]
+  },
+  {
+    "id": "fileio",
+    "title": "Criar, ler e gravar",
+    "summary": "O slot define o bloco de dados; tamanho é mantido nos metadados do SO.",
+    "panels": [
+      {
+        "label": "Criação: recorte",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/kernel.cm",
+        "anchor": "int file_open(int name[], int mode)",
+        "code": "// após validar nome, modo, volume e slot livre\ni = 0;\nwhile (i < 8) {\n    metadata[slot * 10 + i] = name[i];\n    i = i + 1;\n}\nmetadata[slot * 10 + 8] = 0; // tamanho\nmetadata[slot * 10 + 9] = 1; // em uso\nstatus = commit();"
+      },
+      {
+        "label": "Gravação: recorte",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/kernel.cm",
+        "anchor": "int file_io(int fd, int buffer[], int count, int write)",
+        "code": "// após validar handle e copiar bytes para blockdata\nstatus = request(4, fd + 1);\nif (status == 0) {\n    metadata[fd * 10 + 8] = count;\n    status = commit();\n} else mounted[0] = 0;\n// leitura: request(3, fd + 1), depois copiar rxdata"
+      }
+    ]
+  },
+  {
+    "id": "filechange",
+    "title": "Renomear e remover",
+    "summary": "Nome vazio remove a entrada; operações recusam arquivos abertos.",
+    "panels": [
+      {
+        "label": "Alterar metadados",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/kernel.cm",
+        "anchor": "int file_change(int name[], int replacement[])",
+        "code": "// após validar volume, nomes e arquivo não aberto\ni = 0;\nwhile (i < 8) {\n    metadata[slot * 10 + i] = replacement[i];\n    i = i + 1;\n}\nif (replacement[0] == 0) {\n    metadata[slot * 10 + 8] = 0;\n    metadata[slot * 10 + 9] = 0;\n}\nstatus = commit();"
+      }
+    ]
+  },
+  {
+    "id": "shell",
+    "title": "Interpretador da shell",
+    "summary": "O UNO entrega caracteres; o C-minus interpreta os comandos.",
+    "panels": [
+      {
+        "label": "Nome do comando em base 27",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/shell.cm",
+        "anchor": "int sh_parse(void)",
+        "code": "// letras minúsculas, até seis; validar argumentos\ncode = 0;\nwhile (c > 32) {\n    code = code * 27 + c - 96;\n    sh_pos[0] = sh_pos[0] + 1;\n    c = rxdata[sh_pos[0]];\n}\n// sh_arg extrai filename e newname\nreturn code;"
+      },
+      {
+        "label": "Despacho",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/shell.cm",
+        "anchor": "int sh_command(int code)",
+        "code": "if (code == 13703) {\n    if (sh_argc[0] != 1) return 0 - 22;\n    return sh_run();       // run\n} else if (code == 378004) {\n    if (sh_argc[0] != 2) return 0 - 22;\n    return sh_send();      // send\n}\n// outros comandos têm seus próprios ramos"
+      }
+    ]
+  },
+  {
+    "id": "editor",
+    "title": "Editor e cópia",
+    "summary": "nano é um editor de linhas; cp lê o arquivo e grava o destino.",
+    "panels": [
+      {
+        "label": "Controles do editor",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/shell.cm",
+        "anchor": "int sh_edit(void)",
+        "code": "if (length == 2) {\n    if (rxdata[0] == 46) {      // ponto\n        if (rxdata[1] == 113) return 0; // .q\n        if (rxdata[1] == 119) { // .w\n            status = sh_save(filename, size);\n            if (status >= 0) return status;\n        }\n        if (rxdata[1] == 99) size = 0; // .c\n    }\n}\n// linhas comuns são acrescentadas ao buffer"
+      },
+      {
+        "label": "Salvar arquivo",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/shell.cm",
+        "anchor": "int sh_save(int name[], int size)",
+        "code": "fd = file_open(name, 1);\nif (fd < 0) return fd;\nstatus = file_io(fd, filedata, size, 1);\nfile_close(fd);\nreturn status;"
+      }
+    ]
+  },
+  {
+    "id": "batch",
+    "title": "Lotes interativo e automático",
+    "summary": "Originais 0–9; automáticos 10–19. Carga/acarga inicia primeiro.",
+    "panels": [
+      {
+        "label": "Preparar lote",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/shell.cm",
+        "anchor": "int sh_run(void)",
+        "code": "// program = 0 para all; 10 para auto\nbatch[0] = 1;\npid = program + 9;\nstatus = start_image(pid); // carga primeiro\nwhile (program < pid) {\n    if (status >= 0) status = start_image(program);\n    program = program + 1;\n}\n// liberar estados 5 como prontos, ou rollback\nbatch[0] = 0;\nreturn status;"
+      }
+    ]
+  },
+  {
+    "id": "send",
+    "title": "Entrada para um PID",
+    "summary": "Aceita valor somente para usuário bloqueado em input; conversão decimal omitida.",
+    "panels": [
+      {
+        "label": "Validar destino e acordar",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/shell.cm",
+        "anchor": "int sh_send(void)",
+        "code": "pid = sh_decimal(filename);\nif (pid < 1) return 0 - 22;\nif (pid > 10) return 0 - 22;\nif (syscall[pid] != 1) return 0 - 22;\nif (state[pid] != 3) return 0 - 22;\n// converter newname em inteiro n de 32 bits\nprocessctx[(pid - 1) * 35] = n;\nsyscall[pid] = 0;\nstate[pid] = 1;\nreturn 0;"
+      }
+    ]
+  },
+  {
+    "id": "ps",
+    "title": "Inspeção de processos",
+    "summary": "ps lê estados; um OUTPUT não comprova que exit já ocorreu.",
+    "panels": [
+      {
+        "label": "Estado e resultado",
+        "language": "C-minus",
+        "module": "microOS · FPGA",
+        "file": "operating_system/preempt/shell.cm",
+        "anchor": "void sh_status(int pid)",
+        "code": "sh_identity(pid);\nif (state[pid] == 1) sh_message(88); // pronto\nelse if (state[pid] == 2) sh_message(91); // executando\nelse if (state[pid] == 3) sh_message(96); // E/S\nelse if (state[pid] == 4) {\n    if (exitcode[pid] == 0) sh_message(102);\n    else {\n        sh_message(110);\n        sh_number(exitcode[pid]);\n    }\n}\nsh_put(10);"
+      }
+    ]
+  }
+]

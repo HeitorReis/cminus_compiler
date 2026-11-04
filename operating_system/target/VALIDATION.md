@@ -2,9 +2,9 @@
 
 ## Primeira sessao fisica da shell (2026-11-02)
 
-O usuario informou sucesso e forneceu [trace da shell](../../reports/sistema-operacional/evidencias/2026-11-02-shell-fisica-leitura.md):
+O usuario informou sucesso e forneceu [trace da shell](../../reports/03-sistemas-operacionais/02-evolucao-cminus/evidencias/2026-11-02-shell-fisica-leitura.md):
 banner, help, ls demo1, cat demoB e ps0/4,1/4,2/2. Pares avancam apos o prompt.
-Depois forneceu [trace de edicao e copia](../../reports/sistema-operacional/evidencias/2026-11-02-shell-fisica-edicao-copia.md):
+Depois forneceu [trace de edicao e copia](../../reports/03-sistemas-operacionais/02-evolucao-cminus/evidencias/2026-11-02-shell-fisica-edicao-copia.md):
 ola no original e copia, ls com demo1/teste4/copia4. Depois informou sucesso
 de cancelamento e rename/remove, sem nova transcricao. Persistencia desses
 arquivos apos reinicio/desligamento ainda aguarda ensaio; pwd nao tem resposta
@@ -49,7 +49,7 @@ sem alterar a imagem durante os testes.
   no_clock0, clocksnaoignorados,UCP0. SDC nao foi afrouxado. SPI externo
   permanece falsepath; nao e qualificacao eletrica de cabo/divisor/retorno.
 - Usuario comprovou gravacao e recuperacao apos reinicio na demo numerica:
-  [trace fornecido](../../reports/sistema-operacional/evidencias/2026-11-02-persistencia-fisica.md).
+  [trace fornecido](../../reports/03-sistemas-operacionais/02-evolucao-cminus/evidencias/2026-11-02-persistencia-fisica.md).
   Leitura e consultas da shell foram depois informadas pelo usuario acima;
   edicao/escrita/copia foram depois informadas acima; reinicio/desligamento
   com esses arquivos ainda aguardam ensaio nas placas.
@@ -80,7 +80,7 @@ Protocolo, kernel, armazenamento e imagem FPGA nao mudaram nesta alteracao.
 
 Em2026-11-02 o usuario informou correcao de uma conexao incorreta e enviou
 STATUS com1988validos/0invalidos/rx165,90. Depois enviou o
-[primeiro console fisico](../../reports/sistema-operacional/evidencias/2026-11-02-primeiro-console-fisico.md):
+[primeiro console fisico](../../reports/03-sistemas-operacionais/02-evolucao-cminus/evidencias/2026-11-02-primeiro-console-fisico.md):
 PIDs0/1 preservam contadores e avancam depois de INPUT doPID2, com bad0,
 seguidos de mount/demo=-5 e menu700. Kernel cooperativo/E/S demonstrados
 nesse trecho informado; volume ainda indisponivel. Formatacao, escrita e

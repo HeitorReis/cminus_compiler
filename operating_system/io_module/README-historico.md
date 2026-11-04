@@ -16,7 +16,7 @@ home FPGA processor's parallel `IN` interface. Values are limited to `0` through
 
 For the Portuguese bench guide, diagrams, connector-identification steps, and
 the proposed future console/storage wiring, see the
-[hardware guide](../../reports/sistema-operacional/planejamento/guia-hardware.md).
+[hardware guide](../../reports/03-sistemas-operacionais/01-preparacao/planejamento/guia-hardware.md).
 FPGA package pin numbers below do not identify development-board header slots.
 
 ## Wiring

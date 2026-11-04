@@ -1,0 +1,338 @@
+[
+  {
+    "topic": "architecture",
+    "file": "operating_system/preempt/kernel.cm",
+    "line": 2,
+    "anchor": "int kernelctx[35];"
+  },
+  {
+    "topic": "architecture",
+    "file": "operating_system/preempt/process.cm",
+    "line": 206,
+    "anchor": "void main(void)"
+  },
+  {
+    "topic": "loader",
+    "file": "operating_system/preempt/process.cm",
+    "line": 17,
+    "anchor": "int start_image(int program)"
+  },
+  {
+    "topic": "loader",
+    "file": "operating_system/preempt/process.cm",
+    "line": 110,
+    "anchor": "void load_step(void)"
+  },
+  {
+    "topic": "checksum",
+    "file": "operating_system/preempt/process.cm",
+    "line": 110,
+    "anchor": "void load_step(void)"
+  },
+  {
+    "topic": "pcb",
+    "file": "operating_system/preempt/kernel.cm",
+    "line": 6,
+    "anchor": "int parent[11];"
+  },
+  {
+    "topic": "pcb",
+    "file": "operating_system/preempt/process.cm",
+    "line": 154,
+    "anchor": "void user_return(int pid)"
+  },
+  {
+    "topic": "scheduler",
+    "file": "operating_system/preempt/process.cm",
+    "line": 206,
+    "anchor": "void main(void)"
+  },
+  {
+    "topic": "scheduler",
+    "file": "operating_system/preempt/process.cm",
+    "line": 264,
+    "anchor": "hw_map(1536 + (pid - 1) * 96);"
+  },
+  {
+    "topic": "cooperative",
+    "file": "operating_system/target/kernel.cm",
+    "line": 34,
+    "anchor": "void suspend(void)"
+  },
+  {
+    "topic": "cooperative",
+    "file": "operating_system/target/kernel.cm",
+    "line": 160,
+    "anchor": "int request(int op, int arg)"
+  },
+  {
+    "topic": "syscalls",
+    "file": "operating_system/preempt/process.cm",
+    "line": 154,
+    "anchor": "void user_return(int pid)"
+  },
+  {
+    "topic": "fork",
+    "file": "operating_system/preempt/process.cm",
+    "line": 67,
+    "anchor": "int fork_user(int source)"
+  },
+  {
+    "topic": "io",
+    "file": "operating_system/preempt/process.cm",
+    "line": 95,
+    "anchor": "int queue_io(int pid, int op, int argument)"
+  },
+  {
+    "topic": "io",
+    "file": "operating_system/preempt/kernel.cm",
+    "line": 80,
+    "anchor": "void complete(void)"
+  },
+  {
+    "topic": "microfs",
+    "file": "operating_system/preempt/kernel.cm",
+    "line": 241,
+    "anchor": "int find(int name[])"
+  },
+  {
+    "topic": "microfs",
+    "file": "operating_system/preempt/kernel.cm",
+    "line": 271,
+    "anchor": "int commit(void)"
+  },
+  {
+    "topic": "fileio",
+    "file": "operating_system/preempt/kernel.cm",
+    "line": 363,
+    "anchor": "int file_open(int name[], int mode)"
+  },
+  {
+    "topic": "fileio",
+    "file": "operating_system/preempt/kernel.cm",
+    "line": 412,
+    "anchor": "int file_io(int fd, int buffer[], int count, int write)"
+  },
+  {
+    "topic": "filechange",
+    "file": "operating_system/preempt/kernel.cm",
+    "line": 470,
+    "anchor": "int file_change(int name[], int replacement[])"
+  },
+  {
+    "topic": "shell",
+    "file": "operating_system/preempt/shell.cm",
+    "line": 174,
+    "anchor": "int sh_parse(void)"
+  },
+  {
+    "topic": "shell",
+    "file": "operating_system/preempt/shell.cm",
+    "line": 448,
+    "anchor": "int sh_command(int code)"
+  },
+  {
+    "topic": "editor",
+    "file": "operating_system/preempt/shell.cm",
+    "line": 264,
+    "anchor": "int sh_edit(void)"
+  },
+  {
+    "topic": "editor",
+    "file": "operating_system/preempt/shell.cm",
+    "line": 220,
+    "anchor": "int sh_save(int name[], int size)"
+  },
+  {
+    "topic": "batch",
+    "file": "operating_system/preempt/shell.cm",
+    "line": 370,
+    "anchor": "int sh_run(void)"
+  },
+  {
+    "topic": "send",
+    "file": "operating_system/preempt/shell.cm",
+    "line": 409,
+    "anchor": "int sh_send(void)"
+  },
+  {
+    "topic": "ps",
+    "file": "operating_system/preempt/shell.cm",
+    "line": 99,
+    "anchor": "void sh_status(int pid)"
+  },
+  {
+    "topic": "cpu",
+    "file": "processor/Processor_home_testing/PreemptOS.v",
+    "line": 23,
+    "anchor": "reg [31:0] clock_count;"
+  },
+  {
+    "topic": "boot",
+    "file": "processor/Processor_home_testing/PreemptOS.v",
+    "line": 16,
+    "anchor": "reg [1:0] reset_sync;"
+  },
+  {
+    "topic": "boot",
+    "file": "processor/Processor_home_testing/modules/InstructionMemory.v",
+    "line": 25,
+    "anchor": "reg [DATA_WIDTH - 1:0] rom"
+  },
+  {
+    "topic": "cache",
+    "file": "processor/Processor_home_testing/modules/InstructionMemory.v",
+    "line": 31,
+    "anchor": "generate if (PREEMPT_OS) begin : preempt_cache"
+  },
+  {
+    "topic": "memory",
+    "file": "processor/Processor_home_testing/integrated.v",
+    "line": 94,
+    "anchor": "wire [31:0] data_address="
+  },
+  {
+    "topic": "stack",
+    "file": "operating_system/preempt/process.cm",
+    "line": 55,
+    "anchor": "processctx[(pid - 1) * 35 + 29] = 159;"
+  },
+  {
+    "topic": "context",
+    "file": "processor/Processor_home_testing/modules/software_os_extensions.v",
+    "line": 129,
+    "anchor": "32: memory_write_data=saved_pc;"
+  },
+  {
+    "topic": "context",
+    "file": "processor/Processor_home_testing/modules/software_os_extensions.v",
+    "line": 224,
+    "anchor": "LOAD_APPLY: begin"
+  },
+  {
+    "topic": "interrupts",
+    "file": "processor/Processor_home_testing/modules/software_os_extensions.v",
+    "line": 164,
+    "anchor": "saved_pc<=(!fault && syscall) ? pc+32'd1 : pc;"
+  },
+  {
+    "topic": "timer",
+    "file": "processor/Processor_home_testing/modules/software_os_extensions.v",
+    "line": 91,
+    "anchor": "wire expired=user_boundaries>=PREEMPT_QUANTUM;"
+  },
+  {
+    "topic": "spi-rtl",
+    "file": "processor/Processor_home_testing/modules/software_os_spi.v",
+    "line": 44,
+    "anchor": "wire [63:0] prepared_frame ="
+  },
+  {
+    "topic": "spi-rtl",
+    "file": "processor/Processor_home_testing/modules/software_os_spi.v",
+    "line": 88,
+    "anchor": "if (frame_pending && tx_pending && rx_shift[41] == own_seq)"
+  },
+  {
+    "topic": "quartus",
+    "file": "processor/Processor_home_testing/PreemptOS.v",
+    "line": 46,
+    "anchor": "integrated #(.SOFTWARE_OS(1), .PREEMPT_OS(1),"
+  },
+  {
+    "topic": "header",
+    "file": "operating_system/preempt/programs.py",
+    "line": 59,
+    "anchor": "compile_program"
+  },
+  {
+    "topic": "header",
+    "file": "operating_system/preempt/process.cm",
+    "line": 17,
+    "anchor": "start_image"
+  },
+  {
+    "topic": "flash",
+    "file": "operating_system/io_module/preempt_os_io/preempt_os_io.ino",
+    "line": 243,
+    "anchor": "bool execute(uint32_t arg)"
+  },
+  {
+    "topic": "flash",
+    "file": "operating_system/preempt/programs.py",
+    "line": 128,
+    "anchor": "catalog_header"
+  },
+  {
+    "topic": "eeprom",
+    "file": "operating_system/io_module/preempt_os_io/preempt_os_io.ino",
+    "line": 111,
+    "anchor": "void step() {"
+  },
+  {
+    "topic": "spi",
+    "file": "operating_system/io_module/preempt_os_io/preempt_os_io.ino",
+    "line": 353,
+    "anchor": "void acceptFrame("
+  },
+  {
+    "topic": "terminal",
+    "file": "operating_system/io_module/preempt_os_io/preempt_os_io.ino",
+    "line": 416,
+    "anchor": "void terminal()"
+  },
+  {
+    "topic": "compiler",
+    "file": "operating_system/preempt/programs.py",
+    "line": 59,
+    "anchor": "compile_program"
+  },
+  {
+    "topic": "images",
+    "file": "operating_system/preempt/build.py",
+    "line": 14,
+    "anchor": "build_image"
+  },
+  {
+    "topic": "images",
+    "file": "operating_system/target/build.py",
+    "line": 132,
+    "anchor": "write_images"
+  },
+  {
+    "topic": "programs",
+    "file": "operating_system/preempt/programs.py",
+    "line": 36,
+    "anchor": "WRAPPERS"
+  },
+  {
+    "topic": "programs",
+    "file": "operating_system/preempt/programs_auto/asoma.cm",
+    "line": 3,
+    "anchor": "main"
+  },
+  {
+    "topic": "validation",
+    "file": "tools/run_preempt_kernel.py",
+    "line": 23,
+    "anchor": "verify_results"
+  },
+  {
+    "topic": "frontend",
+    "file": "compiler/main.c",
+    "line": 34,
+    "anchor": "int main("
+  },
+  {
+    "topic": "backend",
+    "file": "compiler/codegen/codegen.py",
+    "line": 872,
+    "anchor": "def generate_assembly("
+  },
+  {
+    "topic": "assembler",
+    "file": "compiler/codegen/assembler.py",
+    "line": 93,
+    "anchor": "class FullCode:"
+  }
+]

@@ -112,18 +112,9 @@ O pseudo-operador textual `ret:` do assembler gera um desvio imediato de
 offset zero, usado como laço de parada. Ele não implementa retorno de função.
 O PC é endereçado em palavras e avança por `PC+1`, não por quatro bytes.
 
-## Extensao opt-in microOS
+## Compatibilidade do compilador
 
-Esta secao documenta o prototipo anterior, nao o kernel C-minus atual.
-
-No perfil `microos=True`, `sys: N` ocupa Type=10, Funct=0000, Cond=0000,
-Supp=00, Rd/Rh=0 e Operand2 unsigned 0..1023. So o novo nucleo microOS e o
-modelo `operating_system/kernel.py` implementam esse formato. Assembler e
-runner legados rejeitam SYS; load/store imediato e rejeitado no perfil novo.
-RAM microOS tem 1024 palavras de 32 bits, com quatro particoes de 224 palavras
-locais, traduzidas a partir de 128. Nao aplicar o wrapping legado de 6 bits.
-O contrato de servicos/contexto esta em
-[CONTRACT.md](../../../../operating_system/CONTRACT.md).
+O sinalizador `microos=True` permanece somente como compatibilidade de codificação coberta por testes de isolamento de perfis. Não é o perfil do SO atual. Usar software_os=True e o contrato preemptivo para a execução atual.
 
 ## Invariantes de alteração
 

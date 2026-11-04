@@ -1,0 +1,11 @@
+project_open SoftwareOS_Shell_EP4CE10
+create_timing_netlist
+read_sdc
+update_timing_netlist
+report_timing -setup -npaths 5 -detail full_path -file software_os_shell_ep4ce10_output/critical_paths.txt
+report_clocks -file software_os_shell_ep4ce10_output/clocks.txt
+report_sdc -ignored -file software_os_shell_ep4ce10_output/ignored_sdc.txt
+check_timing -file software_os_shell_ep4ce10_output/timing_checks.txt
+report_ucp -file software_os_shell_ep4ce10_output/unconstrained_paths.txt
+delete_timing_netlist
+project_close

@@ -10,10 +10,10 @@ O PC compila/programa antes do ensaio e depois funciona somente como terminal.
 
 Referencia completa de sintaxe,variacoes,editor e erros:
 [guia dos18 comandos](COMMANDS.md). Para estruturar uma explicacao completa,
-consultar o [roteiro de artigo](../../reports/sistema-operacional/debriefing/03-roteiro-artigo.md).
+consultar o [roteiro de artigo](../../reports/03-sistemas-operacionais/02-evolucao-cminus/documentacao/03-roteiro-artigo.md).
 
 Os testes de software, RTL e compilacao fisica estao em [VALIDATION.md](VALIDATION.md).
-O usuario forneceu o [primeiro lote fisico interativo](../../reports/sistema-operacional/evidencias/2026-11-02-preemptiva-fisica-primeiro-lote.md):
+O usuario forneceu o [primeiro lote fisico interativo](../../reports/03-sistemas-operacionais/02-evolucao-cminus/evidencias/2026-11-02-preemptiva-fisica-primeiro-lote.md):
 as16 saidas esperadas chegaram; falta ps final para todos os terminos.
 A atualizacao com versoes automaticas ainda precisa de ensaio nas placas.
 O perfil cooperativo anterior
@@ -40,7 +40,7 @@ Seus40 hashes foram verificados; nao inclui Git/workspace completo ou EEPROM.
 |---|---|---|
 | Arduino IDE, sketch | `operating_system/io_module/preempt_os_io/preempt_os_io.ino` | `operating_system/io_module/software_os_io/software_os_io.ino` |
 | Projeto Quartus | `processor/Processor_home_testing/PreemptOS_EP4CE10.qpf` | `processor/Processor_home_testing/SoftwareOS_Shell_EP4CE10.qpf` |
-| Imagem FPGA | `processor/Processor_home_testing/preempt_os_ep4ce10_output/PreemptOS_EP4CE10.sof` | `processor/Processor_home_testing/software_os_shell_ep4ce10_output/SoftwareOS_Shell_EP4CE10.sof` |
+| Imagem FPGA | `processor/Processor_home_testing/preempt_os_ep4ce10_output/PreemptOS_EP4CE10.sof` | `versoes/02-so-cooperativo-cminus/02-shell-textual/SoftwareOS_Shell_EP4CE10.sof` |
 
 Usar o par completo da mesma coluna. A versao de console nova e 3; a shell
 cooperativa usa 2. O chip fotografado e **EP4CE10E22C8N**; projetos EP4CE6
@@ -282,4 +282,4 @@ sem parecer independente concluido naquela entrega. Nesta atualizacao um
 agente entregou o catalogo automatico e revisou em leitura os arquivos do
 integrador. Duas lacunas de validacao foram corrigidas e ganharam testes;
 a revisao nao cobriu toda a base. Lista de mudancas por funcao:
-[relatorio](../../reports/sistema-operacional/relatorio-correcao-arquitetura.md).
+[relatorio](../../reports/03-sistemas-operacionais/02-evolucao-cminus/relatorio-correcao-arquitetura.md).

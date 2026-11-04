@@ -10,7 +10,7 @@ O catalogo novo inclui dez versoes automaticas em C-minus (prefixo a) e
 compartilha arrays identicos para caber na flash. Atualizar sketch e SOF
 para selecionar `run auto`; o UNO nao fornece entradas artificiais.
 
-O firmware atual e
+O firmware cooperativo anterior e
 [software_os_io.ino](software_os_io/software_os_io.ino).
 O UNO faz E/S serial e oferece blocos persistentes em EEPROM; o kernel e o
 sistema de arquivos ficam em C-minus na FPGA. O projeto FPGA e
@@ -58,7 +58,3 @@ Para medir os divisores com FPGA desconectada existe o sketch temporario
 [voltage_check](voltage_check/README.md). Nao e o firmware do SO: depois da
 medicao restaurar software_os_io. Nao usa SPI nem grava EEPROM.
 
-A entrada paralela 0..7 de `io_module.ino`, com D2 a D5, esta preservada no
-[README historico](README-historico.md). Ela nao corresponde ao SPI do SO.
-O firmware `microos_bridge` pertence ao prototipo anterior; para este perfil,
-usar `software_os_io.ino`.

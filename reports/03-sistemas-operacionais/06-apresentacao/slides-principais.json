@@ -1,0 +1,229 @@
+[
+  {
+    "title": "microOS",
+    "labels": [
+      "C-minus",
+      "FPGA",
+      "Arduino"
+    ],
+    "kind": "concepts"
+  },
+  {
+    "title": "A plataforma inicial",
+    "labels": [
+      "32 bits",
+      "ROM",
+      "RAM: 64 palavras",
+      "in / out"
+    ],
+    "kind": "concepts"
+  },
+  {
+    "title": "PC2: a proposta",
+    "labels": [
+      "Processos",
+      "Memória",
+      "Arquivos",
+      "E/S"
+    ],
+    "kind": "concepts"
+  },
+  {
+    "title": "Evolução",
+    "labels": [
+      "Planejamento",
+      "Cooperativo",
+      "Preemptivo"
+    ],
+    "kind": "flow"
+  },
+  {
+    "title": "Responsabilidades",
+    "labels": [
+      "PC: terminal",
+      "UNO: dispositivos",
+      "FPGA: SO"
+    ],
+    "kind": "concepts"
+  },
+  {
+    "title": "Compilação",
+    "labels": [
+      "C-minus",
+      "AST / IR",
+      "Assembly",
+      "Binário"
+    ],
+    "kind": "flow"
+  },
+  {
+    "title": "Imagens do sistema",
+    "labels": [
+      "Kernel → ROM",
+      "Programas → flash",
+      "Quartus → SOF"
+    ],
+    "kind": "split"
+  },
+  {
+    "title": "BIOS e partida",
+    "labels": [
+      "PC2: HD → kernel",
+      "PC3: ROM → kernel",
+      "Aderência pendente"
+    ],
+    "kind": "compare"
+  },
+  {
+    "title": "Armazenamento",
+    "labels": [
+      "Flash: executáveis",
+      "EEPROM: arquivos",
+      "MicroFS: C-minus"
+    ],
+    "kind": "split"
+  },
+  {
+    "title": "Comunicação",
+    "labels": [
+      "Terminal",
+      "USB serial",
+      "UNO",
+      "SPI",
+      "FPGA"
+    ],
+    "kind": "flow"
+  },
+  {
+    "title": "Carregador",
+    "labels": [
+      "Header",
+      "32 palavras",
+      "Checksum",
+      "Cache: 512"
+    ],
+    "kind": "flow"
+  },
+  {
+    "title": "Memória dos processos",
+    "labels": [
+      "10 × 96 palavras",
+      "64 dados",
+      "32 pilha"
+    ],
+    "kind": "memory"
+  },
+  {
+    "title": "Pilhas",
+    "labels": [
+      "Chamadas",
+      "Locais",
+      "SP / FP",
+      "Retorno"
+    ],
+    "kind": "stack"
+  },
+  {
+    "title": "Contexto",
+    "labels": [
+      "32 registradores",
+      "PC",
+      "Link",
+      "Flags"
+    ],
+    "kind": "concepts"
+  },
+  {
+    "title": "Interrupções",
+    "labels": [
+      "Timer",
+      "Syscall",
+      "Falha",
+      "Kernel"
+    ],
+    "kind": "concepts"
+  },
+  {
+    "title": "Temporizador",
+    "labels": [
+      "1000",
+      "Fronteiras seguras",
+      "Preempção"
+    ],
+    "kind": "quantum"
+  },
+  {
+    "title": "Round-robin",
+    "labels": [
+      "Pronto",
+      "Executando",
+      "E/S",
+      "Encerrado"
+    ],
+    "kind": "concepts"
+  },
+  {
+    "title": "Serviços do núcleo",
+    "labels": [
+      "input / output",
+      "exit / yield",
+      "fork"
+    ],
+    "kind": "concepts"
+  },
+  {
+    "title": "Shell e arquivos",
+    "labels": [
+      "nano / cat",
+      "cp / mv / rm",
+      "ls / ps"
+    ],
+    "kind": "concepts"
+  },
+  {
+    "title": "Dez programas",
+    "labels": [
+      "run all",
+      "run auto",
+      "send PID valor"
+    ],
+    "kind": "concepts"
+  },
+  {
+    "title": "Preempção observada",
+    "labels": [
+      "Modelo",
+      "PID 1: carga",
+      "14 quantums",
+      "Último exit"
+    ],
+    "kind": "timeline"
+  },
+  {
+    "title": "Simulação e síntese",
+    "labels": [
+      "Software: 60 PASS",
+      "RTL: 2 lotes",
+      "Quartus: 0 erros"
+    ],
+    "kind": "evidence"
+  },
+  {
+    "title": "Ensaio nas placas",
+    "labels": [
+      "16 / 16 saídas",
+      "SPI: recuperação",
+      "ps final: pendente"
+    ],
+    "kind": "evidence"
+  },
+  {
+    "title": "Entrega e continuidade",
+    "labels": [
+      "SO na FPGA",
+      "BIOS: alinhar",
+      "Bancada: concluir"
+    ],
+    "kind": "final"
+  }
+]

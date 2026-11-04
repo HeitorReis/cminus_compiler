@@ -489,7 +489,7 @@ def run_machine_code(
         instruction_word = rom[state.pc & (INSTRUCTION_MEMORY_WORDS - 1)]
         decoded = decode_instruction(instruction_word)
         if decoded.type_code == 0b10:
-            raise ValueError("Type=10/SYS requires the microOS profile; use operating_system.console")
+            raise ValueError("Type=10/SYS is not supported by this runner; use the C-minus FPGA target test bench")
         instruction_word_text = format(instruction_word, "032b")
         decoded_instruction = format_decoded_instruction(instruction_word)
         assembly_instruction = None

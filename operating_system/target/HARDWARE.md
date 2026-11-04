@@ -69,7 +69,7 @@ nao existe no PC em producao: os bytes ficam na EEPROM do UNO.
 | Arduino | io_module/software_os_io/software_os_io.ino |
 | PC | python -B -m operating_system.target.terminal --port PORTA_REAL |
 
-Nao usar MicroOS.qpf, microos_bridge.ino ou operating_system.console neste
+Usar somente o projeto e firmware C-minus correspondentes neste
 ensaio: pertencem a arquitetura anterior rejeitada. Nao usar io_module.ino,
 que envia somente 0..7 pelo barramento paralelo. Nao misturar SOFs/pinagens
 EP4CE6, EP4CE10 e DE2-115/EP4CE115. O fit EP4CE6 registrado nao vale como fit

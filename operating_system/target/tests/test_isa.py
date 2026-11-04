@@ -1,6 +1,6 @@
 import unittest
 
-from operating_system.build import BACKEND
+from operating_system.target.build import BACKEND
 from assembler import FullCode
 from operating_system.target.model import CPU, BenchPeripheral
 

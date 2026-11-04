@@ -165,20 +165,6 @@ the EP4CE6 virtual baseline and must not be programmed on the pictured board.
 Current instructions:
 [software OS hardware guide](../../../../operating_system/target/HARDWARE.md).
 
-## Historical microOS profile (rejected for the course)
-
-`MicroOS.v/qsf/qpf/sdc` is an opt-in profile with a single 50 MHz clock,
-banked task contexts, bounded 1024x32 RAM and static ROM programs. It does
-not instantiate the legacy integrated core. KEY inputs do not submit console
-values in this profile; console uses the UNO R3 SPI bridge. The display shows
-the low 16 output bits in hexadecimal; LED is active-low instruction trace.
-
-The checked-in SPI assignments are virtual and `VIRTUAL_SPI=1`. A physical
-build requires four verified GPIO connector mappings, `VIRTUAL_SPI=0`, proper
-3.3-V standards and a new fit/timing validation. Never program its virtual-pin
-SOF onto the board. The physical connector positions remain unverified.
-See [microOS contract](../../../../operating_system/CONTRACT.md).
-
 ## Preemptive C-minus profile (2026-11-02)
 
 `PreemptOS_EP4CE10.qpf/qsf` targets the photographed EP4CE10E22C8N, the same

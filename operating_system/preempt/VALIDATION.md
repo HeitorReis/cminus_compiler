@@ -42,7 +42,7 @@ modelo; nao se declara medicao de ordem de exit na placa a partir disso.
 
 ## Historico anterior: inclusao de versoes interativas e automaticas
 
-O usuario forneceu o [primeiro log fisico interativo](../../reports/sistema-operacional/evidencias/2026-11-02-preemptiva-fisica-primeiro-lote.md):
+O usuario forneceu o [primeiro log fisico interativo](../../reports/03-sistemas-operacionais/02-evolucao-cminus/evidencias/2026-11-02-preemptiva-fisica-primeiro-lote.md):
 todas as16 saidas numericas esperadas chegaram. O ps foi anterior as ultimas
 saidas, portanto falta ps final com todos encerrados. Houve WARN SPI_BAD113
 seguido de INFO SPI_RECOVERED. Foi observado OUTPUT intercalando chunks de

@@ -1,0 +1,32 @@
+flowchart LR
+    subgraph PC["PC — terminal"]
+        T["Captura texto e exibe respostas"]
+    end
+    subgraph IO["Arduino — mecanismos de E/S"]
+        C["Console USB e transporte SPI"]
+        D["Leitura/gravação de blocos e leitura do catálogo"]
+        C <--> D
+    end
+    subgraph STORE["Armazenamento — no Arduino"]
+        E["EEPROM: blocos persistentes dos arquivos"]
+        F["Flash: imagens compiladas, somente leitura"]
+    end
+    subgraph SW["FPGA — software C-minus"]
+        K["Kernel e shell: comandos, escalonamento, arquivos e carga"]
+        P["Programas C-minus: cálculos e pedidos de serviço"]
+        K -->|"seleciona e retoma"| P
+        P -->|"syscalls"| K
+    end
+    subgraph HW["FPGA — mecanismos RTL"]
+        CPU["CPU original: executa kernel e programas"]
+        CTX["Contexto, quantum, syscall e falhas"]
+        MEM["RAM, ROM, cache, limites e RX/TX/AVAIL"]
+    end
+    T <-->|"USB serial"| C
+    C <-->|"SPI: pedidos e respostas"| K
+    D <-->|"blocos"| E
+    F -->|"palavras nativas"| D
+    CPU -.->|"execução"| K
+    K -.->|"contexto escolhido"| CTX
+    CTX -.->|"retorno ao kernel"| K
+    P -.->|"acesso por instruções da CPU"| MEM

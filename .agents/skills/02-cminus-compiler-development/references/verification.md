@@ -21,43 +21,33 @@ limpar resultados.
 - Mudança na geração de MIF: gere os casos com `make -C compiler generate_mif`
   e valide tamanho, largura e programa selecionado antes de envolver Quartus.
 
-## Regras de escalonamento
+## Verificação do SO C-minus
 
-Para o SO C-minus atual, usar os comandos em
-[target/README.md](../../../../operating_system/target/README.md): build de
-kernel.cm, target.verify, suite target, run_software_os_kernel.py,
-run_software_os_rtl.py e run_software_os_spi.py. Nao atribuir os resultados
-do prototipo microOS abaixo a essa arquitetura. Verificar fit/timing atual,
-incluindo existencia real do clock CPU no TimeQuest, alem de slacks.
-
-Para o perfil microOS, executar a partir da raiz:
-
-- `python -B -m operating_system.build`: fontes estaticas C-minus -> imagens
-  separadas ROM/RAM e manifesto; no Windows usa WSL Ubuntu por padrao.
-- `python -B -m unittest discover -s operating_system/tests -v`: modelo,
-  compilador, contexto, servicos, MicroFS e transporte. Inclui recompilacao
-  dos dez programas legados para verificar mudancas compartilhadas no codegen.
-- `python -B -m operating_system.verify`: quatro demos integradas, bloqueio
-  sem impedir pares e persistencia de arquivo em disco temporario.
-- `python tools/run_microos_rtl.py`: ModelSim e comparacao de trace, contextos
-  e RAM com Python; `--fit` acrescenta Quartus EP4CE6 com SPI virtual.
-- `python tools/run_microos_spi_tests.py`: testes RTL de quadros/PHY SPI.
-
-Portas virtuais e timing interno aprovados nao qualificam pinagem nem SOF
-para placa. O ensaio fisico exige QSF com conectores e niveis comprovados.
-
-- Comece por uma fixture pequena que isole o defeito.
-- Rode regressão do estágio modificado antes da regressão ponta a ponta.
-- Uma mudança de contrato só está validada quando pelo menos um produtor e um
-  consumidor foram exercitados juntos.
-- Compilação Quartus, programação da placa e interação física são validações
-  próprias. Não alegue que foram executadas quando apenas o simulador Python foi
-  usado.
-- Se uma ferramenta opcional não existir, registre o teste como não executado e
-  continue com as verificações independentes disponíveis.
+Perfil ativo: operating_system/preempt. Executar `python -B -m unittest discover -s operating_system/preempt -q`.
+Suporte e baseline cooperativo: `python -B -m unittest discover -s operating_system/target -q`.
+Builders: `python -B -m operating_system.preempt.build` e `python -B -m operating_system.preempt.programs`.
+RTL: `python tools/run_preempt_os_rtl.py`, `python tools/run_preempt_kernel.py` e `python tools/run_preempt_kernel.py --auto`.
+Modelo Python é bancada de instruções e dispositivos; kernel/shell/escalonador/política de arquivos executam em C-minus.
+Verificar clocks reais CPU e CLOCK_50 no TimeQuest. Simulação, fit e ensaio físico são verificações distintas.
 
 ## Evidência na entrega
 
 Informe o comando exato, código de saída e resumo do que ele prova. Separe
 falhas introduzidas pela mudança de falhas preexistentes ou limitações do
 ambiente.
+
+## Pacote acadêmico autocontido
+
+`projeto_final/README.md` é a entrada da entrega preemptiva EP4CE10. Na raiz
+copiada: `make compile images firmware quartus clean`.
+Windows: `python -B delivery.py firmware` ou `quartus`, com
+ARDUINO_CLI/QUARTUS_SH configuráveis. Nenhum build programa placas.
+`programacao_original/` preserva SOF/MIF/catalogo congelados; ao reprogramar
+esse SOF, usar explicitamente seu catalog.h. Builds novos não prometem
+identidade binária. Alterações futuras nas fontes canônicas exigem regenerar
+a entrega e repetir validação isolada; o pacote é snapshot, não nova origem.
+Inventário, preservação e hashes: `reports/03-sistemas-operacionais/03-auditoria-entrega/`.
+
+Por decisão do usuário, projeto_final não distribui suites de teste,simuladores,
+modelos ou evidências de auditoria. A infraestrutura de verificação fica no
+repositório canônico; preservar somente bibliotecas de build no pacote.

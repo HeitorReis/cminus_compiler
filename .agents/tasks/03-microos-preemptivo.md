@@ -2,7 +2,7 @@
 title: Dez programas no Arduino, microOS C-minus preemptivo na FPGA
 status: active
 created: 2026-11-02
-last_updated: 2026-11-03
+last_updated: 2026-11-04
 ---
 
 ## Objetivo e divisao obrigatoria
@@ -29,7 +29,7 @@ A primeira tentativa de snapshot anterior falhou em lock: nao e checkpoint valid
   de ISA, RTL sintetizavel ou compilador compartilhado nesta atualizacao.
 - Usuario forneceu primeiro lote fisico interativo:16 saidas corretas dos
   dez programas, ls/cat funcionam durante o lote, demo contem B. Evidencia:
-  reports/sistema-operacional/evidencias/2026-11-02-preemptiva-fisica-primeiro-lote.md.
+  reports/03-sistemas-operacionais/02-evolucao-cminus/evidencias/2026-11-02-preemptiva-fisica-primeiro-lote.md.
   Falta ps apos ultimas saidas para provar todos os terminos. Um PID pronto
   apos output pode ainda precisar retomar e executar epilogo/exit.
 - WARN SPI_BAD113 seguido de SPI_RECOVERED: erro transitorio registrado,
@@ -110,14 +110,14 @@ Guia em operating_system/preempt/README.md. Nao mudar fios nem formatar volume.
 Ainda falta ensaio fisico automatico,ps finalinterativo,persistencia apos
 poweroff,estabilidadeSPI/latencia e serializacao completa das linhas do console.
 Nenhum upload fisico foi executado pelo agente. Tarefa continua active.
-Relatorio funcional: secao22 de reports/sistema-operacional/relatorio-correcao-arquitetura.md.
+Relatorio funcional: secao22 de reports/03-sistemas-operacionais/relatorio-correcao-arquitetura.md.
 
 ## Ordem de carga e debriefing (pedido2026-11-03)
 
 Usuario pede primeiro a mudanca carga-na-frente e depois explicacao conceitual,
 com diagramas gerais,objetivos/decisoes e antes/depois do primeiro checkpoint.
 Detalhes de codigo somente quando pedir a proxima parte. Documento criado:
-reports/sistema-operacional/debriefing/01-visao-geral.md. Sem commit/push.
+reports/03-sistemas-operacionais/02-evolucao-cminus/documentacao/01-visao-geral.md. Sem commit/push.
 Replay modelo: primeiroPID1,14quantums da carga,exits2,3,4,5,6,7,9,10,8,1.
 Isso observa exit real,noinput; nao confundir OUTPUT com termino ou um caso
 com espera de teclado com prova isolada de preempcao. Ensaiofisico da nova
@@ -130,10 +130,10 @@ Comparadas imagens finais a ambas simulacoes e60hashes atuais. Nenhum upload.
 
 Usuario pediu CSV com partes alteradas/incluidas/criadas, relevancia,trechos,
 origem,caminhos/linhas,motivos,conexoes e separacao entre modulo e ferramenta.
-Inventario em reports/sistema-operacional/debriefing/02-inventario-codigo-so.csv;
+Inventario em reports/03-sistemas-operacionais/02-evolucao-cminus/documentacao/02-inventario-codigo-so.csv;
 metodologia no LEIA-ME ao lado. Compara HEAD7211b11,checkpoint cooperativo e
 fontes atuais; autoria/data individual nao inferidas do worktree misto.
-Inclui prototipo rejeitado como historico e canonicos intactos como reutilizados.
+Inclui as fontes canônicas reutilizadas; o CSV é uma captura histórica, não memória operacional.
 Nao altera codigo do SO nem repete ensaios fisicos. Ferramentas/caches/terceiros
 foram excluidos e reference/ nao foi explorada. Roteiro de verificacao compara
 citacoes,hashes,cobertura,ordenacao e integridade do CSV final.
@@ -145,9 +145,30 @@ run all/auto/individual,20 nomes,send assinado,editor .w/.q/.c,confirmacao12345,
 limites,numerosPID/comando/token,erros e diferencas do baseline/menu numerico.
 Distingue mem(metadata64) e regs(ctx0salvo) de inspecao arbitraria; fork/yield
 sao funcoes C-minus,nao comandos do terminal. README preempt e raizOS ligam o guia.
-Criado reports/sistema-operacional/debriefing/03-roteiro-artigo.md com20 secoes,
+Criado reports/03-sistemas-operacionais/02-evolucao-cminus/documentacao/03-roteiro-artigo.md com20 secoes,
 casos didaticos,figuras e matriz de evidencias. E proposta de artigo,nao novas
 funcionalidades. Verificacao documental:18nomes decodificados do dispatcher,
 20programas,3controleseditor,9ancoras de fonte e32links locais PASS.
 Nenhuma alteracao no codigo de execucao,nenhum upload ou ensaiofisico nesta entrega.
 O CSVanterior continua captura de antes desses novos documentos.
+
+
+## Melhoria futura: espaço virtual do usuário começando em zero
+
+Pedido em2026-11-04: permitir usar o endereço virtual0, removendo o deslocamento inicial64 do perfil preemptivo. Somente registrar; não implementar nem modificar a entrega funcional agora.
+
+- Situação atual: dados/literais virtuais64..127, pilha128..159; tradução física slotBase+(addr-64).
+- Proposta a investigar: dados/literais0..63, pilha64..95 e tradução slotBase+addr, mantendo96palavras físicas por processo. Isso simplifica o mapa; não representa liberar64palavras físicas por processo.
+- Alteração coordenada: geração de endereços e literais do compilador/assembler no perfil, builders do kernel e programas quando aplicável, dados iniciais, SP/FP, checagens e tradução no RTL, modelos e documentação. Preservar os perfis anteriores.
+- Conferir ponteiros, chamadas/pilha, limites, isolamento e fork; regenerar catálogo e imagens correspondentes e validar software/RTL/Quartus antes de qualquer atualização física.
+- Próximo passo, quando autorizado: delimitar uma mudança exclusiva do mapa do usuário preemptivo, com checkpoint e revisão das dependências do valor64; não substituir esse número globalmente.
+
+
+## Perguntas ao professor: BIOS e armazenamento
+
+Registro solicitado em 2026-11-04. Perguntar se cada ponto é uma exigência da entrega ou pode permanecer como melhoria futura:
+
+1. BIOS: o kernel já gravado na ROM da FPGA atende ao requisito, ou é obrigatório que uma BIOS carregue o próprio kernel do armazenamento?
+2. Programas e arquivos no mesmo lugar: é aceita a separação atual entre programas no catálogo da flash do Arduino e arquivos na EEPROM, ou ambos precisam estar no mesmo sistema de arquivos?
+
+Somente consulta ao professor; nenhuma implementação autorizada por este registro.

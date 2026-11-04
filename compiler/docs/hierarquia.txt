@@ -9,6 +9,6 @@ docs/generated/intermediate/codegen/assembly/generated_assembly.txt: assembly in
 docs/generated/final/assembler/machine_code/generated_machine_code.txt: saída final de máquina.
 docs/generated/diagnostics/: logs e arquivos de debug.
 docs/generated/batch/: saídas do run_all, separando códigos finais e logs.
-reports/sistema-operacional/relatorio-final/fonte/relatorio-final.tex: relatório técnico consolidado no formato ABNT sobre o compilador C-, o processador atual e as lacunas para o próximo Laboratório de Sistemas Operacionais.
-reports/sistema-operacional/relatorio-final/documentacao/rastreabilidade.md: matriz de rastreabilidade entre os relatórios históricos e a implementação corrente.
+reports/03-sistemas-operacionais/01-preparacao/relatorio-base/fonte/relatorio-final.tex: relatório técnico consolidado no formato ABNT sobre o compilador C-, o processador atual e as lacunas para o próximo Laboratório de Sistemas Operacionais.
+reports/03-sistemas-operacionais/01-preparacao/relatorio-base/documentacao/rastreabilidade.md: matriz de rastreabilidade entre os relatórios históricos e a implementação corrente.
 ../processor/Processor/: projeto Quartus/Verilog do processador alvo usado pelo compilador e pelo simulador de código de máquina.

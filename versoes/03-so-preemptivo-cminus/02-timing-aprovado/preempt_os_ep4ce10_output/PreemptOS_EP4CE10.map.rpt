@@ -1,0 +1,1476 @@
+Analysis & Synthesis report for PreemptOS_EP4CE10
+Mon Nov 02 22:44:08 2026
+Quartus Prime Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Analysis & Synthesis Default Parameter Settings
+  5. Parallel Compilation
+  6. Analysis & Synthesis Source Files Read
+  7. Analysis & Synthesis Resource Usage Summary
+  8. Analysis & Synthesis Resource Utilization by Entity
+  9. Analysis & Synthesis RAM Summary
+ 10. Analysis & Synthesis DSP Block Usage Summary
+ 11. State Machine - |PreemptOS|integrated:core|software_division.phase
+ 12. State Machine - |PreemptOS|integrated:core|software_os_extensions:software_extensions.extensions|state
+ 13. Registers Removed During Synthesis
+ 14. General Register Statistics
+ 15. Inverted Register Statistics
+ 16. Registers Packed Into Inferred Megafunctions
+ 17. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 18. Source assignments for integrated:core|InstructionMemory:integrated2|altsyncram:rom_rtl_0|altsyncram_rkc1:auto_generated
+ 19. Source assignments for integrated:core|InstructionMemory:integrated2|altsyncram:preempt_cache.words_rtl_0|altsyncram_svg1:auto_generated
+ 20. Source assignments for integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated
+ 21. Source assignments for integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|altsyncram:ram_block1a0|altsyncram_a8q3:auto_generated
+ 22. Parameter Settings for User Entity Instance: Top-level Entity: |PreemptOS
+ 23. Parameter Settings for User Entity Instance: integrated:core
+ 24. Parameter Settings for User Entity Instance: integrated:core|software_os_extensions:software_extensions.extensions
+ 25. Parameter Settings for User Entity Instance: integrated:core|PC_main:integrated1
+ 26. Parameter Settings for User Entity Instance: integrated:core|InstructionMemory:integrated2
+ 27. Parameter Settings for User Entity Instance: integrated:core|registerBank:integrated3
+ 28. Parameter Settings for User Entity Instance: integrated:core|ALUControl:integrated4
+ 29. Parameter Settings for User Entity Instance: integrated:core|ALUControl:integrated4|alu:alu
+ 30. Parameter Settings for User Entity Instance: integrated:core|CPSR_module:integrated5
+ 31. Parameter Settings for User Entity Instance: integrated:core|CPSR_module:integrated5|CPSRegister:CPSRegister
+ 32. Parameter Settings for User Entity Instance: integrated:core|DataMemory:integrated6
+ 33. Parameter Settings for Inferred Entity Instance: integrated:core|InstructionMemory:integrated2|altsyncram:rom_rtl_0
+ 34. Parameter Settings for Inferred Entity Instance: integrated:core|InstructionMemory:integrated2|altsyncram:preempt_cache.words_rtl_0
+ 35. Parameter Settings for Inferred Entity Instance: integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0
+ 36. Parameter Settings for Inferred Entity Instance: integrated:core|ALUControl:integrated4|alu:alu|lpm_mult:Mult0
+ 37. Parameter Settings for Inferred Entity Instance: integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|altsyncram:ram_block1a0
+ 38. altsyncram Parameter Settings by Entity Instance
+ 39. lpm_mult Parameter Settings by Entity Instance
+ 40. Port Connectivity Checks: "integrated:core|ALUControl:integrated4"
+ 41. Port Connectivity Checks: "integrated:core|registerBank:integrated3"
+ 42. Port Connectivity Checks: "integrated:core|ControlUnit:integrated0"
+ 43. Port Connectivity Checks: "integrated:core"
+ 44. Post-Synthesis Netlist Statistics for Top Partition
+ 45. Elapsed Time Per Partition
+ 46. Analysis & Synthesis Messages
+ 47. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2020  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                     ;
++------------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Mon Nov 02 22:44:08 2026       ;
+; Quartus Prime Version              ; 20.1.1 Build 720 11/11/2020 SJ Lite Edition ;
+; Revision Name                      ; PreemptOS_EP4CE10                           ;
+; Top-level Entity Name              ; PreemptOS                                   ;
+; Family                             ; Cyclone IV E                                ;
+; Total logic elements               ; 4,715                                       ;
+;     Total combinational functions  ; 3,648                                       ;
+;     Dedicated logic registers      ; 1,997                                       ;
+; Total registers                    ; 1997                                        ;
+; Total pins                         ; 19                                          ;
+; Total virtual pins                 ; 0                                           ;
+; Total memory bits                  ; 376,832                                     ;
+; Embedded Multiplier 9-bit elements ; 6                                           ;
+; Total PLLs                         ; 0                                           ;
++------------------------------------+---------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; EP4CE10E22C8       ;                    ;
+; Top-level entity name                                            ; PreemptOS          ; PreemptOS_EP4CE10  ;
+; Family name                                                      ; Cyclone IV E       ; Cyclone V          ;
+; Maximum processors allowed for parallel compilation              ; 4                  ;                    ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++----------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Default Parameter Settings                                                    ;
++------+---------------------------------------------------------------------------------------------+
+; Name ; Setting                                                                                     ;
++------+---------------------------------------------------------------------------------------------+
+;      ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/ram.mif ;
+;      ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/rom.mif ;
++------+---------------------------------------------------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.1%      ;
+;     Processor 3            ;   0.1%      ;
+;     Processor 4            ;   0.1%      ;
++----------------------------+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                                                                                                         ;
++---------------------------------------------------------------------------------------------+-----------------+----------------------------------------+-----------------------------------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path                                                            ; Used in Netlist ; File Type                              ; File Name with Absolute Path                                                                                                ; Library ;
++---------------------------------------------------------------------------------------------+-----------------+----------------------------------------+-----------------------------------------------------------------------------------------------------------------------------+---------+
+; source/SoftwareOS.v                                                                         ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/SoftwareOS.v                     ;         ;
+; source/PreemptOS.v                                                                          ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/PreemptOS.v                      ;         ;
+; source/integrated.v                                                                         ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/integrated.v                     ;         ;
+; source/mux_write_in_reg.v                                                                   ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/mux_write_in_reg.v               ;         ;
+; source/modules/registerBank.v                                                               ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/registerBank.v           ;         ;
+; source/modules/PC_main.v                                                                    ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/PC_main.v                ;         ;
+; source/modules/output_manager.v                                                             ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/output_manager.v         ;         ;
+; source/modules/InstructionMemory.v                                                          ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/InstructionMemory.v      ;         ;
+; source/modules/FlagVerifier.v                                                               ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/FlagVerifier.v           ;         ;
+; source/modules/FlagDecoder.v                                                                ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/FlagDecoder.v            ;         ;
+; source/modules/DataMemory.v                                                                 ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/DataMemory.v             ;         ;
+; source/modules/CPSRegister.v                                                                ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/CPSRegister.v            ;         ;
+; source/modules/CPSR_module.v                                                                ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/CPSR_module.v            ;         ;
+; source/modules/ControlUnit.v                                                                ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/ControlUnit.v            ;         ;
+; source/modules/ALUControl.v                                                                 ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/ALUControl.v             ;         ;
+; source/modules/alu.v                                                                        ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/alu.v                    ;         ;
+; source/modules/software_os_extensions.v                                                     ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/software_os_extensions.v ;         ;
+; source/modules/software_os_divider.v                                                        ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/software_os_divider.v    ;         ;
+; source/modules/software_os_spi.v                                                            ; yes             ; User Verilog HDL File                  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/software_os_spi.v        ;         ;
+; altsyncram.tdf                                                                              ; yes             ; Megafunction                           ; d:/intelfpga/20.1/quartus/libraries/megafunctions/altsyncram.tdf                                                            ;         ;
+; stratix_ram_block.inc                                                                       ; yes             ; Megafunction                           ; d:/intelfpga/20.1/quartus/libraries/megafunctions/stratix_ram_block.inc                                                     ;         ;
+; lpm_mux.inc                                                                                 ; yes             ; Megafunction                           ; d:/intelfpga/20.1/quartus/libraries/megafunctions/lpm_mux.inc                                                               ;         ;
+; lpm_decode.inc                                                                              ; yes             ; Megafunction                           ; d:/intelfpga/20.1/quartus/libraries/megafunctions/lpm_decode.inc                                                            ;         ;
+; aglobal201.inc                                                                              ; yes             ; Megafunction                           ; d:/intelfpga/20.1/quartus/libraries/megafunctions/aglobal201.inc                                                            ;         ;
+; a_rdenreg.inc                                                                               ; yes             ; Megafunction                           ; d:/intelfpga/20.1/quartus/libraries/megafunctions/a_rdenreg.inc                                                             ;         ;
+; altrom.inc                                                                                  ; yes             ; Megafunction                           ; d:/intelfpga/20.1/quartus/libraries/megafunctions/altrom.inc                                                                ;         ;
+; altram.inc                                                                                  ; yes             ; Megafunction                           ; d:/intelfpga/20.1/quartus/libraries/megafunctions/altram.inc                                                                ;         ;
+; altdpram.inc                                                                                ; yes             ; Megafunction                           ; d:/intelfpga/20.1/quartus/libraries/megafunctions/altdpram.inc                                                              ;         ;
+; db/altsyncram_rkc1.tdf                                                                      ; yes             ; Auto-Generated Megafunction            ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_rkc1.tdf                  ;         ;
+; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/rom.mif ; yes             ; Auto-Found Memory Initialization File  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/rom.mif                                 ;         ;
+; db/altsyncram_svg1.tdf                                                                      ; yes             ; Auto-Generated Megafunction            ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_svg1.tdf                  ;         ;
+; db/altsyncram_4br1.tdf                                                                      ; yes             ; Auto-Generated Megafunction            ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf                  ;         ;
+; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/ram.mif ; yes             ; Auto-Found Memory Initialization File  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/ram.mif                                 ;         ;
+; lpm_mult.tdf                                                                                ; yes             ; Megafunction                           ; d:/intelfpga/20.1/quartus/libraries/megafunctions/lpm_mult.tdf                                                              ;         ;
+; lpm_add_sub.inc                                                                             ; yes             ; Megafunction                           ; d:/intelfpga/20.1/quartus/libraries/megafunctions/lpm_add_sub.inc                                                           ;         ;
+; multcore.inc                                                                                ; yes             ; Megafunction                           ; d:/intelfpga/20.1/quartus/libraries/megafunctions/multcore.inc                                                              ;         ;
+; bypassff.inc                                                                                ; yes             ; Megafunction                           ; d:/intelfpga/20.1/quartus/libraries/megafunctions/bypassff.inc                                                              ;         ;
+; altshift.inc                                                                                ; yes             ; Megafunction                           ; d:/intelfpga/20.1/quartus/libraries/megafunctions/altshift.inc                                                              ;         ;
+; db/mult_46t.tdf                                                                             ; yes             ; Auto-Generated Megafunction            ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/mult_46t.tdf                         ;         ;
+; db/altsyncram_a8q3.tdf                                                                      ; yes             ; Auto-Generated Megafunction            ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_a8q3.tdf                  ;         ;
+; db/decode_lsa.tdf                                                                           ; yes             ; Auto-Generated Megafunction            ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/decode_lsa.tdf                       ;         ;
+; db/mux_iob.tdf                                                                              ; yes             ; Auto-Generated Megafunction            ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/mux_iob.tdf                          ;         ;
++---------------------------------------------------------------------------------------------+-----------------+----------------------------------------+-----------------------------------------------------------------------------------------------------------------------------+---------+
+
+
++--------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                  ;
++---------------------------------------------+----------------+
+; Resource                                    ; Usage          ;
++---------------------------------------------+----------------+
+; Estimated Total logic elements              ; 4,715          ;
+;                                             ;                ;
+; Total combinational functions               ; 3648           ;
+; Logic element usage by number of LUT inputs ;                ;
+;     -- 4 input functions                    ; 2351           ;
+;     -- 3 input functions                    ; 764            ;
+;     -- <=2 input functions                  ; 533            ;
+;                                             ;                ;
+; Logic elements by mode                      ;                ;
+;     -- normal mode                          ; 3133           ;
+;     -- arithmetic mode                      ; 515            ;
+;                                             ;                ;
+; Total registers                             ; 1997           ;
+;     -- Dedicated logic registers            ; 1997           ;
+;     -- I/O registers                        ; 0              ;
+;                                             ;                ;
+; I/O pins                                    ; 19             ;
+; Total memory bits                           ; 376832         ;
+;                                             ;                ;
+; Embedded Multiplier 9-bit elements          ; 6              ;
+;                                             ;                ;
+; Maximum fan-out node                        ; CLOCK_50~input ;
+; Maximum fan-out                             ; 2136           ;
+; Total fan-out                               ; 21769          ;
+; Average fan-out                             ; 3.72           ;
++---------------------------------------------+----------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                                                                                                                 ;
++---------------------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
+; Compilation Hierarchy Node                                    ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                                                                             ; Entity Name             ; Library Name ;
++---------------------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
+; |PreemptOS                                                    ; 3648 (45)           ; 1997 (35)                 ; 376832      ; 6            ; 0       ; 3         ; 19   ; 0            ; |PreemptOS                                                                                                                                                                      ; PreemptOS               ; work         ;
+;    |integrated:core|                                          ; 3252 (43)           ; 1734 (4)                  ; 376832      ; 6            ; 0       ; 3         ; 0    ; 0            ; |PreemptOS|integrated:core                                                                                                                                                      ; integrated              ; work         ;
+;       |ALUControl:integrated4|                                ; 392 (32)            ; 0 (0)                     ; 0           ; 6            ; 0       ; 3         ; 0    ; 0            ; |PreemptOS|integrated:core|ALUControl:integrated4                                                                                                                               ; ALUControl              ; work         ;
+;          |alu:alu|                                            ; 360 (332)           ; 0 (0)                     ; 0           ; 6            ; 0       ; 3         ; 0    ; 0            ; |PreemptOS|integrated:core|ALUControl:integrated4|alu:alu                                                                                                                       ; alu                     ; work         ;
+;             |lpm_mult:Mult0|                                  ; 28 (0)              ; 0 (0)                     ; 0           ; 6            ; 0       ; 3         ; 0    ; 0            ; |PreemptOS|integrated:core|ALUControl:integrated4|alu:alu|lpm_mult:Mult0                                                                                                        ; lpm_mult                ; work         ;
+;                |mult_46t:auto_generated|                      ; 28 (28)             ; 0 (0)                     ; 0           ; 6            ; 0       ; 3         ; 0    ; 0            ; |PreemptOS|integrated:core|ALUControl:integrated4|alu:alu|lpm_mult:Mult0|mult_46t:auto_generated                                                                                ; mult_46t                ; work         ;
+;       |CPSR_module:integrated5|                               ; 22 (0)              ; 4 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|CPSR_module:integrated5                                                                                                                              ; CPSR_module             ; work         ;
+;          |CPSRegister:CPSRegister|                            ; 18 (18)             ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|CPSR_module:integrated5|CPSRegister:CPSRegister                                                                                                      ; CPSRegister             ; work         ;
+;          |FlagVerifier:FlagVerifier|                          ; 4 (4)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|CPSR_module:integrated5|FlagVerifier:FlagVerifier                                                                                                    ; FlagVerifier            ; work         ;
+;       |ControlUnit:integrated0|                               ; 2 (2)               ; 1 (1)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|ControlUnit:integrated0                                                                                                                              ; ControlUnit             ; work         ;
+;       |DataMemory:integrated6|                                ; 198 (131)           ; 3 (1)                     ; 98304       ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|DataMemory:integrated6                                                                                                                               ; DataMemory              ; work         ;
+;          |altsyncram:ram_rtl_0|                               ; 67 (0)              ; 2 (0)                     ; 98304       ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0                                                                                                          ; altsyncram              ; work         ;
+;             |altsyncram_4br1:auto_generated|                  ; 67 (0)              ; 2 (0)                     ; 98304       ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated                                                                           ; altsyncram_4br1         ; work         ;
+;                |altsyncram:ram_block1a0|                      ; 67 (0)              ; 2 (0)                     ; 98304       ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|altsyncram:ram_block1a0                                                   ; altsyncram              ; work         ;
+;                   |altsyncram_a8q3:auto_generated|            ; 67 (0)              ; 2 (2)                     ; 98304       ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|altsyncram:ram_block1a0|altsyncram_a8q3:auto_generated                    ; altsyncram_a8q3         ; work         ;
+;                      |decode_lsa:decode2|                     ; 3 (3)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|altsyncram:ram_block1a0|altsyncram_a8q3:auto_generated|decode_lsa:decode2 ; decode_lsa              ; work         ;
+;                      |mux_iob:mux3|                           ; 64 (64)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|altsyncram:ram_block1a0|altsyncram_a8q3:auto_generated|mux_iob:mux3       ; mux_iob                 ; work         ;
+;       |InstructionMemory:integrated2|                         ; 33 (33)             ; 34 (34)                   ; 278528      ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|InstructionMemory:integrated2                                                                                                                        ; InstructionMemory       ; work         ;
+;          |altsyncram:preempt_cache.words_rtl_0|               ; 0 (0)               ; 0 (0)                     ; 16384       ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|InstructionMemory:integrated2|altsyncram:preempt_cache.words_rtl_0                                                                                   ; altsyncram              ; work         ;
+;             |altsyncram_svg1:auto_generated|                  ; 0 (0)               ; 0 (0)                     ; 16384       ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|InstructionMemory:integrated2|altsyncram:preempt_cache.words_rtl_0|altsyncram_svg1:auto_generated                                                    ; altsyncram_svg1         ; work         ;
+;          |altsyncram:rom_rtl_0|                               ; 0 (0)               ; 0 (0)                     ; 262144      ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|InstructionMemory:integrated2|altsyncram:rom_rtl_0                                                                                                   ; altsyncram              ; work         ;
+;             |altsyncram_rkc1:auto_generated|                  ; 0 (0)               ; 0 (0)                     ; 262144      ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|InstructionMemory:integrated2|altsyncram:rom_rtl_0|altsyncram_rkc1:auto_generated                                                                    ; altsyncram_rkc1         ; work         ;
+;       |PC_main:integrated1|                                   ; 136 (136)           ; 33 (33)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|PC_main:integrated1                                                                                                                                  ; PC_main                 ; work         ;
+;       |output_manager:integrated8|                            ; 0 (0)               ; 32 (32)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|output_manager:integrated8                                                                                                                           ; output_manager          ; work         ;
+;       |registerBank:integrated3|                              ; 1508 (1508)         ; 1152 (1152)               ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|registerBank:integrated3                                                                                                                             ; registerBank            ; work         ;
+;       |software_os_divider:software_division.divide|          ; 273 (273)           ; 168 (168)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|software_os_divider:software_division.divide                                                                                                         ; software_os_divider     ; work         ;
+;       |software_os_extensions:software_extensions.extensions| ; 645 (645)           ; 303 (303)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|integrated:core|software_os_extensions:software_extensions.extensions                                                                                                ; software_os_extensions  ; work         ;
+;    |software_os_hex_display:display|                          ; 35 (35)             ; 16 (16)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|software_os_hex_display:display                                                                                                                                      ; software_os_hex_display ; work         ;
+;    |software_os_spi:bridge|                                   ; 316 (316)           ; 212 (212)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |PreemptOS|software_os_spi:bridge                                                                                                                                               ; software_os_spi         ; work         ;
++---------------------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                                                                                                                                                                                          ;
++--------------------------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+--------+---------------------------------------------------------------------------------------------+
+; Name                                                                                                                                                         ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size   ; MIF                                                                                         ;
++--------------------------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+--------+---------------------------------------------------------------------------------------------+
+; integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|altsyncram:ram_block1a0|altsyncram_a8q3:auto_generated|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 3072         ; 32           ; 3072         ; 32           ; 98304  ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/ram.mif ;
+; integrated:core|InstructionMemory:integrated2|altsyncram:preempt_cache.words_rtl_0|altsyncram_svg1:auto_generated|ALTSYNCRAM                                 ; AUTO ; Simple Dual Port ; 512          ; 32           ; 512          ; 32           ; 16384  ; None                                                                                        ;
+; integrated:core|InstructionMemory:integrated2|altsyncram:rom_rtl_0|altsyncram_rkc1:auto_generated|ALTSYNCRAM                                                 ; AUTO ; ROM              ; 8192         ; 32           ; --           ; --           ; 262144 ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/rom.mif ;
++--------------------------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+--------+---------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary        ;
++---------------------------------------+-------------+
+; Statistic                             ; Number Used ;
++---------------------------------------+-------------+
+; Simple Multipliers (9-bit)            ; 0           ;
+; Simple Multipliers (18-bit)           ; 3           ;
+; Embedded Multiplier Blocks            ; --          ;
+; Embedded Multiplier 9-bit elements    ; 6           ;
+; Signed Embedded Multipliers           ; 0           ;
+; Unsigned Embedded Multipliers         ; 1           ;
+; Mixed Sign Embedded Multipliers       ; 2           ;
+; Variable Sign Embedded Multipliers    ; 0           ;
+; Dedicated Input Shift Register Chains ; 0           ;
++---------------------------------------+-------------+
+Note: number of Embedded Multiplier Blocks used is only available after a successful fit.
+
+
+Encoding Type:  One-Hot
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |PreemptOS|integrated:core|software_division.phase                                                                                                        ;
++-------------------------------------+--------------------------------+-------------------------------+-------------------------------------+------------------------------+
+; Name                                ; software_division.phase.COMMIT ; software_division.phase.READY ; software_division.phase.WAIT_RESULT ; software_division.phase.IDLE ;
++-------------------------------------+--------------------------------+-------------------------------+-------------------------------------+------------------------------+
+; software_division.phase.IDLE        ; 0                              ; 0                             ; 0                                   ; 0                            ;
+; software_division.phase.WAIT_RESULT ; 0                              ; 0                             ; 1                                   ; 1                            ;
+; software_division.phase.READY       ; 0                              ; 1                             ; 0                                   ; 1                            ;
+; software_division.phase.COMMIT      ; 1                              ; 0                             ; 0                                   ; 1                            ;
++-------------------------------------+--------------------------------+-------------------------------+-------------------------------------+------------------------------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |PreemptOS|integrated:core|software_os_extensions:software_extensions.extensions|state                                                                                           ;
++------------------+-----------------+----------------+-----------------+------------+----------------+----------+------------------+-----------------+------------------+------------+------------+
+; Name             ; state.LIT_APPLY ; state.LIT_WAIT ; state.LIT_ISSUE ; state.DONE ; state.IO_WRITE ; state.IO ; state.LOAD_APPLY ; state.LOAD_WAIT ; state.LOAD_ISSUE ; state.SAVE ; state.IDLE ;
++------------------+-----------------+----------------+-----------------+------------+----------------+----------+------------------+-----------------+------------------+------------+------------+
+; state.IDLE       ; 0               ; 0              ; 0               ; 0          ; 0              ; 0        ; 0                ; 0               ; 0                ; 0          ; 0          ;
+; state.SAVE       ; 0               ; 0              ; 0               ; 0          ; 0              ; 0        ; 0                ; 0               ; 0                ; 1          ; 1          ;
+; state.LOAD_ISSUE ; 0               ; 0              ; 0               ; 0          ; 0              ; 0        ; 0                ; 0               ; 1                ; 0          ; 1          ;
+; state.LOAD_WAIT  ; 0               ; 0              ; 0               ; 0          ; 0              ; 0        ; 0                ; 1               ; 0                ; 0          ; 1          ;
+; state.LOAD_APPLY ; 0               ; 0              ; 0               ; 0          ; 0              ; 0        ; 1                ; 0               ; 0                ; 0          ; 1          ;
+; state.IO         ; 0               ; 0              ; 0               ; 0          ; 0              ; 1        ; 0                ; 0               ; 0                ; 0          ; 1          ;
+; state.IO_WRITE   ; 0               ; 0              ; 0               ; 0          ; 1              ; 0        ; 0                ; 0               ; 0                ; 0          ; 1          ;
+; state.DONE       ; 0               ; 0              ; 0               ; 1          ; 0              ; 0        ; 0                ; 0               ; 0                ; 0          ; 1          ;
+; state.LIT_ISSUE  ; 0               ; 0              ; 1               ; 0          ; 0              ; 0        ; 0                ; 0               ; 0                ; 0          ; 1          ;
+; state.LIT_WAIT   ; 0               ; 1              ; 0               ; 0          ; 0              ; 0        ; 0                ; 0               ; 0                ; 0          ; 1          ;
+; state.LIT_APPLY  ; 1               ; 0              ; 0               ; 0          ; 0              ; 0        ; 0                ; 0               ; 0                ; 0          ; 1          ;
++------------------+-----------------+----------------+-----------------+------------+----------------+----------+------------------+-----------------+------------------+------------+------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                                                                                                                         ;
++-------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
+; Register name                                                                                                           ; Reason for Removal                                                                               ;
++-------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
+; integrated:core|ControlUnit:integrated0|previous_peripheral_signal                                                      ; Lost fanout                                                                                      ;
+; integrated:core|software_os_extensions:software_extensions.extensions|last_cause[4,8,12,20,24,28]                       ; Merged with integrated:core|software_os_extensions:software_extensions.extensions|last_cause[16] ;
+; integrated:core|software_os_extensions:software_extensions.extensions|last_cause[3,5,7,9,11,13,17,19,21,23,25,27,29,31] ; Merged with integrated:core|software_os_extensions:software_extensions.extensions|last_cause[15] ;
+; integrated:core|software_os_extensions:software_extensions.extensions|last_cause[6,22,30]                               ; Merged with integrated:core|software_os_extensions:software_extensions.extensions|last_cause[14] ;
+; integrated:core|software_os_extensions:software_extensions.extensions|last_cause[2,18,26]                               ; Merged with integrated:core|software_os_extensions:software_extensions.extensions|last_cause[10] ;
+; integrated:core|software_os_extensions:software_extensions.extensions|last_cause[10]                                    ; Merged with integrated:core|software_os_extensions:software_extensions.extensions|last_cause[15] ;
+; integrated:core|software_os_extensions:software_extensions.extensions|mapped_base[12..31]                               ; Lost fanout                                                                                      ;
+; integrated:core|software_os_extensions:software_extensions.extensions|armed_kernel[12..31]                              ; Lost fanout                                                                                      ;
+; integrated:core|software_os_extensions:software_extensions.extensions|armed_save[12..31]                                ; Lost fanout                                                                                      ;
+; integrated:core|software_os_extensions:software_extensions.extensions|load_base[12..31]                                 ; Lost fanout                                                                                      ;
+; integrated:core|software_os_extensions:software_extensions.extensions|save_base[12..31]                                 ; Lost fanout                                                                                      ;
+; integrated:core|registerBank:integrated3|software_writes.previous_clock                                                 ; Merged with integrated:core|DataMemory:integrated6|software_memory.previous_clock                ;
+; integrated:core|software_division.previous_clock                                                                        ; Merged with integrated:core|DataMemory:integrated6|software_memory.previous_clock                ;
+; integrated:core|software_os_extensions:software_extensions.extensions|previous_clock                                    ; Merged with integrated:core|DataMemory:integrated6|software_memory.previous_clock                ;
+; integrated:core|software_os_extensions:software_extensions.extensions|last_cause[15,16]                                 ; Merged with integrated:core|software_os_extensions:software_extensions.extensions|last_cause[14] ;
+; integrated:core|software_os_extensions:software_extensions.extensions|last_cause[14]                                    ; Stuck at GND due to stuck port data_in                                                           ;
+; integrated:core|software_division.phase~2                                                                               ; Lost fanout                                                                                      ;
+; integrated:core|software_division.phase~3                                                                               ; Lost fanout                                                                                      ;
+; integrated:core|software_os_extensions:software_extensions.extensions|state~2                                           ; Lost fanout                                                                                      ;
+; integrated:core|software_os_extensions:software_extensions.extensions|state~3                                           ; Lost fanout                                                                                      ;
+; integrated:core|software_os_extensions:software_extensions.extensions|state~4                                           ; Lost fanout                                                                                      ;
+; integrated:core|software_os_extensions:software_extensions.extensions|state~5                                           ; Lost fanout                                                                                      ;
+; Total Number of Removed Registers = 140                                                                                 ;                                                                                                  ;
++-------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 1997  ;
+; Number of registers using Synchronous Clear  ; 461   ;
+; Number of registers using Synchronous Load   ; 90    ;
+; Number of registers using Asynchronous Clear ; 40    ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 1843  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------+
+; Inverted Register Statistics                     ;
++----------------------------------------+---------+
+; Inverted Register                      ; Fan out ;
++----------------------------------------+---------+
+; reset_sync[1]                          ; 766     ;
+; reset_sync[0]                          ; 1       ;
+; Total number of inverted registers = 2 ;         ;
++----------------------------------------+---------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Registers Packed Into Inferred Megafunctions                                                                                                                           ;
++---------------------------------------------------------------------------------------+-------------------------------------------------------------------------+------+
+; Register Name                                                                         ; Megafunction                                                            ; Type ;
++---------------------------------------------------------------------------------------+-------------------------------------------------------------------------+------+
+; integrated:core|InstructionMemory:integrated2|preempt_cache.kernel_instruction[0..31] ; integrated:core|InstructionMemory:integrated2|rom_rtl_0                 ; RAM  ;
+; integrated:core|InstructionMemory:integrated2|preempt_cache.user_instruction[0..31]   ; integrated:core|InstructionMemory:integrated2|preempt_cache.words_rtl_0 ; RAM  ;
+; integrated:core|DataMemory:integrated6|ram_output[0..31]                              ; integrated:core|DataMemory:integrated6|ram_rtl_0                        ; RAM  ;
++---------------------------------------------------------------------------------------+-------------------------------------------------------------------------+------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                                     ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------+
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |PreemptOS|integrated:core|CPSR_module:integrated5|CPSRegister:CPSRegister|current_states_reg[2]     ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |PreemptOS|integrated:core|CPSR_module:integrated5|CPSRegister:CPSRegister|current_states_reg[0]     ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; Yes        ; |PreemptOS|integrated:core|InstructionMemory:integrated2|instruction[21]                             ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|clock_count[28]                                                                           ;
+; 3:1                ; 12 bits   ; 24 LEs        ; 12 LEs               ; 12 LEs                 ; Yes        ; |PreemptOS|integrated:core|software_os_extensions:software_extensions.extensions|mapped_base[5]      ;
+; 3:1                ; 24 bits   ; 48 LEs        ; 24 LEs               ; 24 LEs                 ; Yes        ; |PreemptOS|integrated:core|software_os_extensions:software_extensions.extensions|armed_save[4]       ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |PreemptOS|integrated:core|software_os_divider:software_division.divide|count[5]                     ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |PreemptOS|integrated:core|software_os_extensions:software_extensions.extensions|resume_flags[1]     ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[0][24]                                   ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[1][22]                                   ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[2][22]                                   ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[3][22]                                   ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[4][22]                                   ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[5][5]                                    ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[6][0]                                    ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[7][13]                                   ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[8][30]                                   ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[9][20]                                   ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[10][14]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[11][5]                                   ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[12][29]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[13][25]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[14][4]                                   ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[15][8]                                   ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[16][22]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[17][15]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[18][22]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[19][23]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[20][23]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[21][23]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[22][23]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[23][20]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[24][24]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[25][10]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[26][25]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[27][24]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[28][17]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[29][25]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[30][17]                                  ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|regBank[31][18]                                  ;
+; 3:1                ; 33 bits   ; 66 LEs        ; 33 LEs               ; 33 LEs                 ; Yes        ; |PreemptOS|software_os_spi:bridge|rx_data[25]                                                        ;
+; 3:1                ; 34 bits   ; 68 LEs        ; 34 LEs               ; 34 LEs                 ; Yes        ; |PreemptOS|integrated:core|software_os_extensions:software_extensions.extensions|send_value[13]      ;
+; 3:1                ; 33 bits   ; 66 LEs        ; 33 LEs               ; 33 LEs                 ; Yes        ; |PreemptOS|software_os_spi:bridge|tx_word[22]                                                        ;
+; 3:1                ; 36 bits   ; 72 LEs        ; 36 LEs               ; 36 LEs                 ; Yes        ; |PreemptOS|integrated:core|software_os_extensions:software_extensions.extensions|saved_link[30]      ;
+; 3:1                ; 12 bits   ; 24 LEs        ; 12 LEs               ; 12 LEs                 ; Yes        ; |PreemptOS|integrated:core|software_os_extensions:software_extensions.extensions|literal_address[8]  ;
+; 4:1                ; 24 bits   ; 48 LEs        ; 48 LEs               ; 0 LEs                  ; Yes        ; |PreemptOS|integrated:core|software_os_extensions:software_extensions.extensions|load_base[8]        ;
+; 4:1                ; 31 bits   ; 62 LEs        ; 62 LEs               ; 0 LEs                  ; Yes        ; |PreemptOS|integrated:core|software_os_divider:software_division.divide|denominator[0]               ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|software_os_extensions:software_extensions.extensions|user_boundaries[29] ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; Yes        ; |PreemptOS|integrated:core|software_os_divider:software_division.divide|quotient[29]                 ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|LinkRegister[15]                                 ;
+; 4:1                ; 20 bits   ; 40 LEs        ; 40 LEs               ; 0 LEs                  ; Yes        ; |PreemptOS|software_os_spi:bridge|tx_shift[61]                                                       ;
+; 4:1                ; 42 bits   ; 84 LEs        ; 84 LEs               ; 0 LEs                  ; Yes        ; |PreemptOS|software_os_spi:bridge|tx_shift[41]                                                       ;
+; 4:1                ; 64 bits   ; 128 LEs       ; 64 LEs               ; 64 LEs                 ; Yes        ; |PreemptOS|software_os_spi:bridge|rx_shift[21]                                                       ;
+; 4:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; Yes        ; |PreemptOS|software_os_spi:bridge|bit_count[6]                                                       ;
+; 4:1                ; 31 bits   ; 62 LEs        ; 31 LEs               ; 31 LEs                 ; Yes        ; |PreemptOS|integrated:core|software_os_divider:software_division.divide|partial_quotient[29]         ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 64 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|software_os_extensions:software_extensions.extensions|saved_pc[15]        ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 64 LEs               ; 32 LEs                 ; Yes        ; |PreemptOS|integrated:core|software_os_divider:software_division.divide|remainder[14]                ;
+; 6:1                ; 32 bits   ; 128 LEs       ; 64 LEs               ; 64 LEs                 ; Yes        ; |PreemptOS|integrated:core|PC_main:integrated1|instruction_address[8]                                ;
+; 32:1               ; 32 bits   ; 672 LEs       ; 672 LEs              ; 0 LEs                  ; Yes        ; |PreemptOS|integrated:core|registerBank:integrated3|RoValue[6]                                       ;
+; 5:1                ; 30 bits   ; 90 LEs        ; 60 LEs               ; 30 LEs                 ; Yes        ; |PreemptOS|integrated:core|software_os_divider:software_division.divide|numerator[11]                ;
+; 7:1                ; 5 bits    ; 20 LEs        ; 5 LEs                ; 15 LEs                 ; Yes        ; |PreemptOS|integrated:core|software_os_extensions:software_extensions.extensions|result_register[0]  ;
+; 6:1                ; 32 bits   ; 128 LEs       ; 64 LEs               ; 64 LEs                 ; Yes        ; |PreemptOS|integrated:core|software_os_extensions:software_extensions.extensions|resume_pc[12]       ;
+; 8:1                ; 6 bits    ; 30 LEs        ; 6 LEs                ; 24 LEs                 ; Yes        ; |PreemptOS|integrated:core|software_os_extensions:software_extensions.extensions|index[2]            ;
+; 8:1                ; 27 bits   ; 135 LEs       ; 108 LEs              ; 27 LEs                 ; Yes        ; |PreemptOS|integrated:core|software_os_extensions:software_extensions.extensions|result_value[28]    ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |PreemptOS|software_os_hex_display:display|Mux0                                                      ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; No         ; |PreemptOS|integrated:core|registerBank:integrated3|software_writes.write_address[4]                 ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |PreemptOS|integrated:core|registerBank:integrated3|software_writes.write_value[16]                  ;
+; 4:1                ; 12 bits   ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |PreemptOS|integrated:core|DataMemory:integrated6|ram                                                ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; No         ; |PreemptOS|integrated:core|ALUControl:integrated4|alu:alu|Add0                                       ;
+; 32:1               ; 32 bits   ; 672 LEs       ; 672 LEs              ; 0 LEs                  ; No         ; |PreemptOS|integrated:core|registerBank:integrated3|Mux9                                             ;
+; 65:1               ; 28 bits   ; 1204 LEs      ; 84 LEs               ; 1120 LEs               ; No         ; |PreemptOS|integrated:core|DataMemory:integrated6|ram                                                ;
+; 65:1               ; 4 bits    ; 172 LEs       ; 12 LEs               ; 160 LEs                ; No         ; |PreemptOS|integrated:core|DataMemory:integrated6|ram                                                ;
+; 9:1                ; 4 bits    ; 24 LEs        ; 16 LEs               ; 8 LEs                  ; No         ; |PreemptOS|integrated:core|phase                                                                     ;
+; 15:1               ; 32 bits   ; 320 LEs       ; 192 LEs              ; 128 LEs                ; No         ; |PreemptOS|integrated:core|ALUControl:integrated4|alu:alu|Mux36                                      ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |PreemptOS|integrated:core|ALUControl:integrated4|alu:alu|Add0                                       ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------+
+; Source assignments for integrated:core|InstructionMemory:integrated2|altsyncram:rom_rtl_0|altsyncram_rkc1:auto_generated ;
++---------------------------------+--------------------+------+------------------------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                                         ;
++---------------------------------+--------------------+------+------------------------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                                          ;
++---------------------------------+--------------------+------+------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------+
+; Source assignments for integrated:core|InstructionMemory:integrated2|altsyncram:preempt_cache.words_rtl_0|altsyncram_svg1:auto_generated ;
++---------------------------------+--------------------+------+----------------------------------------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                                                         ;
++---------------------------------+--------------------+------+----------------------------------------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                                                          ;
++---------------------------------+--------------------+------+----------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Source assignments for integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated ;
++---------------------------------+--------------------+------+-----------------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                                  ;
++---------------------------------+--------------------+------+-----------------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                                   ;
++---------------------------------+--------------------+------+-----------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Source assignments for integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|altsyncram:ram_block1a0|altsyncram_a8q3:auto_generated ;
++---------------------------------+--------------------+------+------------------------------------------------------------------------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                                                                                         ;
++---------------------------------+--------------------+------+------------------------------------------------------------------------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                                                                                          ;
++---------------------------------+--------------------+------+------------------------------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |PreemptOS                                                      ;
++-----------------+---------------------------------------------------------------------------------------------+----------------+
+; Parameter Name  ; Value                                                                                       ; Type           ;
++-----------------+---------------------------------------------------------------------------------------------+----------------+
+; ROM_HEX         ;                                                                                             ; String         ;
+; DATA_HEX        ;                                                                                             ; String         ;
+; ROM_MIF         ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/rom.mif ; Untyped        ;
+; DATA_MIF        ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/ram.mif ; Untyped        ;
+; PREEMPT_QUANTUM ; 1000                                                                                        ; Signed Integer ;
+; CPU_HALF_PERIOD ; 2500                                                                                        ; Signed Integer ;
++-----------------+---------------------------------------------------------------------------------------------+----------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: integrated:core                                                                   ;
++-----------------+---------------------------------------------------------------------------------------------+----------------+
+; Parameter Name  ; Value                                                                                       ; Type           ;
++-----------------+---------------------------------------------------------------------------------------------+----------------+
+; SOFTWARE_OS     ; 1                                                                                           ; Signed Integer ;
+; PREEMPT_OS      ; 1                                                                                           ; Signed Integer ;
+; PREEMPT_QUANTUM ; 1000                                                                                        ; Signed Integer ;
+; ROM_ADDR_WIDTH  ; 13                                                                                          ; Signed Integer ;
+; RAM_ADDR_WIDTH  ; 12                                                                                          ; Signed Integer ;
+; ROM_MIF         ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/rom.mif ; String         ;
+; ROM_HEX         ;                                                                                             ; String         ;
+; DATA_MIF        ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/ram.mif ; String         ;
+; DATA_HEX        ;                                                                                             ; String         ;
+; RAM_WORDS       ; 3072                                                                                        ; Signed Integer ;
++-----------------+---------------------------------------------------------------------------------------------+----------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: integrated:core|software_os_extensions:software_extensions.extensions ;
++-----------------+-------+------------------------------------------------------------------------------------------+
+; Parameter Name  ; Value ; Type                                                                                     ;
++-----------------+-------+------------------------------------------------------------------------------------------+
+; RAM_ADDR_WIDTH  ; 12    ; Signed Integer                                                                           ;
+; PREEMPT_OS      ; 1     ; Signed Integer                                                                           ;
+; PREEMPT_QUANTUM ; 1000  ; Signed Integer                                                                           ;
+; RAM_WORDS       ; 3072  ; Signed Integer                                                                           ;
++-----------------+-------+------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: integrated:core|PC_main:integrated1 ;
++----------------+-------+---------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                    ;
++----------------+-------+---------------------------------------------------------+
+; SOFTWARE_OS    ; 1     ; Unsigned Binary                                         ;
+; PREEMPT_OS     ; 1     ; Signed Integer                                          ;
++----------------+-------+---------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: integrated:core|InstructionMemory:integrated2                                    ;
++----------------+---------------------------------------------------------------------------------------------+----------------+
+; Parameter Name ; Value                                                                                       ; Type           ;
++----------------+---------------------------------------------------------------------------------------------+----------------+
+; DATA_WIDTH     ; 32                                                                                          ; Signed Integer ;
+; ADDR_WIDTH     ; 13                                                                                          ; Signed Integer ;
+; MIF_FILE       ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/rom.mif ; String         ;
+; HEX_FILE       ;                                                                                             ; String         ;
+; PREEMPT_OS     ; 1                                                                                           ; Signed Integer ;
++----------------+---------------------------------------------------------------------------------------------+----------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: integrated:core|registerBank:integrated3 ;
++----------------+-------+--------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                         ;
++----------------+-------+--------------------------------------------------------------+
+; SOFTWARE_OS    ; 1     ; Unsigned Binary                                              ;
++----------------+-------+--------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: integrated:core|ALUControl:integrated4 ;
++----------------+-------+------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                       ;
++----------------+-------+------------------------------------------------------------+
+; SOFTWARE_OS    ; 1     ; Unsigned Binary                                            ;
++----------------+-------+------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: integrated:core|ALUControl:integrated4|alu:alu ;
++----------------+-------+--------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                               ;
++----------------+-------+--------------------------------------------------------------------+
+; SOFTWARE_OS    ; 1     ; Unsigned Binary                                                    ;
++----------------+-------+--------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: integrated:core|CPSR_module:integrated5 ;
++----------------+-------+-------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                        ;
++----------------+-------+-------------------------------------------------------------+
+; SOFTWARE_OS    ; 1     ; Unsigned Binary                                             ;
++----------------+-------+-------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: integrated:core|CPSR_module:integrated5|CPSRegister:CPSRegister ;
++----------------+-------+-------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                ;
++----------------+-------+-------------------------------------------------------------------------------------+
+; SOFTWARE_OS    ; 1     ; Unsigned Binary                                                                     ;
++----------------+-------+-------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: integrated:core|DataMemory:integrated6                                            ;
++----------------+---------------------------------------------------------------------------------------------+-----------------+
+; Parameter Name ; Value                                                                                       ; Type            ;
++----------------+---------------------------------------------------------------------------------------------+-----------------+
+; DATA_WIDTH     ; 32                                                                                          ; Signed Integer  ;
+; ADDR_WIDTH     ; 12                                                                                          ; Signed Integer  ;
+; SOFTWARE_OS    ; 1                                                                                           ; Unsigned Binary ;
+; MIF_FILE       ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/ram.mif ; String          ;
+; HEX_FILE       ;                                                                                             ; String          ;
+; RAM_WORDS      ; 3072                                                                                        ; Signed Integer  ;
++----------------+---------------------------------------------------------------------------------------------+-----------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: integrated:core|InstructionMemory:integrated2|altsyncram:rom_rtl_0                               ;
++------------------------------------+---------------------------------------------------------------------------------------------+----------------+
+; Parameter Name                     ; Value                                                                                       ; Type           ;
++------------------------------------+---------------------------------------------------------------------------------------------+----------------+
+; BYTE_SIZE_BLOCK                    ; 8                                                                                           ; Untyped        ;
+; AUTO_CARRY_CHAINS                  ; ON                                                                                          ; AUTO_CARRY     ;
+; IGNORE_CARRY_BUFFERS               ; OFF                                                                                         ; IGNORE_CARRY   ;
+; AUTO_CASCADE_CHAINS                ; ON                                                                                          ; AUTO_CASCADE   ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                                                                                         ; IGNORE_CASCADE ;
+; WIDTH_BYTEENA                      ; 1                                                                                           ; Untyped        ;
+; OPERATION_MODE                     ; ROM                                                                                         ; Untyped        ;
+; WIDTH_A                            ; 32                                                                                          ; Untyped        ;
+; WIDTHAD_A                          ; 13                                                                                          ; Untyped        ;
+; NUMWORDS_A                         ; 8192                                                                                        ; Untyped        ;
+; OUTDATA_REG_A                      ; UNREGISTERED                                                                                ; Untyped        ;
+; ADDRESS_ACLR_A                     ; NONE                                                                                        ; Untyped        ;
+; OUTDATA_ACLR_A                     ; NONE                                                                                        ; Untyped        ;
+; WRCONTROL_ACLR_A                   ; NONE                                                                                        ; Untyped        ;
+; INDATA_ACLR_A                      ; NONE                                                                                        ; Untyped        ;
+; BYTEENA_ACLR_A                     ; NONE                                                                                        ; Untyped        ;
+; WIDTH_B                            ; 1                                                                                           ; Untyped        ;
+; WIDTHAD_B                          ; 1                                                                                           ; Untyped        ;
+; NUMWORDS_B                         ; 1                                                                                           ; Untyped        ;
+; INDATA_REG_B                       ; CLOCK1                                                                                      ; Untyped        ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                                                                                      ; Untyped        ;
+; RDCONTROL_REG_B                    ; CLOCK1                                                                                      ; Untyped        ;
+; ADDRESS_REG_B                      ; CLOCK1                                                                                      ; Untyped        ;
+; OUTDATA_REG_B                      ; UNREGISTERED                                                                                ; Untyped        ;
+; BYTEENA_REG_B                      ; CLOCK1                                                                                      ; Untyped        ;
+; INDATA_ACLR_B                      ; NONE                                                                                        ; Untyped        ;
+; WRCONTROL_ACLR_B                   ; NONE                                                                                        ; Untyped        ;
+; ADDRESS_ACLR_B                     ; NONE                                                                                        ; Untyped        ;
+; OUTDATA_ACLR_B                     ; NONE                                                                                        ; Untyped        ;
+; RDCONTROL_ACLR_B                   ; NONE                                                                                        ; Untyped        ;
+; BYTEENA_ACLR_B                     ; NONE                                                                                        ; Untyped        ;
+; WIDTH_BYTEENA_A                    ; 1                                                                                           ; Untyped        ;
+; WIDTH_BYTEENA_B                    ; 1                                                                                           ; Untyped        ;
+; RAM_BLOCK_TYPE                     ; AUTO                                                                                        ; Untyped        ;
+; BYTE_SIZE                          ; 8                                                                                           ; Untyped        ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                                                                   ; Untyped        ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ                                                                        ; Untyped        ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ                                                                        ; Untyped        ;
+; INIT_FILE                          ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/rom.mif ; Untyped        ;
+; INIT_FILE_LAYOUT                   ; PORT_A                                                                                      ; Untyped        ;
+; MAXIMUM_DEPTH                      ; 0                                                                                           ; Untyped        ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL                                                                                      ; Untyped        ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL                                                                                      ; Untyped        ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL                                                                                      ; Untyped        ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL                                                                                      ; Untyped        ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN                                                                             ; Untyped        ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN                                                                             ; Untyped        ;
+; ENABLE_ECC                         ; FALSE                                                                                       ; Untyped        ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                                                                                       ; Untyped        ;
+; WIDTH_ECCSTATUS                    ; 3                                                                                           ; Untyped        ;
+; DEVICE_FAMILY                      ; Cyclone IV E                                                                                ; Untyped        ;
+; CBXI_PARAMETER                     ; altsyncram_rkc1                                                                             ; Untyped        ;
++------------------------------------+---------------------------------------------------------------------------------------------+----------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: integrated:core|InstructionMemory:integrated2|altsyncram:preempt_cache.words_rtl_0 ;
++------------------------------------+----------------------+-------------------------------------------------------------------------+
+; Parameter Name                     ; Value                ; Type                                                                    ;
++------------------------------------+----------------------+-------------------------------------------------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                                                                 ;
+; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                                                              ;
+; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                                                            ;
+; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                                                            ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE                                                          ;
+; WIDTH_BYTEENA                      ; 1                    ; Untyped                                                                 ;
+; OPERATION_MODE                     ; DUAL_PORT            ; Untyped                                                                 ;
+; WIDTH_A                            ; 32                   ; Untyped                                                                 ;
+; WIDTHAD_A                          ; 9                    ; Untyped                                                                 ;
+; NUMWORDS_A                         ; 512                  ; Untyped                                                                 ;
+; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                                                                 ;
+; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                                                                 ;
+; OUTDATA_ACLR_A                     ; NONE                 ; Untyped                                                                 ;
+; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                                                                 ;
+; INDATA_ACLR_A                      ; NONE                 ; Untyped                                                                 ;
+; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                                                                 ;
+; WIDTH_B                            ; 32                   ; Untyped                                                                 ;
+; WIDTHAD_B                          ; 9                    ; Untyped                                                                 ;
+; NUMWORDS_B                         ; 512                  ; Untyped                                                                 ;
+; INDATA_REG_B                       ; CLOCK1               ; Untyped                                                                 ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                                                                 ;
+; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                                                                 ;
+; ADDRESS_REG_B                      ; CLOCK0               ; Untyped                                                                 ;
+; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                                                                 ;
+; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                                                                 ;
+; INDATA_ACLR_B                      ; NONE                 ; Untyped                                                                 ;
+; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                                                                 ;
+; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                                                                 ;
+; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                                                                 ;
+; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                                                                 ;
+; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                                                                 ;
+; WIDTH_BYTEENA_A                    ; 1                    ; Untyped                                                                 ;
+; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                                                                 ;
+; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                                                                 ;
+; BYTE_SIZE                          ; 8                    ; Untyped                                                                 ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA             ; Untyped                                                                 ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ ; Untyped                                                                 ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                                                                 ;
+; INIT_FILE                          ; UNUSED               ; Untyped                                                                 ;
+; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                                                                 ;
+; MAXIMUM_DEPTH                      ; 0                    ; Untyped                                                                 ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL               ; Untyped                                                                 ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                                                                 ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL               ; Untyped                                                                 ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                                                                 ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                                                                 ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                                                                 ;
+; ENABLE_ECC                         ; FALSE                ; Untyped                                                                 ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                                                                 ;
+; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                                                                 ;
+; DEVICE_FAMILY                      ; Cyclone IV E         ; Untyped                                                                 ;
+; CBXI_PARAMETER                     ; altsyncram_svg1      ; Untyped                                                                 ;
++------------------------------------+----------------------+-------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0                                      ;
++------------------------------------+---------------------------------------------------------------------------------------------+----------------+
+; Parameter Name                     ; Value                                                                                       ; Type           ;
++------------------------------------+---------------------------------------------------------------------------------------------+----------------+
+; BYTE_SIZE_BLOCK                    ; 8                                                                                           ; Untyped        ;
+; AUTO_CARRY_CHAINS                  ; ON                                                                                          ; AUTO_CARRY     ;
+; IGNORE_CARRY_BUFFERS               ; OFF                                                                                         ; IGNORE_CARRY   ;
+; AUTO_CASCADE_CHAINS                ; ON                                                                                          ; AUTO_CASCADE   ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                                                                                         ; IGNORE_CASCADE ;
+; WIDTH_BYTEENA                      ; 1                                                                                           ; Untyped        ;
+; OPERATION_MODE                     ; DUAL_PORT                                                                                   ; Untyped        ;
+; WIDTH_A                            ; 32                                                                                          ; Untyped        ;
+; WIDTHAD_A                          ; 12                                                                                          ; Untyped        ;
+; NUMWORDS_A                         ; 3072                                                                                        ; Untyped        ;
+; OUTDATA_REG_A                      ; UNREGISTERED                                                                                ; Untyped        ;
+; ADDRESS_ACLR_A                     ; NONE                                                                                        ; Untyped        ;
+; OUTDATA_ACLR_A                     ; NONE                                                                                        ; Untyped        ;
+; WRCONTROL_ACLR_A                   ; NONE                                                                                        ; Untyped        ;
+; INDATA_ACLR_A                      ; NONE                                                                                        ; Untyped        ;
+; BYTEENA_ACLR_A                     ; NONE                                                                                        ; Untyped        ;
+; WIDTH_B                            ; 32                                                                                          ; Untyped        ;
+; WIDTHAD_B                          ; 12                                                                                          ; Untyped        ;
+; NUMWORDS_B                         ; 3072                                                                                        ; Untyped        ;
+; INDATA_REG_B                       ; CLOCK1                                                                                      ; Untyped        ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                                                                                      ; Untyped        ;
+; RDCONTROL_REG_B                    ; CLOCK1                                                                                      ; Untyped        ;
+; ADDRESS_REG_B                      ; CLOCK0                                                                                      ; Untyped        ;
+; OUTDATA_REG_B                      ; UNREGISTERED                                                                                ; Untyped        ;
+; BYTEENA_REG_B                      ; CLOCK1                                                                                      ; Untyped        ;
+; INDATA_ACLR_B                      ; NONE                                                                                        ; Untyped        ;
+; WRCONTROL_ACLR_B                   ; NONE                                                                                        ; Untyped        ;
+; ADDRESS_ACLR_B                     ; NONE                                                                                        ; Untyped        ;
+; OUTDATA_ACLR_B                     ; NONE                                                                                        ; Untyped        ;
+; RDCONTROL_ACLR_B                   ; NONE                                                                                        ; Untyped        ;
+; BYTEENA_ACLR_B                     ; NONE                                                                                        ; Untyped        ;
+; WIDTH_BYTEENA_A                    ; 1                                                                                           ; Untyped        ;
+; WIDTH_BYTEENA_B                    ; 1                                                                                           ; Untyped        ;
+; RAM_BLOCK_TYPE                     ; AUTO                                                                                        ; Untyped        ;
+; BYTE_SIZE                          ; 8                                                                                           ; Untyped        ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA                                                                                    ; Untyped        ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ                                                                        ; Untyped        ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ                                                                        ; Untyped        ;
+; INIT_FILE                          ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/ram.mif ; Untyped        ;
+; INIT_FILE_LAYOUT                   ; PORT_A                                                                                      ; Untyped        ;
+; MAXIMUM_DEPTH                      ; 0                                                                                           ; Untyped        ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL                                                                                      ; Untyped        ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL                                                                                      ; Untyped        ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL                                                                                      ; Untyped        ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL                                                                                      ; Untyped        ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN                                                                             ; Untyped        ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN                                                                             ; Untyped        ;
+; ENABLE_ECC                         ; FALSE                                                                                       ; Untyped        ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                                                                                       ; Untyped        ;
+; WIDTH_ECCSTATUS                    ; 3                                                                                           ; Untyped        ;
+; DEVICE_FAMILY                      ; Cyclone IV E                                                                                ; Untyped        ;
+; CBXI_PARAMETER                     ; altsyncram_4br1                                                                             ; Untyped        ;
++------------------------------------+---------------------------------------------------------------------------------------------+----------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: integrated:core|ALUControl:integrated4|alu:alu|lpm_mult:Mult0 ;
++------------------------------------------------+--------------+------------------------------------------------+
+; Parameter Name                                 ; Value        ; Type                                           ;
++------------------------------------------------+--------------+------------------------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON           ; AUTO_CARRY                                     ;
+; IGNORE_CARRY_BUFFERS                           ; OFF          ; IGNORE_CARRY                                   ;
+; AUTO_CASCADE_CHAINS                            ; ON           ; AUTO_CASCADE                                   ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF          ; IGNORE_CASCADE                                 ;
+; LPM_WIDTHA                                     ; 32           ; Untyped                                        ;
+; LPM_WIDTHB                                     ; 32           ; Untyped                                        ;
+; LPM_WIDTHP                                     ; 64           ; Untyped                                        ;
+; LPM_WIDTHR                                     ; 64           ; Untyped                                        ;
+; LPM_WIDTHS                                     ; 1            ; Untyped                                        ;
+; LPM_REPRESENTATION                             ; SIGNED       ; Untyped                                        ;
+; LPM_PIPELINE                                   ; 0            ; Untyped                                        ;
+; LATENCY                                        ; 0            ; Untyped                                        ;
+; INPUT_A_IS_CONSTANT                            ; NO           ; Untyped                                        ;
+; INPUT_B_IS_CONSTANT                            ; NO           ; Untyped                                        ;
+; USE_EAB                                        ; OFF          ; Untyped                                        ;
+; MAXIMIZE_SPEED                                 ; 5            ; Untyped                                        ;
+; DEVICE_FAMILY                                  ; Cyclone IV E ; Untyped                                        ;
+; CARRY_CHAIN                                    ; MANUAL       ; Untyped                                        ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT          ; TECH_MAPPER_APEX20K                            ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; AUTO         ; Untyped                                        ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0            ; Untyped                                        ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0            ; Untyped                                        ;
+; CBXI_PARAMETER                                 ; mult_46t     ; Untyped                                        ;
+; INPUT_A_FIXED_VALUE                            ; Bx           ; Untyped                                        ;
+; INPUT_B_FIXED_VALUE                            ; Bx           ; Untyped                                        ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF          ; Untyped                                        ;
++------------------------------------------------+--------------+------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|altsyncram:ram_block1a0 ;
++------------------------------------+---------------------------------------------------------------------------------------------+----------------------------------+
+; Parameter Name                     ; Value                                                                                       ; Type                             ;
++------------------------------------+---------------------------------------------------------------------------------------------+----------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                                                                                           ; Untyped                          ;
+; AUTO_CARRY_CHAINS                  ; ON                                                                                          ; AUTO_CARRY                       ;
+; IGNORE_CARRY_BUFFERS               ; OFF                                                                                         ; IGNORE_CARRY                     ;
+; AUTO_CASCADE_CHAINS                ; ON                                                                                          ; AUTO_CASCADE                     ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                                                                                         ; IGNORE_CASCADE                   ;
+; WIDTH_BYTEENA                      ; 1                                                                                           ; Untyped                          ;
+; OPERATION_MODE                     ; DUAL_PORT                                                                                   ; Untyped                          ;
+; WIDTH_A                            ; 32                                                                                          ; Untyped                          ;
+; WIDTHAD_A                          ; 12                                                                                          ; Untyped                          ;
+; NUMWORDS_A                         ; 3072                                                                                        ; Untyped                          ;
+; OUTDATA_REG_A                      ; UNREGISTERED                                                                                ; Untyped                          ;
+; ADDRESS_ACLR_A                     ; NONE                                                                                        ; Untyped                          ;
+; OUTDATA_ACLR_A                     ; NONE                                                                                        ; Untyped                          ;
+; WRCONTROL_ACLR_A                   ; NONE                                                                                        ; Untyped                          ;
+; INDATA_ACLR_A                      ; NONE                                                                                        ; Untyped                          ;
+; BYTEENA_ACLR_A                     ; NONE                                                                                        ; Untyped                          ;
+; WIDTH_B                            ; 32                                                                                          ; Untyped                          ;
+; WIDTHAD_B                          ; 12                                                                                          ; Untyped                          ;
+; NUMWORDS_B                         ; 3072                                                                                        ; Untyped                          ;
+; INDATA_REG_B                       ; CLOCK1                                                                                      ; Untyped                          ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK0                                                                                      ; Untyped                          ;
+; RDCONTROL_REG_B                    ; CLOCK0                                                                                      ; Untyped                          ;
+; ADDRESS_REG_B                      ; CLOCK0                                                                                      ; Untyped                          ;
+; OUTDATA_REG_B                      ; UNREGISTERED                                                                                ; Untyped                          ;
+; BYTEENA_REG_B                      ; CLOCK1                                                                                      ; Untyped                          ;
+; INDATA_ACLR_B                      ; NONE                                                                                        ; Untyped                          ;
+; WRCONTROL_ACLR_B                   ; NONE                                                                                        ; Untyped                          ;
+; ADDRESS_ACLR_B                     ; NONE                                                                                        ; Untyped                          ;
+; OUTDATA_ACLR_B                     ; NONE                                                                                        ; Untyped                          ;
+; RDCONTROL_ACLR_B                   ; NONE                                                                                        ; Untyped                          ;
+; BYTEENA_ACLR_B                     ; NONE                                                                                        ; Untyped                          ;
+; WIDTH_BYTEENA_A                    ; 1                                                                                           ; Untyped                          ;
+; WIDTH_BYTEENA_B                    ; 1                                                                                           ; Untyped                          ;
+; RAM_BLOCK_TYPE                     ; AUTO                                                                                        ; Untyped                          ;
+; BYTE_SIZE                          ; 8                                                                                           ; Untyped                          ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA                                                                                    ; Untyped                          ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_WITH_NBE_READ                                                                      ; Untyped                          ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_WITH_NBE_READ                                                                      ; Untyped                          ;
+; INIT_FILE                          ; D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/ram.mif ; Untyped                          ;
+; INIT_FILE_LAYOUT                   ; PORT_B                                                                                      ; Untyped                          ;
+; MAXIMUM_DEPTH                      ; 1024                                                                                        ; Untyped                          ;
+; CLOCK_ENABLE_INPUT_A               ; BYPASS                                                                                      ; Untyped                          ;
+; CLOCK_ENABLE_INPUT_B               ; BYPASS                                                                                      ; Untyped                          ;
+; CLOCK_ENABLE_OUTPUT_A              ; BYPASS                                                                                      ; Untyped                          ;
+; CLOCK_ENABLE_OUTPUT_B              ; BYPASS                                                                                      ; Untyped                          ;
+; CLOCK_ENABLE_CORE_A                ; BYPASS                                                                                      ; Untyped                          ;
+; CLOCK_ENABLE_CORE_B                ; BYPASS                                                                                      ; Untyped                          ;
+; ENABLE_ECC                         ; FALSE                                                                                       ; Untyped                          ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                                                                                       ; Untyped                          ;
+; WIDTH_ECCSTATUS                    ; 3                                                                                           ; Untyped                          ;
+; DEVICE_FAMILY                      ; Cyclone IV E                                                                                ; Untyped                          ;
+; CBXI_PARAMETER                     ; altsyncram_a8q3                                                                             ; Untyped                          ;
++------------------------------------+---------------------------------------------------------------------------------------------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; altsyncram Parameter Settings by Entity Instance                                                                                                               ;
++-------------------------------------------+--------------------------------------------------------------------------------------------------------------------+
+; Name                                      ; Value                                                                                                              ;
++-------------------------------------------+--------------------------------------------------------------------------------------------------------------------+
+; Number of entity instances                ; 4                                                                                                                  ;
+; Entity Instance                           ; integrated:core|InstructionMemory:integrated2|altsyncram:rom_rtl_0                                                 ;
+;     -- OPERATION_MODE                     ; ROM                                                                                                                ;
+;     -- WIDTH_A                            ; 32                                                                                                                 ;
+;     -- NUMWORDS_A                         ; 8192                                                                                                               ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                                                                                       ;
+;     -- WIDTH_B                            ; 1                                                                                                                  ;
+;     -- NUMWORDS_B                         ; 1                                                                                                                  ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                                                                                             ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                                                                                       ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                                                                                               ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                                                                                          ;
+; Entity Instance                           ; integrated:core|InstructionMemory:integrated2|altsyncram:preempt_cache.words_rtl_0                                 ;
+;     -- OPERATION_MODE                     ; DUAL_PORT                                                                                                          ;
+;     -- WIDTH_A                            ; 32                                                                                                                 ;
+;     -- NUMWORDS_A                         ; 512                                                                                                                ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                                                                                       ;
+;     -- WIDTH_B                            ; 32                                                                                                                 ;
+;     -- NUMWORDS_B                         ; 512                                                                                                                ;
+;     -- ADDRESS_REG_B                      ; CLOCK0                                                                                                             ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                                                                                       ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                                                                                               ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA                                                                                                           ;
+; Entity Instance                           ; integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0                                                        ;
+;     -- OPERATION_MODE                     ; DUAL_PORT                                                                                                          ;
+;     -- WIDTH_A                            ; 32                                                                                                                 ;
+;     -- NUMWORDS_A                         ; 3072                                                                                                               ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                                                                                       ;
+;     -- WIDTH_B                            ; 32                                                                                                                 ;
+;     -- NUMWORDS_B                         ; 3072                                                                                                               ;
+;     -- ADDRESS_REG_B                      ; CLOCK0                                                                                                             ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                                                                                       ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                                                                                               ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA                                                                                                           ;
+; Entity Instance                           ; integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|altsyncram:ram_block1a0 ;
+;     -- OPERATION_MODE                     ; DUAL_PORT                                                                                                          ;
+;     -- WIDTH_A                            ; 32                                                                                                                 ;
+;     -- NUMWORDS_A                         ; 3072                                                                                                               ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                                                                                       ;
+;     -- WIDTH_B                            ; 32                                                                                                                 ;
+;     -- NUMWORDS_B                         ; 3072                                                                                                               ;
+;     -- ADDRESS_REG_B                      ; CLOCK0                                                                                                             ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                                                                                       ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                                                                                               ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA                                                                                                           ;
++-------------------------------------------+--------------------------------------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------+
+; lpm_mult Parameter Settings by Entity Instance                                                        ;
++---------------------------------------+---------------------------------------------------------------+
+; Name                                  ; Value                                                         ;
++---------------------------------------+---------------------------------------------------------------+
+; Number of entity instances            ; 1                                                             ;
+; Entity Instance                       ; integrated:core|ALUControl:integrated4|alu:alu|lpm_mult:Mult0 ;
+;     -- LPM_WIDTHA                     ; 32                                                            ;
+;     -- LPM_WIDTHB                     ; 32                                                            ;
+;     -- LPM_WIDTHP                     ; 64                                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                                            ;
+;     -- USE_EAB                        ; OFF                                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                                          ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                                            ;
++---------------------------------------+---------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "integrated:core|ALUControl:integrated4"                                                 ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; r1_value ; Output ; Info     ; Explicitly unconnected                                                              ;
+; r2_value ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "integrated:core|registerBank:integrated3"                                               ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; RdValue  ; Output ; Info     ; Explicitly unconnected                                                              ;
+; r4_value ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "integrated:core|ControlUnit:integrated0"                                                              ;
++------------------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port                   ; Type   ; Severity ; Details                                                                             ;
++------------------------+--------+----------+-------------------------------------------------------------------------------------+
+; should_use_data_memory ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------------------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "integrated:core"                                                                                 ;
++-------------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port              ; Type   ; Severity ; Details                                                                             ;
++-------------------+--------+----------+-------------------------------------------------------------------------------------+
+; peripheral_signal ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; peripheral_value  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; output0           ; Output ; Info     ; Explicitly unconnected                                                              ;
+; output1           ; Output ; Info     ; Explicitly unconnected                                                              ;
+; output2[31..16]   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; output3           ; Output ; Info     ; Explicitly unconnected                                                              ;
+; pc                ; Output ; Info     ; Explicitly unconnected                                                              ;
+; test0             ; Output ; Info     ; Explicitly unconnected                                                              ;
+; test1             ; Output ; Info     ; Explicitly unconnected                                                              ;
+; test2             ; Output ; Info     ; Explicitly unconnected                                                              ;
+; test3             ; Output ; Info     ; Explicitly unconnected                                                              ;
++-------------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 19                          ;
+; cycloneiii_ff         ; 1997                        ;
+;     CLR               ; 4                           ;
+;     ENA               ; 1453                        ;
+;     ENA CLR           ; 36                          ;
+;     ENA SCLR          ; 265                         ;
+;     ENA SCLR SLD      ; 89                          ;
+;     SCLR              ; 107                         ;
+;     SLD               ; 1                           ;
+;     plain             ; 42                          ;
+; cycloneiii_io_obuf    ; 1                           ;
+; cycloneiii_lcell_comb ; 3653                        ;
+;     arith             ; 515                         ;
+;         2 data inputs ; 251                         ;
+;         3 data inputs ; 264                         ;
+;     normal            ; 3138                        ;
+;         0 data inputs ; 1                           ;
+;         1 data inputs ; 17                          ;
+;         2 data inputs ; 269                         ;
+;         3 data inputs ; 500                         ;
+;         4 data inputs ; 2351                        ;
+; cycloneiii_mac_mult   ; 3                           ;
+; cycloneiii_mac_out    ; 3                           ;
+; cycloneiii_ram_block  ; 160                         ;
+;                       ;                             ;
+; Max LUT depth         ; 13.10                       ;
+; Average LUT depth     ; 5.90                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:15     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+    Info: Processing started: Mon Nov 02 22:43:42 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off PreemptOS_EP4CE10 -c PreemptOS_EP4CE10
+Info (20032): Parallel compilation is enabled and will use up to 4 processors
+Info (12021): Found 2 design units, including 2 entities, in source file source/softwareos.v
+    Info (12023): Found entity 1: SoftwareOS File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/SoftwareOS.v Line: 2
+    Info (12023): Found entity 2: software_os_hex_display File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/SoftwareOS.v Line: 58
+Info (12021): Found 1 design units, including 1 entities, in source file source/preemptos.v
+    Info (12023): Found entity 1: PreemptOS File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/PreemptOS.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file source/integrated.v
+    Info (12023): Found entity 1: integrated File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/integrated.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file source/mux_write_in_reg.v
+    Info (12023): Found entity 1: mux_write_in_reg File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/mux_write_in_reg.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file source/modules/registerbank.v
+    Info (12023): Found entity 1: registerBank File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/registerBank.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file source/modules/pc_main.v
+    Info (12023): Found entity 1: PC_main File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/PC_main.v Line: 1
+Info (12021): Found 2 design units, including 2 entities, in source file source/modules/output_module.v
+    Info (12023): Found entity 1: output_module File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/output_module.v Line: 1
+    Info (12023): Found entity 2: to_display File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/output_module.v Line: 44
+Info (12021): Found 1 design units, including 1 entities, in source file source/modules/output_manager.v
+    Info (12023): Found entity 1: output_manager File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/output_manager.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file source/modules/instructionmemory.v
+    Info (12023): Found entity 1: InstructionMemory File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/InstructionMemory.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file source/modules/flagverifier.v
+    Info (12023): Found entity 1: FlagVerifier File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/FlagVerifier.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file source/modules/flagdecoder.v
+    Info (12023): Found entity 1: FlagDecoder File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/FlagDecoder.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file source/modules/datamemory.v
+    Info (12023): Found entity 1: DataMemory File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/DataMemory.v Line: 5
+Info (12021): Found 1 design units, including 1 entities, in source file source/modules/cpsregister.v
+    Info (12023): Found entity 1: CPSRegister File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/CPSRegister.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file source/modules/cpsr_module.v
+    Info (12023): Found entity 1: CPSR_module File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/CPSR_module.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file source/modules/controlunit.v
+    Info (12023): Found entity 1: ControlUnit File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/ControlUnit.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file source/modules/alucontrol.v
+    Info (12023): Found entity 1: ALUControl File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/ALUControl.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file source/modules/alu.v
+    Info (12023): Found entity 1: alu File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/alu.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file source/modules/home_display.v
+    Info (12023): Found entity 1: home_display File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/home_display.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file source/modules/software_os_extensions.v
+    Info (12023): Found entity 1: software_os_extensions File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/software_os_extensions.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file source/modules/software_os_divider.v
+    Info (12023): Found entity 1: software_os_divider File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/software_os_divider.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file source/modules/software_os_spi.v
+    Info (12023): Found entity 1: software_os_spi File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/software_os_spi.v Line: 7
+Info (12127): Elaborating entity "PreemptOS" for the top level hierarchy
+Info (12128): Elaborating entity "software_os_spi" for hierarchy "software_os_spi:bridge" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/PreemptOS.v Line: 45
+Info (12128): Elaborating entity "integrated" for hierarchy "integrated:core" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/PreemptOS.v Line: 55
+Info (12128): Elaborating entity "software_os_divider" for hierarchy "integrated:core|software_os_divider:software_division.divide" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/integrated.v Line: 121
+Info (12128): Elaborating entity "software_os_extensions" for hierarchy "integrated:core|software_os_extensions:software_extensions.extensions" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/integrated.v Line: 159
+Info (12128): Elaborating entity "ControlUnit" for hierarchy "integrated:core|ControlUnit:integrated0" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/integrated.v Line: 225
+Info (12128): Elaborating entity "PC_main" for hierarchy "integrated:core|PC_main:integrated1" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/integrated.v Line: 247
+Info (12128): Elaborating entity "InstructionMemory" for hierarchy "integrated:core|InstructionMemory:integrated2" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/integrated.v Line: 256
+Warning (10030): Net "rom.data_a" at InstructionMemory.v(25) has no driver or initial value, using a default initial value '0' File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/InstructionMemory.v Line: 25
+Warning (10030): Net "rom.waddr_a" at InstructionMemory.v(25) has no driver or initial value, using a default initial value '0' File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/InstructionMemory.v Line: 25
+Warning (10030): Net "rom.we_a" at InstructionMemory.v(25) has no driver or initial value, using a default initial value '0' File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/InstructionMemory.v Line: 25
+Info (12128): Elaborating entity "mux_write_in_reg" for hierarchy "integrated:core|mux_write_in_reg:integrated7" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/integrated.v Line: 261
+Info (12128): Elaborating entity "registerBank" for hierarchy "integrated:core|registerBank:integrated3" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/integrated.v Line: 302
+Info (12128): Elaborating entity "ALUControl" for hierarchy "integrated:core|ALUControl:integrated4" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/integrated.v Line: 325
+Info (12128): Elaborating entity "alu" for hierarchy "integrated:core|ALUControl:integrated4|alu:alu" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/ALUControl.v Line: 49
+Info (12128): Elaborating entity "output_manager" for hierarchy "integrated:core|output_manager:integrated8" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/integrated.v Line: 339
+Info (12128): Elaborating entity "CPSR_module" for hierarchy "integrated:core|CPSR_module:integrated5" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/integrated.v Line: 361
+Info (12128): Elaborating entity "FlagVerifier" for hierarchy "integrated:core|CPSR_module:integrated5|FlagVerifier:FlagVerifier" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/CPSR_module.v Line: 35
+Info (12128): Elaborating entity "CPSRegister" for hierarchy "integrated:core|CPSR_module:integrated5|CPSRegister:CPSRegister" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/CPSR_module.v Line: 50
+Info (12128): Elaborating entity "FlagDecoder" for hierarchy "integrated:core|CPSR_module:integrated5|FlagDecoder:FlagDecoder" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/CPSR_module.v Line: 62
+Info (12128): Elaborating entity "DataMemory" for hierarchy "integrated:core|DataMemory:integrated6" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/integrated.v Line: 379
+Info (12128): Elaborating entity "software_os_hex_display" for hierarchy "software_os_hex_display:display" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/PreemptOS.v Line: 57
+Info (19000): Inferred 3 megafunctions from design logic
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "integrated:core|InstructionMemory:integrated2|rom_rtl_0" 
+        Info (286033): Parameter OPERATION_MODE set to ROM
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 13
+        Info (286033): Parameter NUMWORDS_A set to 8192
+        Info (286033): Parameter OUTDATA_REG_A set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_A set to NONE
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter INIT_FILE set to D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/rom.mif
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "integrated:core|InstructionMemory:integrated2|preempt_cache.words_rtl_0" 
+        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 9
+        Info (286033): Parameter NUMWORDS_A set to 512
+        Info (286033): Parameter WIDTH_B set to 32
+        Info (286033): Parameter WIDTHAD_B set to 9
+        Info (286033): Parameter NUMWORDS_B set to 512
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK0
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter READ_DURING_WRITE_MODE_MIXED_PORTS set to OLD_DATA
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "integrated:core|DataMemory:integrated6|ram_rtl_0" 
+        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 12
+        Info (286033): Parameter NUMWORDS_A set to 3072
+        Info (286033): Parameter WIDTH_B set to 32
+        Info (286033): Parameter WIDTHAD_B set to 12
+        Info (286033): Parameter NUMWORDS_B set to 3072
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK0
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter INIT_FILE set to D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/ram.mif
+        Info (286033): Parameter READ_DURING_WRITE_MODE_MIXED_PORTS set to OLD_DATA
+Info (278001): Inferred 1 megafunctions from design logic
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "integrated:core|ALUControl:integrated4|alu:alu|Mult0" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/alu.v Line: 29
+Info (12130): Elaborated megafunction instantiation "integrated:core|InstructionMemory:integrated2|altsyncram:rom_rtl_0"
+Info (12133): Instantiated megafunction "integrated:core|InstructionMemory:integrated2|altsyncram:rom_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "ROM"
+    Info (12134): Parameter "WIDTH_A" = "32"
+    Info (12134): Parameter "WIDTHAD_A" = "13"
+    Info (12134): Parameter "NUMWORDS_A" = "8192"
+    Info (12134): Parameter "OUTDATA_REG_A" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+    Info (12134): Parameter "INIT_FILE" = "D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/rom.mif"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_rkc1.tdf
+    Info (12023): Found entity 1: altsyncram_rkc1 File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_rkc1.tdf Line: 28
+Info (12130): Elaborated megafunction instantiation "integrated:core|InstructionMemory:integrated2|altsyncram:preempt_cache.words_rtl_0"
+Info (12133): Instantiated megafunction "integrated:core|InstructionMemory:integrated2|altsyncram:preempt_cache.words_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "DUAL_PORT"
+    Info (12134): Parameter "WIDTH_A" = "32"
+    Info (12134): Parameter "WIDTHAD_A" = "9"
+    Info (12134): Parameter "NUMWORDS_A" = "512"
+    Info (12134): Parameter "WIDTH_B" = "32"
+    Info (12134): Parameter "WIDTHAD_B" = "9"
+    Info (12134): Parameter "NUMWORDS_B" = "512"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_REG_B" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_B" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_B" = "NONE"
+    Info (12134): Parameter "ADDRESS_REG_B" = "CLOCK0"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+    Info (12134): Parameter "READ_DURING_WRITE_MODE_MIXED_PORTS" = "OLD_DATA"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_svg1.tdf
+    Info (12023): Found entity 1: altsyncram_svg1 File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_svg1.tdf Line: 28
+Info (12130): Elaborated megafunction instantiation "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0"
+Info (12133): Instantiated megafunction "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "DUAL_PORT"
+    Info (12134): Parameter "WIDTH_A" = "32"
+    Info (12134): Parameter "WIDTHAD_A" = "12"
+    Info (12134): Parameter "NUMWORDS_A" = "3072"
+    Info (12134): Parameter "WIDTH_B" = "32"
+    Info (12134): Parameter "WIDTHAD_B" = "12"
+    Info (12134): Parameter "NUMWORDS_B" = "3072"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_REG_B" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_B" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_B" = "NONE"
+    Info (12134): Parameter "ADDRESS_REG_B" = "CLOCK0"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+    Info (12134): Parameter "INIT_FILE" = "D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/ram.mif"
+    Info (12134): Parameter "READ_DURING_WRITE_MODE_MIXED_PORTS" = "OLD_DATA"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_4br1.tdf
+    Info (12023): Found entity 1: altsyncram_4br1 File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 28
+Info (12130): Elaborated megafunction instantiation "integrated:core|ALUControl:integrated4|alu:alu|lpm_mult:Mult0" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/alu.v Line: 29
+Info (12133): Instantiated megafunction "integrated:core|ALUControl:integrated4|alu:alu|lpm_mult:Mult0" with the following parameter: File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/modules/alu.v Line: 29
+    Info (12134): Parameter "LPM_WIDTHA" = "32"
+    Info (12134): Parameter "LPM_WIDTHB" = "32"
+    Info (12134): Parameter "LPM_WIDTHP" = "64"
+    Info (12134): Parameter "LPM_WIDTHR" = "64"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
+Info (12021): Found 1 design units, including 1 entities, in source file db/mult_46t.tdf
+    Info (12023): Found entity 1: mult_46t File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/mult_46t.tdf Line: 31
+Warning (14284): Synthesized away the following node(s):
+    Warning (14285): Synthesized away the following DSP element node(s):
+        Warning (14320): Synthesized away node "integrated:core|ALUControl:integrated4|alu:alu|lpm_mult:Mult0|mult_46t:auto_generated|mac_mult7" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/mult_46t.tdf Line: 67
+        Warning (14320): Synthesized away node "integrated:core|ALUControl:integrated4|alu:alu|lpm_mult:Mult0|mult_46t:auto_generated|mac_out8" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/mult_46t.tdf Line: 91
+Info (270021): Converted the following 1 logical RAM block slices to smaller depth
+    Info (270020): Converted the following logical RAM block "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ALTSYNCRAM" slices to smaller maximum block depth of 1024
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a0" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 38
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a1" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 68
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a27" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 848
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a31" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 968
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a30" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 938
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a29" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 908
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a28" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 878
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a26" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 818
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a25" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 788
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a24" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 758
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a23" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 728
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a22" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 698
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a21" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 668
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a20" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 638
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a19" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 608
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a18" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 578
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a17" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 548
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a16" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 518
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a15" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 488
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a13" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 428
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a14" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 458
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a12" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 398
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a11" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 368
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a10" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 338
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a9" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 308
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a8" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 278
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a7" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 248
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a6" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 218
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a5" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 188
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a4" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 158
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a3" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 128
+        Info (270019): RAM block slice "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|ram_block1a2" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 98
+Info (12130): Elaborated megafunction instantiation "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|altsyncram:ram_block1a0" File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 38
+Info (12133): Instantiated megafunction "integrated:core|DataMemory:integrated6|altsyncram:ram_rtl_0|altsyncram_4br1:auto_generated|altsyncram:ram_block1a0" with the following parameter: File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_4br1.tdf Line: 38
+    Info (12134): Parameter "LPM_TYPE" = "altsyncram"
+    Info (12134): Parameter "OPERATION_MODE" = "DUAL_PORT"
+    Info (12134): Parameter "WIDTH_A" = "32"
+    Info (12134): Parameter "WIDTHAD_A" = "12"
+    Info (12134): Parameter "NUMWORDS_A" = "3072"
+    Info (12134): Parameter "OUTDATA_REG_A" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "BYTEENA_ACLR_A" = "NONE"
+    Info (12134): Parameter "CLOCK_ENABLE_INPUT_A" = "BYPASS"
+    Info (12134): Parameter "CLOCK_ENABLE_OUTPUT_A" = "BYPASS"
+    Info (12134): Parameter "WIDTH_B" = "32"
+    Info (12134): Parameter "WIDTHAD_B" = "12"
+    Info (12134): Parameter "NUMWORDS_B" = "3072"
+    Info (12134): Parameter "INDATA_REG_B" = "UNUSED"
+    Info (12134): Parameter "WRCONTROL_WRADDRESS_REG_B" = "CLOCK0"
+    Info (12134): Parameter "RDCONTROL_REG_B" = "CLOCK0"
+    Info (12134): Parameter "ADDRESS_REG_B" = "CLOCK0"
+    Info (12134): Parameter "BYTEENA_REG_B" = "UNUSED"
+    Info (12134): Parameter "OUTDATA_REG_B" = "UNREGISTERED"
+    Info (12134): Parameter "INDATA_ACLR_B" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_B" = "NONE"
+    Info (12134): Parameter "ADDRESS_ACLR_B" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_B" = "NONE"
+    Info (12134): Parameter "RDCONTROL_ACLR_B" = "NONE"
+    Info (12134): Parameter "BYTEENA_ACLR_B" = "NONE"
+    Info (12134): Parameter "CLOCK_ENABLE_INPUT_B" = "BYPASS"
+    Info (12134): Parameter "CLOCK_ENABLE_OUTPUT_B" = "BYPASS"
+    Info (12134): Parameter "WIDTH_BYTEENA_A" = "1"
+    Info (12134): Parameter "WIDTH_BYTEENA_B" = "1"
+    Info (12134): Parameter "RAM_BLOCK_TYPE" = "AUTO"
+    Info (12134): Parameter "BYTE_SIZE" = "8"
+    Info (12134): Parameter "READ_DURING_WRITE_MODE_MIXED_PORTS" = "OLD_DATA"
+    Info (12134): Parameter "INIT_FILE" = "D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/ram.mif"
+    Info (12134): Parameter "INIT_FILE_LAYOUT" = "PORT_B"
+    Info (12134): Parameter "MAXIMUM_DEPTH" = "1024"
+    Info (12134): Parameter "ENABLE_RUNTIME_MOD" = "NO"
+    Info (12134): Parameter "INSTANCE_NAME" = "UNUSED"
+    Info (12134): Parameter "ENABLE_ECC" = "FALSE"
+    Info (12134): Parameter "ECCSTATUS_REG" = "UNREGISTERED"
+    Info (12134): Parameter "CLOCK_ENABLE_CORE_A" = "BYPASS"
+    Info (12134): Parameter "CLOCK_ENABLE_CORE_B" = "BYPASS"
+    Info (12134): Parameter "READ_DURING_WRITE_MODE_PORT_A" = "NEW_DATA_WITH_NBE_READ"
+    Info (12134): Parameter "READ_DURING_WRITE_MODE_PORT_B" = "NEW_DATA_WITH_NBE_READ"
+    Info (12134): Parameter "CLOCK_ENABLE_ECC_STATUS" = "NORMAL"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_a8q3.tdf
+    Info (12023): Found entity 1: altsyncram_a8q3 File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/altsyncram_a8q3.tdf Line: 32
+Info (12021): Found 1 design units, including 1 entities, in source file db/decode_lsa.tdf
+    Info (12023): Found entity 1: decode_lsa File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/decode_lsa.tdf Line: 23
+Info (12021): Found 1 design units, including 1 entities, in source file db/mux_iob.tdf
+    Info (12023): Found entity 1: mux_iob File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/db/mux_iob.tdf Line: 23
+Info (13014): Ignored 84 buffer(s)
+    Info (13019): Ignored 84 SOFT buffer(s)
+Info (13000): Registers with preset signals will power-up high File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/PreemptOS.v Line: 19
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "SEG[7]" is stuck at VCC File: D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/source/PreemptOS.v Line: 15
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 107 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/preempt_os_ep4ce10_output/PreemptOS_EP4CE10.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 4998 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 5 input pins
+    Info (21059): Implemented 14 output pins
+    Info (21061): Implemented 4813 logic cells
+    Info (21064): Implemented 160 RAM segments
+    Info (21062): Implemented 6 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 9 warnings
+    Info: Peak virtual memory: 4870 megabytes
+    Info: Processing ended: Mon Nov 02 22:44:08 2026
+    Info: Elapsed time: 00:00:26
+    Info: Total CPU time (on all processors): 00:00:40
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in D:/LocalVSCodes/cminus_compiler/processor/Processor_home_testing/preempt_fit_timing/preempt_os_ep4ce10_output/PreemptOS_EP4CE10.map.smsg.
+
+

@@ -1,0 +1,1 @@
+Snapshot capturado em2026-11-03 antes da auditoria: SOF da revisão canônica PreemptOS_EP4CE10; ROM/RAM de operating_system/preempt/build e catálogo de preempt_os_io. SHA256 em sha256.json. Usar este catálogo no sketch com este SOF. Build atual validado separadamente; snapshot não equivale a ensaio físico atual. Fontes do pacote identificadas no manifesto externo de auditoria.

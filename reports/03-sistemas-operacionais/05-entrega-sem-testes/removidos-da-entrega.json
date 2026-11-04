@@ -1,0 +1,27 @@
+{
+  "checkpoint": "D:\\LocalVSCodes\\_checkpoints\\cminus_compiler\\2026-11-03_entrega-sem-testes_212111",
+  "removed": [
+    "projeto_final/VALIDACAO.md",
+    "projeto_final/evidencias/audit_clocks.txt",
+    "projeto_final/evidencias/audit_timing.txt",
+    "projeto_final/evidencias/audit_ucp.txt",
+    "projeto_final/evidencias/PreemptOS_EP4CE10.fit.summary",
+    "projeto_final/evidencias/PreemptOS_EP4CE10.sta.summary",
+    "projeto_final/tools/run_machine_code.py",
+    "projeto_final/tools/run_preempt_kernel.py",
+    "projeto_final/tools/run_software_os_rtl.py",
+    "projeto_final/operating_system/preempt/model.py",
+    "projeto_final/operating_system/preempt/test_io_catalog.py",
+    "projeto_final/operating_system/preempt/test_kernel.py",
+    "projeto_final/operating_system/preempt/test_programs.py",
+    "projeto_final/operating_system/target/model.py",
+    "projeto_final/operating_system/target/verify.py",
+    "projeto_final/operating_system/target/tests/test_io_protocol.py",
+    "projeto_final/operating_system/target/tests/__init__.py",
+    "projeto_final/processor/Processor_home_testing/tests/preempt_kernel_tb.v",
+    "projeto_final/processor/Processor_home_testing/audit_clocks.tcl",
+    "projeto_final/processor/Processor_home_testing/modules/freqDiv.v",
+    "projeto_final/operating_system/preempt/build/rom.hex",
+    "projeto_final/operating_system/preempt/build/ram.hex"
+  ]
+}

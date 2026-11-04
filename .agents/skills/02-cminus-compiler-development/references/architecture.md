@@ -54,9 +54,9 @@ São produtos ou diagnósticos: `compiler/build/`, `compiler/bin/`,
 `compiler/docs/generated/`. Use-os para observar resultados, não como local
 primário de correção.
 
-## Perfil SO em C-minus (requisito corrigido)
+## Baseline cooperativo em C-minus
 
-O kernel atual e `operating_system/target/kernel.cm`, compilado com
+O kernel cooperativo e `operating_system/target/kernel.cm`, compilado com
 `CMINUS_SOFTWARE_OS=1`, `generate_assembly(..., software_os=True)` e
 `FullCode(..., software_os=True)`. Yield, input/output e arquivos sao funcoes
 C-minus normais; apenas hw_switch/hw_poll/hw_available/hw_send/hw_entry sao
@@ -88,17 +88,3 @@ preempt/programs_auto/*.cm; ainda dez slots ativos. `run all` e `run auto`
 selecionam por inicio. Arrays identicos PROGMEM compartilham flash sem
 compartilhar dados mutaveis dos processos. O runner RTL possui --auto.
 
-## Perfil microOS cooperativo anterior (prototipo rejeitado)
-
-`operating_system/build.py` habilita o front-end com `CMINUS_MICROOS=1` e o
-back-end/assembler com `microos=True`. O assembler exporta codigo e imagem de
-dados separados; cada tarefa usa PC e dados locais. O nucleo novo esta em
-`processor/Processor_home_testing/modules/microos_core.v`, com contexto bancado,
-RAM particionada e SYS voluntario. O modelo correspondente e
-`operating_system/kernel.py`; o runner legado rejeita Type=10.
-
-`operating_system/services.py` serve console/arquivos no PC atraves da ponte
-UNO USB/SPI. Isso nao e um sistema de arquivos executando na CPU FPGA nem um
-backend SD. O contrato canonico esta em
-[operating_system/CONTRACT.md](../../../../operating_system/CONTRACT.md).
-Imagens geradas e diagnosticos nao devem ser corrigidos manualmente.

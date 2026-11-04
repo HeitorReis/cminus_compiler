@@ -1,0 +1,176 @@
+[
+  {
+    "id": "cpu",
+    "title": "CPU e clocks",
+    "panels": [
+      {
+        "label": "Clock da CPU",
+        "language": "Verilog",
+        "module": "PreemptOS",
+        "file": "processor/Processor_home_testing/PreemptOS.v",
+        "anchor": "reg [31:0] clock_count;",
+        "code": "// Recorte: CPU_HALF_PERIOD = 2500 no perfil atual.\nalways @(posedge CLOCK_50) begin\n  if (reset) begin clock_count<=0; cpu_clock<=0; end\n  else if (clock_count==CPU_HALF_PERIOD-1) begin\n    clock_count<=0;\n    cpu_clock<=!cpu_clock;\n  end else clock_count<=clock_count+1'b1;\nend"
+      }
+    ],
+    "summary": "O wrapper usa CLOCK_50 para os mecanismos e gera as duas fases da CPU a 10 kHz; o datapath original integrated é instanciado com SOFTWARE_OS=1 e PREEMPT_OS=1. Recortes didáticos, não módulos completos."
+  },
+  {
+    "id": "boot",
+    "title": "Partida pela ROM",
+    "panels": [
+      {
+        "label": "Reset sincronizado",
+        "language": "Verilog",
+        "module": "PreemptOS",
+        "file": "processor/Processor_home_testing/PreemptOS.v",
+        "anchor": "reg [1:0] reset_sync;",
+        "code": "// Reset externo ativo em zero.\nreg [1:0] reset_sync;\nalways @(posedge CLOCK_50 or negedge RESET_N)\n  if (!RESET_N) reset_sync<=2'b11;\n  else reset_sync<={reset_sync[0],1'b0};\nwire reset=reset_sync[1];"
+      },
+      {
+        "label": "ROM inicializada",
+        "language": "Verilog",
+        "module": "InstructionMemory",
+        "file": "processor/Processor_home_testing/modules/InstructionMemory.v",
+        "anchor": "reg [DATA_WIDTH - 1:0] rom",
+        "code": "// MIF_FILE é fornecido pelo wrapper/projeto.\n(* ram_init_file = MIF_FILE *)\nreg [DATA_WIDTH-1:0] rom [0:(2**ADDR_WIDTH)-1];\ninitial begin\n  if (HEX_FILE != \"\") $readmemh(HEX_FILE, rom);\nend"
+      }
+    ],
+    "summary": "PC_main reinicia instruction_address em zero. O kernel já integra a ROM inicializada pelo MIF; HEX_FILE serve à inicialização em simulação. Isso não implementa a BIOS planejada que carregaria o próprio kernel do HD."
+  },
+  {
+    "id": "cache",
+    "title": "Cache de instruções",
+    "panels": [
+      {
+        "label": "ROM e banco do usuário",
+        "language": "Verilog",
+        "module": "InstructionMemory.preempt_cache",
+        "file": "processor/Processor_home_testing/modules/InstructionMemory.v",
+        "anchor": "generate if (PREEMPT_OS) begin : preempt_cache",
+        "code": "reg [31:0] words [0:511];\nalways @(posedge fast_clock) begin\n  kernel_instruction <= rom[addr];\n  if (cache_write) words[cache_write_addr] <= cache_write_data;\n  user_instruction <= words[full_pc[8:0]];\n  user_bank <= full_pc>=8192 && full_pc<=8703;\n  valid_fetch <= full_pc<=8703;\nend\nalways @(posedge fast_clock)\n  instruction<=!valid_fetch ? 32'd0 :\n    (user_bank ? user_instruction : kernel_instruction);"
+      }
+    ],
+    "summary": "O código do usuário ocupa um único banco gravável de 512 palavras, compartilhado pelas imagens. INSTALL só habilita cache_write em modo privilegiado; a seleção e a leitura usam pipeline no clock rápido. O loader instala a imagem antes de despachar."
+  },
+  {
+    "id": "memory",
+    "title": "Tradução e limites",
+    "panels": [
+      {
+        "label": "Janela do usuário",
+        "language": "Verilog",
+        "module": "integrated",
+        "file": "processor/Processor_home_testing/integrated.v",
+        "anchor": "wire [31:0] data_address=",
+        "code": "wire [31:0] data_address=\n  (PREEMPT_OS && user_mode && ro_value>=64 && ro_value<=159)\n  ? mapped_base+(ro_value-32'd64) : ro_value;\nwire memory_fault=PREEMPT_OS && user_mode && TypeCode==2'b01 &&\n  !(ro_value>=64 && ro_value<=159);\nwire pc_fault=PREEMPT_OS && user_mode &&\n  (current_instr_addr<8192 || current_instr_addr>8703);"
+      }
+    ],
+    "summary": "O usuário acessa endereços virtuais 64..159, traduzidos para seu slot físico de 96 palavras. MAP só aceita as dez bases 1536,1632,...,2400. A RAM física contém 3072 palavras. O isolamento externo não separa pilha e globais dentro do próprio slot."
+  },
+  {
+    "id": "stack",
+    "title": "Pilha por processo",
+    "panels": [
+      {
+        "label": "Inicialização do contexto",
+        "language": "C-minus",
+        "module": "start_image",
+        "file": "operating_system/preempt/process.cm",
+        "anchor": "processctx[(pid - 1) * 35 + 29] = 159;",
+        "code": "// Recorte após carregar as 64 palavras de dados.\ni = 64;\nwhile (i < 96) { hw_write(base + i, 0); i = i + 1; }\ni = 0;\nwhile (i < 35) {\n  processctx[(pid - 1) * 35 + i] = 0; i = i + 1;\n}\nprocessctx[(pid - 1) * 35 + 29] = 159;\nprocessctx[(pid - 1) * 35 + 31] = 159;\nprocessctx[(pid - 1) * 35 + 32] = entries[pid];"
+      }
+    ],
+    "summary": "A pilha é uma convenção do compilador/software apoiada na RAM e nos registradores, não um novo módulo de pilha RTL. O contexto inicial coloca SP/FP em159; a janela prevê64 palavras de dados e32 de pilha. Salvar r0..r31 preserva também seus ponteiros."
+  },
+  {
+    "id": "context",
+    "title": "Salvar e restaurar",
+    "panels": [
+      {
+        "label": "Formato de 35 palavras",
+        "language": "Verilog",
+        "module": "software_os_extensions",
+        "file": "processor/Processor_home_testing/modules/software_os_extensions.v",
+        "anchor": "32: memory_write_data=saved_pc;",
+        "code": "always @* begin\n  case (index)\n    32: memory_write_data=saved_pc;\n    33: memory_write_data=saved_link;\n    34: memory_write_data={28'd0,saved_flags};\n    default: memory_write_data=register_read_data;\n  endcase\nend"
+      },
+      {
+        "label": "Retomada do contexto",
+        "language": "Verilog",
+        "module": "software_os_extensions",
+        "file": "processor/Processor_home_testing/modules/software_os_extensions.v",
+        "anchor": "LOAD_APPLY: begin",
+        "code": "LOAD_APPLY: begin\n  if (index==32) resume_pc<=memory_read_data;\n  if (index==34) begin\n    resume_flags<=memory_read_data[3:0];\n    state<=DONE;\n  end else begin\n    index<=index+1'b1;\n    state<=LOAD_ISSUE;\n  end\nend"
+      }
+    ],
+    "summary": "A máquina de estados percorre SAVE e LOAD_ISSUE/WAIT/APPLY. register_write restaura índices0..31 e link_write restaura o índice33. PC_main consome resume/context_pc na fronteira da CPU. O kernel escolhe os endereços dos contextos e o PID."
+  },
+  {
+    "id": "interrupts",
+    "title": "Entrada no kernel",
+    "panels": [
+      {
+        "label": "Causas e continuação",
+        "language": "Verilog",
+        "module": "software_os_extensions",
+        "file": "processor/Processor_home_testing/modules/software_os_extensions.v",
+        "anchor": "saved_pc<=(!fault && syscall) ? pc+32'd1 : pc;",
+        "code": "// Recorte dentro de IDLE, se exception && armed.\nsave_base<=armed_save; load_base<=armed_kernel;\n// Falha e syscall têm precedência sobre o timer.\nsaved_pc<=(!fault && syscall) ? pc+32'd1 : pc;\nsaved_link<=link; saved_flags<=flags;\nlast_cause<=fault ? 32'd2 : (syscall ? 32'd1 : 32'd0);\ncontext_operation<=1; automatic_context<=1;\nindex<=0; state<=SAVE;"
+      }
+    ],
+    "summary": "ARM prepara os contextos de saída e retorno. Syscall salva PC+1; timer e falha salvam o PC corrente da próxima instrução ainda não executada. A condição exception espera division_busy deixar de estar ativo. Os efeitos de cada causa são tratados pelo C-minus em user_return."
+  },
+  {
+    "id": "timer",
+    "title": "Quantum seguro",
+    "panels": [
+      {
+        "label": "Contador de fronteiras",
+        "language": "Verilog",
+        "module": "software_os_extensions",
+        "file": "processor/Processor_home_testing/modules/software_os_extensions.v",
+        "anchor": "wire expired=user_boundaries>=PREEMPT_QUANTUM;",
+        "code": "wire expired=user_boundaries>=PREEMPT_QUANTUM;\nwire exception=user_mode && !(division_busy===1'b1) &&\n  (fault || syscall || expired);\n// Recorte do always @(posedge fast_clock), fora de reset:\nif (PREEMPT_OS && state==IDLE && cpu_fall && user_mode &&\n    instruction_complete===1'b1 && !exception && !request && !expired)\n  user_boundaries<=user_boundaries+1'b1;\n// DONE, ao concluir uma troca de contexto:\n// user_boundaries<=0;"
+      }
+    ],
+    "summary": "PREEMPT_QUANTUM=1000. A unidade são fronteiras concluídas de instruções de usuário, não ciclos de50MHz nem milissegundos. DIV parada não consome quantum; instrução cuja condição é falsa consome. A entrada no kernel reinicia o contador na conclusão do contexto."
+  },
+  {
+    "id": "spi-rtl",
+    "title": "SPI com confirmação",
+    "panels": [
+      {
+        "label": "Validação do quadro",
+        "language": "Verilog",
+        "module": "software_os_spi",
+        "file": "processor/Processor_home_testing/modules/software_os_spi.v",
+        "anchor": "wire [63:0] prepared_frame =",
+        "code": "// Quadro: A5 5A | flags | palavra32 | CRC8.\nwire [63:0] prepared_frame =\n  {outgoing_body, crc8(outgoing_body)};\nwire frame_good = bit_count == 7'd64 &&\n  rx_shift[63:48] == 16'ha55a && rx_shift[47:43] == 0 &&\n  crc8(rx_shift[63:8]) == rx_shift[7:0];\nassign tx_ready = !reset && !tx_pending;"
+      },
+      {
+        "label": "Recepção sem duplicação",
+        "language": "Verilog",
+        "module": "software_os_spi",
+        "file": "processor/Processor_home_testing/modules/software_os_spi.v",
+        "anchor": "if (frame_pending && tx_pending && rx_shift[41] == own_seq)",
+        "code": "// Recorte no fim de CS, somente se frame_good.\nif (frame_pending && tx_pending && rx_shift[41] == own_seq)\n  tx_pending <= 0;\nif (rx_shift[40] && rx_shift[42] != last_rx_seq &&\n    (!rx_valid || rx_ready)) begin\n  rx_data <= {rx_shift[15:8], rx_shift[23:16],\n              rx_shift[31:24], rx_shift[39:32]};\n  rx_valid <= 1;\n  last_rx_seq <= rx_shift[42];\nend"
+      }
+    ],
+    "summary": "FPGA é escrava SPI modo0/MSB first, UNO é mestre125kHz. O RTL sincroniza SCK/MOSI/CS em50MHz, usa FIFOs de uma palavra, CRC8 e stop-and-wait com bit alternado. ACK avança ao enfileirar. PID/token pertencem ao protocolo de serviço acima desse transporte."
+  },
+  {
+    "id": "quartus",
+    "title": "Integração física",
+    "panels": [
+      {
+        "label": "Perfil integrado",
+        "language": "Verilog",
+        "module": "PreemptOS",
+        "file": "processor/Processor_home_testing/PreemptOS.v",
+        "anchor": "integrated #(.SOFTWARE_OS(1), .PREEMPT_OS(1),",
+        "code": "// Parâmetros reais da instância core; portas omitidas.\nintegrated #(\n  .SOFTWARE_OS(1), .PREEMPT_OS(1),\n  .PREEMPT_QUANTUM(PREEMPT_QUANTUM),\n  .ROM_ADDR_WIDTH(13), .RAM_ADDR_WIDTH(12),\n  .RAM_WORDS(3072),\n  .ROM_MIF(ROM_MIF), .ROM_HEX(ROM_HEX),\n  .DATA_MIF(DATA_MIF), .DATA_HEX(DATA_HEX)\n) core (/* portas no fonte */);"
+      }
+    ],
+    "summary": "PreemptOS_EP4CE10.qsf seleciona EP4CE10E22C8, TOP_LEVEL_ENTITY PreemptOS, ROM/ram MIFs do perfil e SoftwareOS.sdc. ROM8192+RAM3072+cache512 consomem46M9K. O SDC define CLOCK_50 e CPU dividida por5000; caminhos SPI externos têm false paths. Timing interno aprovado não certifica o enlace elétrico."
+  }
+]

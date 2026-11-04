@@ -1,0 +1,26 @@
+{
+  "deleted_operations": 3404,
+  "moved_files": 208,
+  "bytes_deleted": 317645330,
+  "compiler_products_recreated_by_tests": [
+    "compiler/bin/c-c",
+    "compiler/build/analysis_state.o",
+    "compiler/build/ir.o",
+    "compiler/build/lex.yy.c",
+    "compiler/build/lex.yy.o",
+    "compiler/build/main.o",
+    "compiler/build/parser.tab.c",
+    "compiler/build/parser.tab.h",
+    "compiler/build/parser.tab.o",
+    "compiler/build/semantic.o",
+    "compiler/build/symbol_table.o",
+    "compiler/build/syntax_tree.o",
+    "compiler/build/utils.o"
+  ],
+  "preempt_tests": 60,
+  "target_tests": 71,
+  "assembler_regressions": "PASS",
+  "hardware_recompiled": false,
+  "physical_test": false,
+  "checkpoint": "D:\\LocalVSCodes\\_checkpoints\\cminus_compiler\\2026-11-03_auditoria_204439"
+}

@@ -1,0 +1,530 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>microOS · PC2 e PC3</title><style>
+*{box-sizing:border-box} :root{--bg:#080e18;--fg:#edf4f4;--accent:#7de5d1;--muted:#91a5b3}body{margin:0;background:#03070d;color:var(--fg);font-family:Segoe UI,Arial,sans-serif;overflow:hidden}#stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1));background:var(--bg);overflow:hidden}.slide{position:absolute;inset:0;padding:85px 100px;visibility:hidden;opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .75s cubic-bezier(.2,.7,.2,1),visibility .75s}.slide.active{visibility:visible;opacity:1;transform:none}.slide::before{content:'';position:absolute;left:100px;top:64px;width:52px;height:3px;background:var(--accent)}h1{font-size:76px;letter-spacing:-3px;line-height:1.08;font-weight:600;margin:25px 0 90px;max-width:1400px}.cover h1{font-size:170px;margin-top:100px}.visual{display:flex;align-items:center;justify-content:center;gap:35px;min-height:320px}.node{font-size:36px;font-weight:400;line-height:1.4;text-align:center;max-width:400px;flex:1;position:relative;opacity:0;transform:translateY(22px)}.active .node{animation:enter .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.25s + var(--n)*.14s)}.flow .node:not(:last-child)::after{content:'→';position:absolute;right:-27px;top:50%;transform:translateY(-50%);font-size:28px;color:var(--accent)}.node b{display:block;color:var(--accent);font-size:70px;font-weight:500}.compare .visual,.split .visual,.evidence .visual{align-items:stretch}.compare .node,.split .node,.evidence .node{border-top:2px solid var(--accent);padding-top:35px;text-align:left}.memory .visual,.stack .visual{gap:0;max-width:1250px;margin:auto}.memory .node,.stack .node{border:1px solid #47626b;padding:50px 25px}.memory .node:first-child{background:#143c3b}.quantum .visual .node:first-child{font-size:160px;color:var(--accent);flex:1.5}.timeline .node{border-bottom:5px solid var(--accent);padding-bottom:40px}.final .visual{border-left:3px solid var(--accent)}.slide-number{position:absolute;bottom:55px;right:100px;font:20px Consolas,monospace;color:var(--muted)}#progress{position:absolute;bottom:0;height:4px;background:var(--accent);transition:width .6s}#hud{position:fixed;z-index:5;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;padding:10px 14px;background:#132130ee;border:1px solid #45616c;border-radius:9px;opacity:0;transition:opacity .2s;pointer-events:none}body.controls #hud,#hud:focus-within{opacity:1;pointer-events:auto}button{background:transparent;color:#fff;border:1px solid #5b727f;border-radius:4px;padding:7px 11px;font:14px Segoe UI;cursor:pointer}button:focus-visible{outline:3px solid var(--accent)}#clock{font:15px Consolas;color:var(--accent);min-width:78px}#pointer{position:fixed;width:14px;height:14px;background:#ff635b;border-radius:50%;box-shadow:0 0 18px #ff635b;pointer-events:none;z-index:30;display:none}#spot{position:fixed;inset:0;pointer-events:none;z-index:20;display:none;background:radial-gradient(circle 140px at var(--x,50%) var(--y,50%),transparent 0%,transparent 80%,#000b 100%)}#help{position:fixed;top:15px;left:20px;color:#a6b7c5;font-size:13px;opacity:0}body.controls #help{opacity:1}@keyframes enter{to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}}@media print{body{overflow:visible;background:white}#stage{position:static;transform:none;width:100%;height:auto}.slide{position:relative;visibility:visible;opacity:1;transform:none;height:900px;page-break-after:always;background:var(--bg)}.node{opacity:1;transform:none}#hud,#help,}
+
+.visual{position:relative}.concepts .node{font-size:44px}.concepts .node:not(:last-child){border-right:1px solid #38505e;padding-right:30px}.active.flow .visual::after{content:'';position:absolute;bottom:75px;left:0;width:16px;height:3px;background:var(--accent);animation:transit 2.5s ease-in-out .6s forwards;opacity:0}.stack .visual{flex-direction:column;align-items:stretch;max-width:620px;min-height:0;gap:0}.stack .node{padding:14px;font-size:34px;max-width:none;min-height:65px}.memory .visual{flex-wrap:wrap;gap:0;align-content:center}.memory .node:first-child{flex-basis:100%;max-width:none;padding:15px;background:transparent;border:0;font-size:56px;margin-bottom:25px;color:var(--accent)}.memory .node:nth-child(2){flex:2;max-width:none;background:#143c3b}.memory .node:nth-child(3){flex:1;max-width:none}.active.quantum .visual::after{content:'';position:absolute;bottom:20px;left:0;height:6px;background:var(--accent);animation:countquantum 3s ease .4s forwards}.timeline .node{font-size:34px}.active.timeline .node{animation:enter .8s ease forwards;animation-delay:calc(.25s + var(--n)*.35s)}@keyframes transit{0%{left:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:98%;opacity:0}}@keyframes countquantum{from{width:0}to{width:100%}}
+
+    a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--accent);outline-offset:8px}
+    .topic-link{border-bottom:1px solid transparent;cursor:pointer;transition:color .2s,border-color .2s}
+    .topic-link:hover{color:var(--accent);border-bottom-color:var(--accent)}
+    .support h1{font-size:62px;letter-spacing:-2px;margin:5px 0 24px}
+    .support{padding:72px 90px 75px}.code-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+    .code-grid.single{grid-template-columns:1fr}.code-grid.single article{max-width:1180px}
+    .code-panel{border-top:2px solid var(--accent);padding-top:16px;min-width:0}
+    .code-panel h2{font-size:28px;font-weight:500;margin:0 0 8px}.lang{color:var(--accent);font:21px Consolas,monospace}
+    .location{font-size:17px;line-height:1.4;color:#a8bdc9;overflow-wrap:anywhere;margin:5px 0 14px}
+    pre{margin:0;padding:18px 20px;background:#101e2b;color:#eff8f6;font:23px/1.35 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+    .code-grid.single pre{font-size:27px;line-height:1.4}.kw{color:#7de5d1}.comment{color:#91a5b3}
+    .support-summary{font-size:22px;line-height:1.4;color:#c0d1d7;margin:22px 0 0;max-width:1390px}
+    .support-footer{display:flex;align-items:center;gap:22px;position:absolute;bottom:30px;left:90px;right:90px;font-size:19px;color:var(--muted)}
+    .support-footer a{color:var(--accent)}.support-footer span{margin-left:auto}
+    .topic-index{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 30px;margin-top:30px}
+    .topic-index a{font-size:25px;line-height:1.4;padding:6px 0;border-bottom:1px solid #29434c}
+    #back{display:none}.support .code-panel{animation:enter .55s ease both}
+    @media print{.support-footer{display:none}.topic-link{border:0}}
+    </style><body><main id="stage"><section id="slide-1" class="slide main-slide concepts cover" aria-hidden="true" aria-label="Slide 1: microOS"><h1><a class="topic-link" href="#apoio-architecture" data-topic="architecture" title="Ver código: SO em C-minus">microOS</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-compiler" data-topic="compiler" title="Ver código: Compilação dos programas">C-minus</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-cpu" data-topic="cpu" title="Ver código: CPU e clocks">FPGA</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-terminal" data-topic="terminal" title="Ver código: Terminal como dispositivo">Arduino</a></div></div><span class="slide-number">01 / 24</span></section><section id="slide-2" class="slide main-slide concepts " aria-hidden="true" aria-label="Slide 2: A plataforma inicial"><h1><a class="topic-link" href="#apoio-cpu" data-topic="cpu" title="Ver código: CPU e clocks">A plataforma inicial</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-cpu" data-topic="cpu" title="Ver código: CPU e clocks">32 bits</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-boot" data-topic="boot" title="Ver código: Partida pela ROM">ROM</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-memory" data-topic="memory" title="Ver código: Tradução e limites">RAM: 64 palavras</a></div><div class="node" style="--n:3"><a class="topic-link" href="#apoio-io" data-topic="io" title="Ver código: E/S e tokens">in / out</a></div></div><span class="slide-number">02 / 24</span></section><section id="slide-3" class="slide main-slide concepts " aria-hidden="true" aria-label="Slide 3: PC2: a proposta"><h1><a class="topic-link" href="#apoio-architecture" data-topic="architecture" title="Ver código: SO em C-minus">PC2: a proposta</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-pcb" data-topic="pcb" title="Ver código: Estado por processo">Processos</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-memory" data-topic="memory" title="Ver código: Tradução e limites">Memória</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-microfs" data-topic="microfs" title="Ver código: MicroFS">Arquivos</a></div><div class="node" style="--n:3"><a class="topic-link" href="#apoio-io" data-topic="io" title="Ver código: E/S e tokens">E/S</a></div></div><span class="slide-number">03 / 24</span></section><section id="slide-4" class="slide main-slide flow " aria-hidden="true" aria-label="Slide 4: Evolução"><h1><a class="topic-link" href="#apoio-cooperative" data-topic="cooperative" title="Ver código: Cooperativo">Evolução</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-architecture" data-topic="architecture" title="Ver código: SO em C-minus">Planejamento</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-cooperative" data-topic="cooperative" title="Ver código: Cooperativo">Cooperativo</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-timer" data-topic="timer" title="Ver código: Quantum seguro">Preemptivo</a></div></div><span class="slide-number">04 / 24</span></section><section id="slide-5" class="slide main-slide concepts " aria-hidden="true" aria-label="Slide 5: Responsabilidades"><h1><a class="topic-link" href="#apoio-architecture" data-topic="architecture" title="Ver código: SO em C-minus">Responsabilidades</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-terminal" data-topic="terminal" title="Ver código: Terminal como dispositivo">PC: terminal</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-spi" data-topic="spi" title="Ver código: Integridade do enlace">UNO: dispositivos</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-architecture" data-topic="architecture" title="Ver código: SO em C-minus">FPGA: SO</a></div></div><span class="slide-number">05 / 24</span></section><section id="slide-6" class="slide main-slide flow " aria-hidden="true" aria-label="Slide 6: Compilação"><h1><a class="topic-link" href="#apoio-compiler" data-topic="compiler" title="Ver código: Compilação dos programas">Compilação</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-compiler" data-topic="compiler" title="Ver código: Compilação dos programas">C-minus</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-frontend" data-topic="frontend" title="Ver código: Frontend em C">AST / IR</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-backend" data-topic="backend" title="Ver código: Backend em Python">Assembly</a></div><div class="node" style="--n:3"><a class="topic-link" href="#apoio-assembler" data-topic="assembler" title="Ver código: Codificação em Python">Binário</a></div></div><span class="slide-number">06 / 24</span></section><section id="slide-7" class="slide main-slide split " aria-hidden="true" aria-label="Slide 7: Imagens do sistema"><h1><a class="topic-link" href="#apoio-images" data-topic="images" title="Ver código: Imagem do kernel">Imagens do sistema</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-images" data-topic="images" title="Ver código: Imagem do kernel">Kernel → ROM</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-flash" data-topic="flash" title="Ver código: Catálogo na flash">Programas → flash</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-quartus" data-topic="quartus" title="Ver código: Integração física">Quartus → SOF</a></div></div><span class="slide-number">07 / 24</span></section><section id="slide-8" class="slide main-slide compare " aria-hidden="true" aria-label="Slide 8: BIOS e partida"><h1><a class="topic-link" href="#apoio-boot" data-topic="boot" title="Ver código: Partida pela ROM">BIOS e partida</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-boot" data-topic="boot" title="Ver código: Partida pela ROM">PC2: HD → kernel</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-boot" data-topic="boot" title="Ver código: Partida pela ROM">PC3: ROM → kernel</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-boot" data-topic="boot" title="Ver código: Partida pela ROM">Aderência pendente</a></div></div><span class="slide-number">08 / 24</span></section><section id="slide-9" class="slide main-slide split " aria-hidden="true" aria-label="Slide 9: Armazenamento"><h1><a class="topic-link" href="#apoio-microfs" data-topic="microfs" title="Ver código: MicroFS">Armazenamento</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-flash" data-topic="flash" title="Ver código: Catálogo na flash">Flash: executáveis</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-eeprom" data-topic="eeprom" title="Ver código: Publicação na EEPROM">EEPROM: arquivos</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-microfs" data-topic="microfs" title="Ver código: MicroFS">MicroFS: C-minus</a></div></div><span class="slide-number">09 / 24</span></section><section id="slide-10" class="slide main-slide flow " aria-hidden="true" aria-label="Slide 10: Comunicação"><h1><a class="topic-link" href="#apoio-spi" data-topic="spi" title="Ver código: Integridade do enlace">Comunicação</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-terminal" data-topic="terminal" title="Ver código: Terminal como dispositivo">Terminal</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-terminal" data-topic="terminal" title="Ver código: Terminal como dispositivo">USB serial</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-terminal" data-topic="terminal" title="Ver código: Terminal como dispositivo">UNO</a></div><div class="node" style="--n:3"><a class="topic-link" href="#apoio-spi" data-topic="spi" title="Ver código: Integridade do enlace">SPI</a></div><div class="node" style="--n:4"><a class="topic-link" href="#apoio-cpu" data-topic="cpu" title="Ver código: CPU e clocks">FPGA</a></div></div><span class="slide-number">10 / 24</span></section><section id="slide-11" class="slide main-slide flow " aria-hidden="true" aria-label="Slide 11: Carregador"><h1><a class="topic-link" href="#apoio-loader" data-topic="loader" title="Ver código: Carregador">Carregador</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-header" data-topic="header" title="Ver código: Contrato da imagem">Header</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-loader" data-topic="loader" title="Ver código: Carregador">32 palavras</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-checksum" data-topic="checksum" title="Ver código: Checksum do executável">Checksum</a></div><div class="node" style="--n:3"><a class="topic-link" href="#apoio-cache" data-topic="cache" title="Ver código: Cache de instruções">Cache: 512</a></div></div><span class="slide-number">11 / 24</span></section><section id="slide-12" class="slide main-slide memory " aria-hidden="true" aria-label="Slide 12: Memória dos processos"><h1><a class="topic-link" href="#apoio-memory" data-topic="memory" title="Ver código: Tradução e limites">Memória dos processos</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-memory" data-topic="memory" title="Ver código: Tradução e limites">10 × 96 palavras</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-memory" data-topic="memory" title="Ver código: Tradução e limites">64 dados</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-stack" data-topic="stack" title="Ver código: Pilha por processo">32 pilha</a></div></div><span class="slide-number">12 / 24</span></section><section id="slide-13" class="slide main-slide stack " aria-hidden="true" aria-label="Slide 13: Pilhas"><h1><a class="topic-link" href="#apoio-stack" data-topic="stack" title="Ver código: Pilha por processo">Pilhas</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-stack" data-topic="stack" title="Ver código: Pilha por processo">Chamadas</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-stack" data-topic="stack" title="Ver código: Pilha por processo">Locais</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-stack" data-topic="stack" title="Ver código: Pilha por processo">SP / FP</a></div><div class="node" style="--n:3"><a class="topic-link" href="#apoio-stack" data-topic="stack" title="Ver código: Pilha por processo">Retorno</a></div></div><span class="slide-number">13 / 24</span></section><section id="slide-14" class="slide main-slide concepts " aria-hidden="true" aria-label="Slide 14: Contexto"><h1><a class="topic-link" href="#apoio-context" data-topic="context" title="Ver código: Salvar e restaurar">Contexto</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-context" data-topic="context" title="Ver código: Salvar e restaurar">32 registradores</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-context" data-topic="context" title="Ver código: Salvar e restaurar">PC</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-context" data-topic="context" title="Ver código: Salvar e restaurar">Link</a></div><div class="node" style="--n:3"><a class="topic-link" href="#apoio-context" data-topic="context" title="Ver código: Salvar e restaurar">Flags</a></div></div><span class="slide-number">14 / 24</span></section><section id="slide-15" class="slide main-slide concepts " aria-hidden="true" aria-label="Slide 15: Interrupções"><h1><a class="topic-link" href="#apoio-interrupts" data-topic="interrupts" title="Ver código: Entrada no kernel">Interrupções</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-timer" data-topic="timer" title="Ver código: Quantum seguro">Timer</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-syscalls" data-topic="syscalls" title="Ver código: Chamadas de sistema">Syscall</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-interrupts" data-topic="interrupts" title="Ver código: Entrada no kernel">Falha</a></div><div class="node" style="--n:3"><a class="topic-link" href="#apoio-architecture" data-topic="architecture" title="Ver código: SO em C-minus">Kernel</a></div></div><span class="slide-number">15 / 24</span></section><section id="slide-16" class="slide main-slide quantum " aria-hidden="true" aria-label="Slide 16: Temporizador"><h1><a class="topic-link" href="#apoio-timer" data-topic="timer" title="Ver código: Quantum seguro">Temporizador</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-timer" data-topic="timer" title="Ver código: Quantum seguro">1000</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-timer" data-topic="timer" title="Ver código: Quantum seguro">Fronteiras seguras</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-timer" data-topic="timer" title="Ver código: Quantum seguro">Preempção</a></div></div><span class="slide-number">16 / 24</span></section><section id="slide-17" class="slide main-slide concepts " aria-hidden="true" aria-label="Slide 17: Round-robin"><h1><a class="topic-link" href="#apoio-scheduler" data-topic="scheduler" title="Ver código: Round-robin">Round-robin</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-scheduler" data-topic="scheduler" title="Ver código: Round-robin">Pronto</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-scheduler" data-topic="scheduler" title="Ver código: Round-robin">Executando</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-io" data-topic="io" title="Ver código: E/S e tokens">E/S</a></div><div class="node" style="--n:3"><a class="topic-link" href="#apoio-ps" data-topic="ps" title="Ver código: Inspeção de processos">Encerrado</a></div></div><span class="slide-number">17 / 24</span></section><section id="slide-18" class="slide main-slide concepts " aria-hidden="true" aria-label="Slide 18: Serviços do núcleo"><h1><a class="topic-link" href="#apoio-syscalls" data-topic="syscalls" title="Ver código: Chamadas de sistema">Serviços do núcleo</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-syscalls" data-topic="syscalls" title="Ver código: Chamadas de sistema">input / output</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-syscalls" data-topic="syscalls" title="Ver código: Chamadas de sistema">exit / yield</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-fork" data-topic="fork" title="Ver código: fork">fork</a></div></div><span class="slide-number">18 / 24</span></section><section id="slide-19" class="slide main-slide concepts " aria-hidden="true" aria-label="Slide 19: Shell e arquivos"><h1><a class="topic-link" href="#apoio-shell" data-topic="shell" title="Ver código: Interpretador da shell">Shell e arquivos</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-editor" data-topic="editor" title="Ver código: Editor e cópia">nano / cat</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-filechange" data-topic="filechange" title="Ver código: Renomear e remover">cp / mv / rm</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-ps" data-topic="ps" title="Ver código: Inspeção de processos">ls / ps</a></div></div><span class="slide-number">19 / 24</span></section><section id="slide-20" class="slide main-slide concepts " aria-hidden="true" aria-label="Slide 20: Dez programas"><h1><a class="topic-link" href="#apoio-programs" data-topic="programs" title="Ver código: Entradas no C-minus">Dez programas</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-batch" data-topic="batch" title="Ver código: Lotes interativo e automático">run all</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-batch" data-topic="batch" title="Ver código: Lotes interativo e automático">run auto</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-send" data-topic="send" title="Ver código: Entrada para um PID">send PID valor</a></div></div><span class="slide-number">20 / 24</span></section><section id="slide-21" class="slide main-slide timeline " aria-hidden="true" aria-label="Slide 21: Preempção observada"><h1><a class="topic-link" href="#apoio-validation" data-topic="validation" title="Ver código: Oráculo dos resultados">Preempção observada</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-validation" data-topic="validation" title="Ver código: Oráculo dos resultados">Modelo</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-programs" data-topic="programs" title="Ver código: Entradas no C-minus">PID 1: carga</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-timer" data-topic="timer" title="Ver código: Quantum seguro">14 quantums</a></div><div class="node" style="--n:3"><a class="topic-link" href="#apoio-ps" data-topic="ps" title="Ver código: Inspeção de processos">Último exit</a></div></div><span class="slide-number">21 / 24</span></section><section id="slide-22" class="slide main-slide evidence " aria-hidden="true" aria-label="Slide 22: Simulação e síntese"><h1><a class="topic-link" href="#apoio-validation" data-topic="validation" title="Ver código: Oráculo dos resultados">Simulação e síntese</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-validation" data-topic="validation" title="Ver código: Oráculo dos resultados">Software: 60 PASS</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-validation" data-topic="validation" title="Ver código: Oráculo dos resultados">RTL: 2 lotes</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-quartus" data-topic="quartus" title="Ver código: Integração física">Quartus: 0 erros</a></div></div><span class="slide-number">22 / 24</span></section><section id="slide-23" class="slide main-slide evidence " aria-hidden="true" aria-label="Slide 23: Ensaio nas placas"><h1><a class="topic-link" href="#apoio-validation" data-topic="validation" title="Ver código: Oráculo dos resultados">Ensaio nas placas</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-validation" data-topic="validation" title="Ver código: Oráculo dos resultados">16 / 16 saídas</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-spi" data-topic="spi" title="Ver código: Integridade do enlace">SPI: recuperação</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-ps" data-topic="ps" title="Ver código: Inspeção de processos">ps final: pendente</a></div></div><span class="slide-number">23 / 24</span></section><section id="slide-24" class="slide main-slide final " aria-hidden="true" aria-label="Slide 24: Entrega e continuidade"><h1><a class="topic-link" href="#apoio-architecture" data-topic="architecture" title="Ver código: SO em C-minus">Entrega e continuidade</a></h1><div class="visual"><div class="node" style="--n:0"><a class="topic-link" href="#apoio-architecture" data-topic="architecture" title="Ver código: SO em C-minus">SO na FPGA</a></div><div class="node" style="--n:1"><a class="topic-link" href="#apoio-boot" data-topic="boot" title="Ver código: Partida pela ROM">BIOS: alinhar</a></div><div class="node" style="--n:2"><a class="topic-link" href="#apoio-validation" data-topic="validation" title="Ver código: Oráculo dos resultados">Bancada: concluir</a></div></div><span class="slide-number">24 / 24</span></section><section id="apoio-indice" class="slide support" aria-hidden="true" aria-label="Índice técnico"><h1>Índice técnico</h1><div class="topic-index"><a class="topic-link" href="#apoio-architecture" data-topic="architecture" title="Ver código: SO em C-minus">SO em C-minus</a><a class="topic-link" href="#apoio-loader" data-topic="loader" title="Ver código: Carregador">Carregador</a><a class="topic-link" href="#apoio-checksum" data-topic="checksum" title="Ver código: Checksum do executável">Checksum do executável</a><a class="topic-link" href="#apoio-pcb" data-topic="pcb" title="Ver código: Estado por processo">Estado por processo</a><a class="topic-link" href="#apoio-scheduler" data-topic="scheduler" title="Ver código: Round-robin">Round-robin</a><a class="topic-link" href="#apoio-cooperative" data-topic="cooperative" title="Ver código: Cooperativo">Cooperativo</a><a class="topic-link" href="#apoio-syscalls" data-topic="syscalls" title="Ver código: Chamadas de sistema">Chamadas de sistema</a><a class="topic-link" href="#apoio-fork" data-topic="fork" title="Ver código: fork">fork</a><a class="topic-link" href="#apoio-io" data-topic="io" title="Ver código: E/S e tokens">E/S e tokens</a><a class="topic-link" href="#apoio-microfs" data-topic="microfs" title="Ver código: MicroFS">MicroFS</a><a class="topic-link" href="#apoio-fileio" data-topic="fileio" title="Ver código: Criar, ler e gravar">Criar, ler e gravar</a><a class="topic-link" href="#apoio-filechange" data-topic="filechange" title="Ver código: Renomear e remover">Renomear e remover</a><a class="topic-link" href="#apoio-shell" data-topic="shell" title="Ver código: Interpretador da shell">Interpretador da shell</a><a class="topic-link" href="#apoio-editor" data-topic="editor" title="Ver código: Editor e cópia">Editor e cópia</a><a class="topic-link" href="#apoio-batch" data-topic="batch" title="Ver código: Lotes interativo e automático">Lotes interativo e automático</a><a class="topic-link" href="#apoio-send" data-topic="send" title="Ver código: Entrada para um PID">Entrada para um PID</a><a class="topic-link" href="#apoio-ps" data-topic="ps" title="Ver código: Inspeção de processos">Inspeção de processos</a><a class="topic-link" href="#apoio-cpu" data-topic="cpu" title="Ver código: CPU e clocks">CPU e clocks</a><a class="topic-link" href="#apoio-boot" data-topic="boot" title="Ver código: Partida pela ROM">Partida pela ROM</a><a class="topic-link" href="#apoio-cache" data-topic="cache" title="Ver código: Cache de instruções">Cache de instruções</a><a class="topic-link" href="#apoio-memory" data-topic="memory" title="Ver código: Tradução e limites">Tradução e limites</a><a class="topic-link" href="#apoio-stack" data-topic="stack" title="Ver código: Pilha por processo">Pilha por processo</a><a class="topic-link" href="#apoio-context" data-topic="context" title="Ver código: Salvar e restaurar">Salvar e restaurar</a><a class="topic-link" href="#apoio-interrupts" data-topic="interrupts" title="Ver código: Entrada no kernel">Entrada no kernel</a><a class="topic-link" href="#apoio-timer" data-topic="timer" title="Ver código: Quantum seguro">Quantum seguro</a><a class="topic-link" href="#apoio-spi-rtl" data-topic="spi-rtl" title="Ver código: SPI com confirmação">SPI com confirmação</a><a class="topic-link" href="#apoio-quartus" data-topic="quartus" title="Ver código: Integração física">Integração física</a><a class="topic-link" href="#apoio-header" data-topic="header" title="Ver código: Contrato da imagem">Contrato da imagem</a><a class="topic-link" href="#apoio-flash" data-topic="flash" title="Ver código: Catálogo na flash">Catálogo na flash</a><a class="topic-link" href="#apoio-eeprom" data-topic="eeprom" title="Ver código: Publicação na EEPROM">Publicação na EEPROM</a><a class="topic-link" href="#apoio-spi" data-topic="spi" title="Ver código: Integridade do enlace">Integridade do enlace</a><a class="topic-link" href="#apoio-terminal" data-topic="terminal" title="Ver código: Terminal como dispositivo">Terminal como dispositivo</a><a class="topic-link" href="#apoio-compiler" data-topic="compiler" title="Ver código: Compilação dos programas">Compilação dos programas</a><a class="topic-link" href="#apoio-images" data-topic="images" title="Ver código: Imagem do kernel">Imagem do kernel</a><a class="topic-link" href="#apoio-programs" data-topic="programs" title="Ver código: Entradas no C-minus">Entradas no C-minus</a><a class="topic-link" href="#apoio-validation" data-topic="validation" title="Ver código: Oráculo dos resultados">Oráculo dos resultados</a><a class="topic-link" href="#apoio-frontend" data-topic="frontend" title="Ver código: Frontend em C">Frontend em C</a><a class="topic-link" href="#apoio-backend" data-topic="backend" title="Ver código: Backend em Python">Backend em Python</a><a class="topic-link" href="#apoio-assembler" data-topic="assembler" title="Ver código: Codificação em Python">Codificação em Python</a></div><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-architecture" class="slide support" aria-hidden="true" aria-label="Apoio: SO em C-minus"><h1>SO em C-minus</h1><div class="code-grid "><article class="code-panel"><h2>Núcleo e contextos</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/kernel.cm:2</p><pre><code><span class="kw">int</span> kernelctx[35];
+<span class="kw">int</span> ctx0[35];          // shell
+<span class="kw">int</span> ctx1[35];          // usuário em execução
+<span class="kw">int</span> processctx[350];   // 10 × 35
+<span class="kw">int</span> state[12];
+<span class="kw">int</span> pending[12];
+<span class="kw">int</span> metadata[64];      // sistema de arquivos</code></pre></article><article class="code-panel"><h2>Laço do sistema</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/process.cm:206</p><pre><code><span class="kw">while</span> (1) {
+    poll();           // respostas de E/S
+    service_users();  // concluir syscalls
+    load_step();      // avançar carregamento
+<span class="comment">    // percorrer prontos e restaurar contexto</span>
+}</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> O núcleo decide; o hardware executa os mecanismos e o UNO fornece os dispositivos.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-loader" class="slide support" aria-hidden="true" aria-label="Apoio: Carregador"><h1>Carregador</h1><div class="code-grid "><article class="code-panel"><h2>Preparar processo</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/process.cm:17</p><pre><code>pid = free_process();
+status = request(11, program); // header
+<span class="comment">// validar header antes de preparar o slot</span>
+entries[pid] = rxdata[3] + 8192;
+codewords[pid] = rxdata[2];
+checksums[pid] = rxdata[5];
+base = 1536 + (pid - 1) * 96;
+<span class="comment">// request(12, ...) traz dados em blocos de 32</span>
+<span class="comment">// zerar pilha e contexto; iniciar SP/FP/PC</span>
+state[pid] = 1;</code></pre></article><article class="code-panel"><h2>Instalar próximo bloco</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/process.cm:110</p><pre><code>i = 0;
+<span class="kw">while</span> (i &lt; 32) {
+    word = rxdata[64 + i];
+    <span class="kw">if</span> (loadpos[0] - 32 + i &lt; codewords[loading[0]])
+        loadsum[0] = loadsum[0] + word;
+    hw_install(loadpos[0] - 32 + i, word);
+    i = i + 1;
+}</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Dados e contexto ficam no slot; o código é instalado no cache compartilhado.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-checksum" class="slide support" aria-hidden="true" aria-label="Apoio: Checksum do executável"><h1>Checksum do executável</h1><div class="code-grid single"><article class="code-panel"><h2>Acumular e conferir</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/process.cm:110</p><pre><code><span class="kw">if</span> (loadpos[0] - 32 + i &lt; codewords[loading[0]])
+    loadsum[0] = loadsum[0] + word;
+<span class="comment">// ao completar a imagem:</span>
+<span class="kw">if</span> (loadsum[0] != checksums[loading[0]]) {
+    exitcode[loading[0]] = 0 - 8;
+    state[loading[0]] = 4;
+    cached[0] = 0 - 1;
+} <span class="kw">else</span> {
+    cached[0] = image[loading[0]];
+}</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Soma das palavras válidas do código; não é o CRC8 dos quadros SPI.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-pcb" class="slide support" aria-hidden="true" aria-label="Apoio: Estado por processo"><h1>Estado por processo</h1><div class="code-grid "><article class="code-panel"><h2>Estruturas</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/kernel.cm:6</p><pre><code><span class="kw">int</span> parent[11];
+<span class="kw">int</span> image[11];
+<span class="kw">int</span> entries[11];
+<span class="kw">int</span> codewords[11];
+<span class="kw">int</span> checksums[11];
+<span class="kw">int</span> syscall[11];
+<span class="kw">int</span> exitcode[11];
+<span class="kw">int</span> state[12];
+<span class="kw">int</span> processctx[350];</code></pre></article><article class="code-panel"><h2>Retorno da CPU</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/process.cm:154</p><pre><code>cause = hw_cause();
+state[pid] = 1;             // pronto
+<span class="kw">if</span> (cause == 2) {
+    exitcode[pid] = 0 - 14; // falha
+    state[pid] = 4;         // terminado
+}
+<span class="comment">// syscall pode bloquear ou terminar</span>
+i = 0;
+<span class="kw">while</span> (i &lt; 35) {
+    processctx[(pid - 1) * 35 + i] = ctx1[i];
+    i = i + 1;
+}</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> PCB implementado como vetores paralelos: o índice identifica o PID.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-scheduler" class="slide support" aria-hidden="true" aria-label="Apoio: Round-robin"><h1>Round-robin</h1><div class="code-grid "><article class="code-panel"><h2>Percorrer prontos</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/process.cm:206</p><pre><code>pid = last[0];
+scanned = 0;
+<span class="kw">while</span> (scanned &lt; 11) {
+    pid = pid + 1;
+    <span class="kw">if</span> (pid == 11) pid = 0;
+    <span class="kw">if</span> (state[pid] == 1) {
+<span class="comment">        // shell: contexto ctx0</span>
+<span class="comment">        // usuário: carregar imagem se necessário</span>
+<span class="comment">        // ou restaurar processctx e executar</span>
+    }
+    scanned = scanned + 1;
+}</code></pre></article><article class="code-panel"><h2>Retomar usuário</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/process.cm:264</p><pre><code><span class="comment">// ctx1 recebe as 35 palavras salvas</span>
+current[0] = pid;
+last[0] = pid;
+state[pid] = 2;
+hw_map(1536 + (pid - 1) * 96);
+hw_arm(ctx1, kernelctx);
+hw_switch(kernelctx, ctx1);
+user_return(pid);</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> A escolha do PID é software; o RTL salva e restaura o estado da CPU.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-cooperative" class="slide support" aria-hidden="true" aria-label="Apoio: Cooperativo"><h1>Cooperativo</h1><div class="code-grid "><article class="code-panel"><h2>Ceder a CPU · baseline</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/target/kernel.cm:34</p><pre><code><span class="kw">void</span> suspend(<span class="kw">void</span>) {
+    <span class="kw">if</span> (current[0] == 0) hw_switch(ctx0, kernelctx);
+    <span class="kw">else</span> <span class="kw">if</span> (current[0] == 1) hw_switch(ctx1, kernelctx);
+    <span class="kw">else</span> hw_switch(ctx2, kernelctx);
+}
+<span class="kw">void</span> yield(<span class="kw">void</span>) {
+    state[current[0]] = 1;
+    suspend();
+}</code></pre></article><article class="code-panel"><h2>Esperar E/S · baseline</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/target/kernel.cm:160</p><pre><code><span class="comment">// após enviar o pedido ao dispositivo</span>
+<span class="kw">while</span> (pending[pid] != 0) {
+    state[pid] = 3;
+    suspend();
+}
+<span class="kw">return</span> result[pid];</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Baseline preservado: a tarefa devolve a CPU ao ceder, bloquear ou terminar.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-syscalls" class="slide support" aria-hidden="true" aria-label="Apoio: Chamadas de sistema"><h1>Chamadas de sistema</h1><div class="code-grid single"><article class="code-panel"><h2>Despacho do usuário</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/process.cm:154</p><pre><code><span class="kw">if</span> (cause == 1) {
+    <span class="kw">if</span> (ctx1[1] == 3) {
+        exitcode[pid] = ctx1[2];
+        state[pid] = 4;             // exit
+    } <span class="kw">else</span> <span class="kw">if</span> (ctx1[1] == 4)
+        ctx1[0] = fork_user(pid);   // fork
+    <span class="kw">else</span> <span class="kw">if</span> (ctx1[1] == 5) ctx1[0] = 0; // yield
+    <span class="kw">else</span> <span class="kw">if</span> (ctx1[1] == 1) {
+        syscall[pid] = 1; state[pid] = 3; // input
+    }
+<span class="comment">    // output usa queue_io e bloqueio</span>
+}</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> TRAP entrega o pedido ao kernel; o retorno depende do serviço solicitado.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-fork" class="slide support" aria-hidden="true" aria-label="Apoio: fork"><h1>fork</h1><div class="code-grid single"><article class="code-panel"><h2>Duplicar processo</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/process.cm:67</p><pre><code>child = free_process();
+<span class="comment">// copiar 96 palavras do slot source para child</span>
+i = 0;
+<span class="kw">while</span> (i &lt; 35) {
+    processctx[(child - 1) * 35 + i] = ctx1[i];
+    i = i + 1;
+}
+processctx[(child - 1) * 35] = 0;
+parent[child] = source;
+image[child] = image[source];
+state[child] = 1;
+<span class="kw">return</span> child;</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Cópia dos dados e do contexto; pai recebe o PID, filho recebe zero.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-io" class="slide support" aria-hidden="true" aria-label="Apoio: E/S e tokens"><h1>E/S e tokens</h1><div class="code-grid "><article class="code-panel"><h2>Emitir pedido</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/process.cm:95</p><pre><code>token[pid] = token[pid] + 1;
+<span class="kw">if</span> (token[pid] == 256) token[pid] = 0;
+pending[pid] = op;
+result[pid] = 0 - 5;
+send_word((0 - 1073741824)
+    + op * 65536 + pid * 256 + token[pid]);
+<span class="kw">if</span> (op &gt; 1) send_word(argument);
+<span class="comment">// tratamento de erro omitido</span></code></pre></article><article class="code-panel"><h2>Concluir resposta</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/kernel.cm:80</p><pre><code><span class="kw">if</span> (rxmatch[0] != 0) {
+    result[rxpid[0]] = rxstatus[0];
+    pending[rxpid[0]] = 0;
+    <span class="kw">if</span> (state[rxpid[0]] == 3)
+        state[rxpid[0]] = 1;
+}
+rxphase[0] = 0;</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> PID + operação + token associam a resposta ao pedido; token não é o bit de sequência SPI.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-microfs" class="slide support" aria-hidden="true" aria-label="Apoio: MicroFS"><h1>MicroFS</h1><div class="code-grid "><article class="code-panel"><h2>Encontrar arquivo</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/kernel.cm:241</p><pre><code>slot = 0;
+<span class="kw">while</span> (slot &lt; 4) {
+    <span class="kw">if</span> (metadata[slot * 10 + 9] == 1) {
+        same = 1; i = 0;
+        <span class="kw">while</span> (i &lt; 8) {
+            <span class="kw">if</span> (metadata[slot * 10 + i] != name[i])
+                same = 0;
+            i = i + 1;
+        }
+        <span class="kw">if</span> (same == 1) <span class="kw">return</span> slot;
+    }
+    slot = slot + 1;
+}</code></pre></article><article class="code-panel"><h2>Persistir metadados</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/kernel.cm:271</p><pre><code>i = 0;
+<span class="kw">while</span> (i &lt; 64) {
+    blockdata[i] = metadata[i];
+    i = i + 1;
+}
+status = request(4, 0); // gravar bloco zero
+<span class="kw">if</span> (status != 0) mounted[0] = 0;
+<span class="kw">return</span> status;</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Quatro entradas: nome, tamanho e uso; o kernel organiza, o Arduino lê/grava blocos.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-fileio" class="slide support" aria-hidden="true" aria-label="Apoio: Criar, ler e gravar"><h1>Criar, ler e gravar</h1><div class="code-grid "><article class="code-panel"><h2>Criação: recorte</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/kernel.cm:363</p><pre><code><span class="comment">// após validar nome, modo, volume e slot livre</span>
+i = 0;
+<span class="kw">while</span> (i &lt; 8) {
+    metadata[slot * 10 + i] = name[i];
+    i = i + 1;
+}
+metadata[slot * 10 + 8] = 0; // tamanho
+metadata[slot * 10 + 9] = 1; // em uso
+status = commit();</code></pre></article><article class="code-panel"><h2>Gravação: recorte</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/kernel.cm:412</p><pre><code><span class="comment">// após validar handle e copiar bytes para blockdata</span>
+status = request(4, fd + 1);
+<span class="kw">if</span> (status == 0) {
+    metadata[fd * 10 + 8] = count;
+    status = commit();
+} <span class="kw">else</span> mounted[0] = 0;
+<span class="comment">// leitura: request(3, fd + 1), depois copiar rxdata</span></code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> O slot define o bloco de dados; tamanho é mantido nos metadados do SO.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-filechange" class="slide support" aria-hidden="true" aria-label="Apoio: Renomear e remover"><h1>Renomear e remover</h1><div class="code-grid single"><article class="code-panel"><h2>Alterar metadados</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/kernel.cm:470</p><pre><code><span class="comment">// após validar volume, nomes e arquivo não aberto</span>
+i = 0;
+<span class="kw">while</span> (i &lt; 8) {
+    metadata[slot * 10 + i] = replacement[i];
+    i = i + 1;
+}
+<span class="kw">if</span> (replacement[0] == 0) {
+    metadata[slot * 10 + 8] = 0;
+    metadata[slot * 10 + 9] = 0;
+}
+status = commit();</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Nome vazio remove a entrada; operações recusam arquivos abertos.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-shell" class="slide support" aria-hidden="true" aria-label="Apoio: Interpretador da shell"><h1>Interpretador da shell</h1><div class="code-grid "><article class="code-panel"><h2>Nome do comando em base 27</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/shell.cm:174</p><pre><code><span class="comment">// letras minúsculas, até seis; validar argumentos</span>
+code = 0;
+<span class="kw">while</span> (c &gt; 32) {
+    code = code * 27 + c - 96;
+    sh_pos[0] = sh_pos[0] + 1;
+    c = rxdata[sh_pos[0]];
+}
+<span class="comment">// sh_arg extrai filename e newname</span>
+<span class="kw">return</span> code;</code></pre></article><article class="code-panel"><h2>Despacho</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/shell.cm:448</p><pre><code><span class="kw">if</span> (code == 13703) {
+    <span class="kw">if</span> (sh_argc[0] != 1) <span class="kw">return</span> 0 - 22;
+    <span class="kw">return</span> sh_run();       // run
+} <span class="kw">else</span> <span class="kw">if</span> (code == 378004) {
+    <span class="kw">if</span> (sh_argc[0] != 2) <span class="kw">return</span> 0 - 22;
+    <span class="kw">return</span> sh_send();      // send
+}
+<span class="comment">// outros comandos têm seus próprios ramos</span></code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> O UNO entrega caracteres; o C-minus interpreta os comandos.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-editor" class="slide support" aria-hidden="true" aria-label="Apoio: Editor e cópia"><h1>Editor e cópia</h1><div class="code-grid "><article class="code-panel"><h2>Controles do editor</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/shell.cm:264</p><pre><code><span class="kw">if</span> (length == 2) {
+    <span class="kw">if</span> (rxdata[0] == 46) {      // ponto
+        <span class="kw">if</span> (rxdata[1] == 113) <span class="kw">return</span> 0; // .q
+        <span class="kw">if</span> (rxdata[1] == 119) { // .w
+            status = sh_save(filename, size);
+            <span class="kw">if</span> (status &gt;= 0) <span class="kw">return</span> status;
+        }
+        <span class="kw">if</span> (rxdata[1] == 99) size = 0; // .c
+    }
+}
+<span class="comment">// linhas comuns são acrescentadas ao buffer</span></code></pre></article><article class="code-panel"><h2>Salvar arquivo</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/shell.cm:220</p><pre><code>fd = file_open(name, 1);
+<span class="kw">if</span> (fd &lt; 0) <span class="kw">return</span> fd;
+status = file_io(fd, filedata, size, 1);
+file_close(fd);
+<span class="kw">return</span> status;</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> nano é um editor de linhas; cp lê o arquivo e grava o destino.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-batch" class="slide support" aria-hidden="true" aria-label="Apoio: Lotes interativo e automático"><h1>Lotes interativo e automático</h1><div class="code-grid single"><article class="code-panel"><h2>Preparar lote</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/shell.cm:370</p><pre><code><span class="comment">// program = 0 para all; 10 para auto</span>
+batch[0] = 1;
+pid = program + 9;
+status = start_image(pid); // carga primeiro
+<span class="kw">while</span> (program &lt; pid) {
+    <span class="kw">if</span> (status &gt;= 0) status = start_image(program);
+    program = program + 1;
+}
+<span class="comment">// liberar estados 5 como prontos, ou rollback</span>
+batch[0] = 0;
+<span class="kw">return</span> status;</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Originais 0–9; automáticos 10–19. Carga/acarga inicia primeiro.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-send" class="slide support" aria-hidden="true" aria-label="Apoio: Entrada para um PID"><h1>Entrada para um PID</h1><div class="code-grid single"><article class="code-panel"><h2>Validar destino e acordar</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/shell.cm:409</p><pre><code>pid = sh_decimal(filename);
+<span class="kw">if</span> (pid &lt; 1) <span class="kw">return</span> 0 - 22;
+<span class="kw">if</span> (pid &gt; 10) <span class="kw">return</span> 0 - 22;
+<span class="kw">if</span> (syscall[pid] != 1) <span class="kw">return</span> 0 - 22;
+<span class="kw">if</span> (state[pid] != 3) <span class="kw">return</span> 0 - 22;
+<span class="comment">// converter newname em inteiro n de 32 bits</span>
+processctx[(pid - 1) * 35] = n;
+syscall[pid] = 0;
+state[pid] = 1;
+<span class="kw">return</span> 0;</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Aceita valor somente para usuário bloqueado em input; conversão decimal omitida.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-ps" class="slide support" aria-hidden="true" aria-label="Apoio: Inspeção de processos"><h1>Inspeção de processos</h1><div class="code-grid single"><article class="code-panel"><h2>Estado e resultado</h2><div class="lang">C-minus · microOS · FPGA</div><p class="location">operating_system/preempt/shell.cm:99</p><pre><code>sh_identity(pid);
+<span class="kw">if</span> (state[pid] == 1) sh_message(88); // pronto
+<span class="kw">else</span> <span class="kw">if</span> (state[pid] == 2) sh_message(91); // executando
+<span class="kw">else</span> <span class="kw">if</span> (state[pid] == 3) sh_message(96); // E/S
+<span class="kw">else</span> <span class="kw">if</span> (state[pid] == 4) {
+    <span class="kw">if</span> (exitcode[pid] == 0) sh_message(102);
+    <span class="kw">else</span> {
+        sh_message(110);
+        sh_number(exitcode[pid]);
+    }
+}
+sh_put(10);</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> ps lê estados; um OUTPUT não comprova que exit já ocorreu.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-cpu" class="slide support" aria-hidden="true" aria-label="Apoio: CPU e clocks"><h1>CPU e clocks</h1><div class="code-grid single"><article class="code-panel"><h2>Clock da CPU</h2><div class="lang">Verilog · PreemptOS</div><p class="location">processor/Processor_home_testing/PreemptOS.v:23</p><pre><code><span class="comment">// Recorte: CPU_HALF_PERIOD = 2500 no perfil atual.</span>
+<span class="kw">always</span> @(posedge CLOCK_50) <span class="kw">begin</span>
+  <span class="kw">if</span> (reset) <span class="kw">begin</span> clock_count&lt;=0; cpu_clock&lt;=0; <span class="kw">end</span>
+  <span class="kw">else</span> <span class="kw">if</span> (clock_count==CPU_HALF_PERIOD-1) <span class="kw">begin</span>
+    clock_count&lt;=0;
+    cpu_clock&lt;=!cpu_clock;
+  <span class="kw">end</span> <span class="kw">else</span> clock_count&lt;=clock_count+1&#x27;b1;
+<span class="kw">end</span></code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> O wrapper usa CLOCK_50 para os mecanismos e gera as duas fases da CPU a 10 kHz; o datapath original integrated é instanciado com SOFTWARE_OS=1 e PREEMPT_OS=1. Recortes didáticos, não módulos completos.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-boot" class="slide support" aria-hidden="true" aria-label="Apoio: Partida pela ROM"><h1>Partida pela ROM</h1><div class="code-grid "><article class="code-panel"><h2>Reset sincronizado</h2><div class="lang">Verilog · PreemptOS</div><p class="location">processor/Processor_home_testing/PreemptOS.v:16</p><pre><code><span class="comment">// Reset externo ativo em zero.</span>
+<span class="kw">reg</span> [1:0] reset_sync;
+<span class="kw">always</span> @(posedge CLOCK_50 or negedge RESET_N)
+  <span class="kw">if</span> (!RESET_N) reset_sync&lt;=2&#x27;b11;
+  <span class="kw">else</span> reset_sync&lt;={reset_sync[0],1&#x27;b0};
+<span class="kw">wire</span> reset=reset_sync[1];</code></pre></article><article class="code-panel"><h2>ROM inicializada</h2><div class="lang">Verilog · InstructionMemory</div><p class="location">processor/Processor_home_testing/modules/InstructionMemory.v:25</p><pre><code><span class="comment">// MIF_FILE é fornecido pelo wrapper/projeto.</span>
+(* ram_init_file = MIF_FILE *)
+<span class="kw">reg</span> [DATA_WIDTH-1:0] rom [0:(2**ADDR_WIDTH)-1];
+initial <span class="kw">begin</span>
+  <span class="kw">if</span> (HEX_FILE != &quot;&quot;) $readmemh(HEX_FILE, rom);
+<span class="kw">end</span></code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> PC_main reinicia instruction_address em zero. O kernel já integra a ROM inicializada pelo MIF; HEX_FILE serve à inicialização em simulação. Isso não implementa a BIOS planejada que carregaria o próprio kernel do HD.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-cache" class="slide support" aria-hidden="true" aria-label="Apoio: Cache de instruções"><h1>Cache de instruções</h1><div class="code-grid single"><article class="code-panel"><h2>ROM e banco do usuário</h2><div class="lang">Verilog · InstructionMemory.preempt_cache</div><p class="location">processor/Processor_home_testing/modules/InstructionMemory.v:31</p><pre><code><span class="kw">reg</span> [31:0] words [0:511];
+<span class="kw">always</span> @(posedge fast_clock) <span class="kw">begin</span>
+  kernel_instruction &lt;= rom[addr];
+  <span class="kw">if</span> (cache_write) words[cache_write_addr] &lt;= cache_write_data;
+  user_instruction &lt;= words[full_pc[8:0]];
+  user_bank &lt;= full_pc&gt;=8192 &amp;&amp; full_pc&lt;=8703;
+  valid_fetch &lt;= full_pc&lt;=8703;
+<span class="kw">end</span>
+<span class="kw">always</span> @(posedge fast_clock)
+  instruction&lt;=!valid_fetch ? 32&#x27;d0 :
+    (user_bank ? user_instruction : kernel_instruction);</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> O código do usuário ocupa um único banco gravável de 512 palavras, compartilhado pelas imagens. INSTALL só habilita cache_write em modo privilegiado; a seleção e a leitura usam pipeline no clock rápido. O loader instala a imagem antes de despachar.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-memory" class="slide support" aria-hidden="true" aria-label="Apoio: Tradução e limites"><h1>Tradução e limites</h1><div class="code-grid single"><article class="code-panel"><h2>Janela do usuário</h2><div class="lang">Verilog · integrated</div><p class="location">processor/Processor_home_testing/integrated.v:94</p><pre><code><span class="kw">wire</span> [31:0] data_address=
+  (PREEMPT_OS &amp;&amp; user_mode &amp;&amp; ro_value&gt;=64 &amp;&amp; ro_value&lt;=159)
+  ? mapped_base+(ro_value-32&#x27;d64) : ro_value;
+<span class="kw">wire</span> memory_fault=PREEMPT_OS &amp;&amp; user_mode &amp;&amp; TypeCode==2&#x27;b01 &amp;&amp;
+  !(ro_value&gt;=64 &amp;&amp; ro_value&lt;=159);
+<span class="kw">wire</span> pc_fault=PREEMPT_OS &amp;&amp; user_mode &amp;&amp;
+  (current_instr_addr&lt;8192 || current_instr_addr&gt;8703);</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> O usuário acessa endereços virtuais 64..159, traduzidos para seu slot físico de 96 palavras. MAP só aceita as dez bases 1536,1632,...,2400. A RAM física contém 3072 palavras. O isolamento externo não separa pilha e globais dentro do próprio slot.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-stack" class="slide support" aria-hidden="true" aria-label="Apoio: Pilha por processo"><h1>Pilha por processo</h1><div class="code-grid single"><article class="code-panel"><h2>Inicialização do contexto</h2><div class="lang">C-minus · start_image</div><p class="location">operating_system/preempt/process.cm:55</p><pre><code><span class="comment">// Recorte após carregar as 64 palavras de dados.</span>
+i = 64;
+<span class="kw">while</span> (i &lt; 96) { hw_write(base + i, 0); i = i + 1; }
+i = 0;
+<span class="kw">while</span> (i &lt; 35) {
+  processctx[(pid - 1) * 35 + i] = 0; i = i + 1;
+}
+processctx[(pid - 1) * 35 + 29] = 159;
+processctx[(pid - 1) * 35 + 31] = 159;
+processctx[(pid - 1) * 35 + 32] = entries[pid];</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> A pilha é uma convenção do compilador/software apoiada na RAM e nos registradores, não um novo módulo de pilha RTL. O contexto inicial coloca SP/FP em159; a janela prevê64 palavras de dados e32 de pilha. Salvar r0..r31 preserva também seus ponteiros.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-context" class="slide support" aria-hidden="true" aria-label="Apoio: Salvar e restaurar"><h1>Salvar e restaurar</h1><div class="code-grid "><article class="code-panel"><h2>Formato de 35 palavras</h2><div class="lang">Verilog · software_os_extensions</div><p class="location">processor/Processor_home_testing/modules/software_os_extensions.v:129</p><pre><code><span class="kw">always</span> @* <span class="kw">begin</span>
+  <span class="kw">case</span> (index)
+    32: memory_write_data=saved_pc;
+    33: memory_write_data=saved_link;
+    34: memory_write_data={28&#x27;d0,saved_flags};
+    default: memory_write_data=register_read_data;
+  endcase
+<span class="kw">end</span></code></pre></article><article class="code-panel"><h2>Retomada do contexto</h2><div class="lang">Verilog · software_os_extensions</div><p class="location">processor/Processor_home_testing/modules/software_os_extensions.v:224</p><pre><code>LOAD_APPLY: <span class="kw">begin</span>
+  <span class="kw">if</span> (index==32) resume_pc&lt;=memory_read_data;
+  <span class="kw">if</span> (index==34) <span class="kw">begin</span>
+    resume_flags&lt;=memory_read_data[3:0];
+    state&lt;=DONE;
+  <span class="kw">end</span> <span class="kw">else</span> <span class="kw">begin</span>
+    index&lt;=index+1&#x27;b1;
+    state&lt;=LOAD_ISSUE;
+  <span class="kw">end</span>
+<span class="kw">end</span></code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> A máquina de estados percorre SAVE e LOAD_ISSUE/WAIT/APPLY. register_write restaura índices0..31 e link_write restaura o índice33. PC_main consome resume/context_pc na fronteira da CPU. O kernel escolhe os endereços dos contextos e o PID.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-interrupts" class="slide support" aria-hidden="true" aria-label="Apoio: Entrada no kernel"><h1>Entrada no kernel</h1><div class="code-grid single"><article class="code-panel"><h2>Causas e continuação</h2><div class="lang">Verilog · software_os_extensions</div><p class="location">processor/Processor_home_testing/modules/software_os_extensions.v:164</p><pre><code><span class="comment">// Recorte dentro de IDLE, se exception &amp;&amp; armed.</span>
+save_base&lt;=armed_save; load_base&lt;=armed_kernel;
+<span class="comment">// Falha e syscall têm precedência sobre o timer.</span>
+saved_pc&lt;=(!fault &amp;&amp; syscall) ? pc+32&#x27;d1 : pc;
+saved_link&lt;=link; saved_flags&lt;=flags;
+last_cause&lt;=fault ? 32&#x27;d2 : (syscall ? 32&#x27;d1 : 32&#x27;d0);
+context_operation&lt;=1; automatic_context&lt;=1;
+index&lt;=0; state&lt;=SAVE;</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> ARM prepara os contextos de saída e retorno. Syscall salva PC+1; timer e falha salvam o PC corrente da próxima instrução ainda não executada. A condição exception espera division_busy deixar de estar ativo. Os efeitos de cada causa são tratados pelo C-minus em user_return.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-timer" class="slide support" aria-hidden="true" aria-label="Apoio: Quantum seguro"><h1>Quantum seguro</h1><div class="code-grid single"><article class="code-panel"><h2>Contador de fronteiras</h2><div class="lang">Verilog · software_os_extensions</div><p class="location">processor/Processor_home_testing/modules/software_os_extensions.v:91</p><pre><code><span class="kw">wire</span> expired=user_boundaries&gt;=PREEMPT_QUANTUM;
+<span class="kw">wire</span> exception=user_mode &amp;&amp; !(division_busy===1&#x27;b1) &amp;&amp;
+  (fault || syscall || expired);
+<span class="comment">// Recorte do always @(posedge fast_clock), fora de reset:</span>
+<span class="kw">if</span> (PREEMPT_OS &amp;&amp; state==IDLE &amp;&amp; cpu_fall &amp;&amp; user_mode &amp;&amp;
+    instruction_complete===1&#x27;b1 &amp;&amp; !exception &amp;&amp; !request &amp;&amp; !expired)
+  user_boundaries&lt;=user_boundaries+1&#x27;b1;
+<span class="comment">// DONE, ao concluir uma troca de contexto:</span>
+<span class="comment">// user_boundaries&lt;=0;</span></code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> PREEMPT_QUANTUM=1000. A unidade são fronteiras concluídas de instruções de usuário, não ciclos de50MHz nem milissegundos. DIV parada não consome quantum; instrução cuja condição é falsa consome. A entrada no kernel reinicia o contador na conclusão do contexto.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-spi-rtl" class="slide support" aria-hidden="true" aria-label="Apoio: SPI com confirmação"><h1>SPI com confirmação</h1><div class="code-grid "><article class="code-panel"><h2>Validação do quadro</h2><div class="lang">Verilog · software_os_spi</div><p class="location">processor/Processor_home_testing/modules/software_os_spi.v:44</p><pre><code><span class="comment">// Quadro: A5 5A | flags | palavra32 | CRC8.</span>
+<span class="kw">wire</span> [63:0] prepared_frame =
+  {outgoing_body, crc8(outgoing_body)};
+<span class="kw">wire</span> frame_good = bit_count == 7&#x27;d64 &amp;&amp;
+  rx_shift[63:48] == 16&#x27;ha55a &amp;&amp; rx_shift[47:43] == 0 &amp;&amp;
+  crc8(rx_shift[63:8]) == rx_shift[7:0];
+<span class="kw">assign</span> tx_ready = !reset &amp;&amp; !tx_pending;</code></pre></article><article class="code-panel"><h2>Recepção sem duplicação</h2><div class="lang">Verilog · software_os_spi</div><p class="location">processor/Processor_home_testing/modules/software_os_spi.v:88</p><pre><code><span class="comment">// Recorte no fim de CS, somente se frame_good.</span>
+<span class="kw">if</span> (frame_pending &amp;&amp; tx_pending &amp;&amp; rx_shift[41] == own_seq)
+  tx_pending &lt;= 0;
+<span class="kw">if</span> (rx_shift[40] &amp;&amp; rx_shift[42] != last_rx_seq &amp;&amp;
+    (!rx_valid || rx_ready)) <span class="kw">begin</span>
+  rx_data &lt;= {rx_shift[15:8], rx_shift[23:16],
+              rx_shift[31:24], rx_shift[39:32]};
+  rx_valid &lt;= 1;
+  last_rx_seq &lt;= rx_shift[42];
+<span class="kw">end</span></code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> FPGA é escrava SPI modo0/MSB first, UNO é mestre125kHz. O RTL sincroniza SCK/MOSI/CS em50MHz, usa FIFOs de uma palavra, CRC8 e stop-and-wait com bit alternado. ACK avança ao enfileirar. PID/token pertencem ao protocolo de serviço acima desse transporte.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-quartus" class="slide support" aria-hidden="true" aria-label="Apoio: Integração física"><h1>Integração física</h1><div class="code-grid single"><article class="code-panel"><h2>Perfil integrado</h2><div class="lang">Verilog · PreemptOS</div><p class="location">processor/Processor_home_testing/PreemptOS.v:46</p><pre><code><span class="comment">// Parâmetros reais da instância core; portas omitidas.</span>
+integrated #(
+  .SOFTWARE_OS(1), .PREEMPT_OS(1),
+  .PREEMPT_QUANTUM(PREEMPT_QUANTUM),
+  .ROM_ADDR_WIDTH(13), .RAM_ADDR_WIDTH(12),
+  .RAM_WORDS(3072),
+  .ROM_MIF(ROM_MIF), .ROM_HEX(ROM_HEX),
+  .DATA_MIF(DATA_MIF), .DATA_HEX(DATA_HEX)
+) core (/* portas no fonte */);</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> PreemptOS_EP4CE10.qsf seleciona EP4CE10E22C8, TOP_LEVEL_ENTITY PreemptOS, ROM/ram MIFs do perfil e SoftwareOS.sdc. ROM8192+RAM3072+cache512 consomem46M9K. O SDC define CLOCK_50 e CPU dividida por5000; caminhos SPI externos têm false paths. Timing interno aprovado não certifica o enlace elétrico.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-header" class="slide support" aria-hidden="true" aria-label="Apoio: Contrato da imagem"><h1>Contrato da imagem</h1><div class="code-grid "><article class="code-panel"><h2>Criador · Python no PC</h2><div class="lang">Python · operating_system.preempt.programs</div><p class="location">operating_system/preempt/programs.py:59</p><pre><code><span class="comment"># Recorte simplificado de compile_program</span>
+header = [0] * 32
+header[:7] = [
+    MAGIC, 1, code_count, entry, data_count,
+    sum(machine.text_words) &amp; 0xFFFFFFFF, index
+]
+header[8:8 + len(name)] = name.encode(&#x27;ascii&#x27;)
+<span class="comment"># MAGIC = 0x434D5032; entrada relativa a 8192</span></code></pre></article><article class="code-panel"><h2>Intérprete · C-minus na FPGA</h2><div class="lang">C-minus · processos e carregador</div><p class="location">operating_system/preempt/process.cm:17</p><pre><code><span class="comment">/* Recorte: start_image; demais limites omitidos */</span>
+status = request(11, program);
+<span class="kw">if</span> (status != 0) <span class="kw">return</span> status;
+<span class="kw">if</span> (rxdata[0] != 1129140274) <span class="kw">return</span> 0 - 8;
+<span class="kw">if</span> (rxdata[1] != 1) <span class="kw">return</span> 0 - 8;
+<span class="kw">if</span> (rxdata[2] &lt; 1) <span class="kw">return</span> 0 - 8;
+<span class="kw">if</span> (rxdata[2] &gt; 512) <span class="kw">return</span> 0 - 8;
+<span class="kw">if</span> (rxdata[6] != program) <span class="kw">return</span> 0 - 8;
+entries[pid] = rxdata[3] + 8192;
+codewords[pid] = rxdata[2];
+checksums[pid] = rxdata[5];</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Código simplificado/recortado para exposição; não é um arquivo executável completo. O Python cria o cabeçalho de 32 palavras; start_image pede OP_HEADER=11 e interpreta os mesmos campos na FPGA. Também valida entrada e dados, omitidos no recorte. O checksum é armazenado aqui e conferido ao terminar a carga em load_step. Nome ocupa posições 8..15; campos reservados permanecem zero.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-flash" class="slide support" aria-hidden="true" aria-label="Apoio: Catálogo na flash"><h1>Catálogo na flash</h1><div class="code-grid "><article class="code-panel"><h2>Resposta do Arduino</h2><div class="lang">C++ · Arduino · SoftwareOsIo::Device</div><p class="location">operating_system/io_module/preempt_os_io/preempt_os_io.ino:243</p><pre><code><span class="comment">// Recorte de execute: ramo do catálogo</span>
+<span class="kw">if</span> (op == OP_CODE || op == OP_HEADER || op == OP_DATA) {
+  uint32_t program = op == OP_HEADER ? arg
+      : arg / (op == OP_CODE ? 512 : 64);
+  uint16_t offset = op == OP_HEADER ? 0
+      : uint16_t(arg % (op == OP_CODE ? 512 : 64));
+  <span class="kw">if</span> (program &gt;= NativeCatalog::COUNT || offset % 32)
+    r.status = STATUS_EINVAL;
+  <span class="kw">else</span> <span class="kw">for</span> (uint8_t i = 0; i &lt; 32; ++i)
+    r.words[i] = NativeCatalog::read(program, op, offset + i);
+}</code></pre></article><article class="code-panel"><h2>Geração de PROGMEM</h2><div class="lang">Python · operating_system.preempt.programs</div><p class="location">operating_system/preempt/programs.py:128</p><pre><code><span class="comment"># Recorte: arrays iguais compartilham símbolo</span>
+words = program[field]
+key = (field, tuple(words))
+symbol = arrays.get(key)
+<span class="kw">if</span> symbol is not None:
+    symbols[index][field] = symbol
+    continue
+symbol = f&#x27;{field}_{index}&#x27;
+arrays[key] = symbols[index][field] = symbol
+lines.append(f&#x27;<span class="kw">const</span> uint32_t {symbol}[{len(words)}] PROGMEM = {{&#x27;)</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Código simplificado/recortado para exposição; não é um arquivo executável completo. O gerador emite arrays PROGMEM e deduplica blocos idênticos; NativeCatalog::read usa pgm_read_dword. O firmware apenas entrega blocos de 32 palavras de código, cabeçalho ou dados. Flash de programas é somente leitura e separada dos arquivos EEPROM.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-eeprom" class="slide support" aria-hidden="true" aria-label="Apoio: Publicação na EEPROM"><h1>Publicação na EEPROM</h1><div class="code-grid single"><article class="code-panel"><h2>Snapshot antes do marcador</h2><div class="lang">C++ · Arduino · SoftwareOsIo::Disk</div><p class="location">operating_system/io_module/preempt_os_io/preempt_os_io.ino:111</p><pre><code><span class="comment">// Recorte das fases finais de Disk::step</span>
+<span class="kw">case</span> VERIFY:
+  <span class="kw">for</span> (uint8_t i = 0; i &lt; 8 &amp;&amp; offset &lt; 456; ++i, ++offset) {
+    <span class="kw">if</span> (EEPROM.read(base + offset) != expected(offset)) {
+      finish(STATUS_EIO); <span class="kw">return</span>;
+    }
+  }
+  <span class="kw">if</span> (offset == 456) phase = PUBLISH;
+  break;
+<span class="kw">case</span> PUBLISH:
+  EEPROM.update(base, 0xA5);
+  phase = CONFIRM; break;</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Código simplificado/recortado para exposição; não é um arquivo executável completo. Disk mantém dois bancos de 512 bytes. start escolhe o banco alternativo; step copia snapshot, invalida o destino, escreve, verifica e só então publica 0xA5. valid/mount usam CRC16 e sequência. Trata-se de mecanismo implementado; não substitui o ensaio físico de desligamento ainda pendente na revisão atual.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-spi" class="slide support" aria-hidden="true" aria-label="Apoio: Integridade do enlace"><h1>Integridade do enlace</h1><div class="code-grid single"><article class="code-panel"><h2>Quadro, CRC e sequência</h2><div class="lang">C++ · Arduino · SoftwareOsIo::Device</div><p class="location">operating_system/io_module/preempt_os_io/preempt_os_io.ino:353</p><pre><code><span class="comment">// Recorte: validação antes da entrega</span>
+<span class="kw">if</span> (frame[0] != 0xA5 || frame[1] != 0x5A ||
+    (frame[2] &amp; 0xF8) || crc8(frame, 7) != frame[7]) {
+  <span class="kw">if</span> (badFrames != 65535) ++badFrames;
+  <span class="kw">return</span>;
+}
+<span class="kw">if</span> (txBusy &amp;&amp; <span class="kw">bool</span>(frame[2] &amp; 2) == txSequence) txBusy = false;
+<span class="kw">bool</span> sequence = <span class="kw">bool</span>(frame[2] &amp; 4);
+<span class="kw">if</span> ((frame[2] &amp; 1) &amp;&amp; sequence != lastReceived) {
+<span class="comment">  // Reconstrução little-endian de word omitida</span>
+  <span class="kw">if</span> (receive(word)) lastReceived = sequence;
+}</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Código simplificado/recortado para exposição; não é um arquivo executável completo. poll transfere oito bytes por SPI_MODE0 a 125 kHz. acceptFrame verifica sincronismo, bits reservados e CRC8 antes de confirmar sequência e entregar a palavra; o bit de sequência evita reentrega. word é reconstruída dos bytes 3..6 no trecho omitido. Não confundir CRC de quadro com checksum de imagem ou CRC16 do disco.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-terminal" class="slide support" aria-hidden="true" aria-label="Apoio: Terminal como dispositivo"><h1>Terminal como dispositivo</h1><div class="code-grid single"><article class="code-panel"><h2>Coleta, conclusão e resposta</h2><div class="lang">C++ · Arduino · SoftwareOsIo::Device</div><p class="location">operating_system/io_module/preempt_os_io/preempt_os_io.ino:416</p><pre><code><span class="comment">// Recorte do fim de linha; parsing anterior omitido</span>
+int8_t slot = text ? lineReply : freeReply();
+<span class="kw">if</span> (!text) prepare(slot, OP_INPUT,
+    inputs[inputHead].pid, inputs[inputHead].token);
+replies[slot].status = invalidLine || (!text &amp;&amp; !digits)
+    ? STATUS_EINVAL : STATUS_OK;
+replies[slot].value = negative ? uint32_t(0) - magnitude : magnitude;
+enqueue(slot);
+inputHead = (inputHead + 1) % 4;
+--inputCount;
+resetLine();
+swallowLF = c == &#x27;\r&#x27;;</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Código simplificado/recortado para exposição; não é um arquivo executável completo. terminal coleta bytes e responde ao pedido identificado por PID/token. Texto vai no buffer da resposta; inteiros vão em value. O firmware não interpreta comandos da shell: essa política está em shell.cm na FPGA. begin configura Serial a 115200; o texto de linha é limitado a 63 bytes mais NUL.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-compiler" class="slide support" aria-hidden="true" aria-label="Apoio: Compilação dos programas"><h1>Compilação dos programas</h1><div class="code-grid single"><article class="code-panel"><h2>C-minus → IR → assembly → palavras</h2><div class="lang">Python · operating_system.preempt.programs</div><p class="location">operating_system/preempt/programs.py:59</p><pre><code><span class="comment"># Recorte do pipeline; staging temporário omitido</span>
+combined = compose_user_source(original.decode(&#x27;utf-8&#x27;))
+ir = compile_source(staged, frontend=frontend, distro=distro)
+assembly = generate_assembly(ir, software_os=True, static_words=128)
+machine = FullCode(assembly.splitlines(), software_os=True,
+                   data_limit=128, text_origin=TEXT_ORIGIN)
+<span class="kw">if</span> machine.response != &#x27;-&gt; Success&#x27;:
+    raise ValueError(f&#x27;{source.name}: {machine.response}&#x27;)
+code_count = len(machine.text_words)
+data_count = len(machine.data_image) - DATA_BASE
+entry = machine.text_labels[&#x27;task0&#x27;] - TEXT_ORIGIN</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Código simplificado/recortado para exposição; não é um arquivo executável completo. compile_source está em operating_system/target/build.py e chama o frontend compiler/bin/c-c com CMINUS_SOFTWARE_OS=1. O frontend Flex/Bison/C gera IR; generate_assembly está em compiler/codegen/codegen.py e FullCode em compiler/codegen/assembler.py. São ferramentas offline do PC. O recorte omite a gravação de combined em staged e o redirecionamento de stdout.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-images" class="slide support" aria-hidden="true" aria-label="Apoio: Imagem do kernel"><h1>Imagem do kernel</h1><div class="code-grid "><article class="code-panel"><h2>Fontes combinadas e limites</h2><div class="lang">Python · operating_system.preempt.build</div><p class="location">operating_system/preempt/build.py:14</p><pre><code><span class="comment"># Recorte: ir contém kernel.cm + process.cm + shell.cm</span>
+assembly = generate_assembly(ir, software_os=True,
+                             static_words=1536, initial_sp=3071)
+machine = FullCode(assembly.splitlines(), software_os=True,
+                   data_limit=1536, compact_literals=True)
+<span class="kw">if</span> machine.response != &#x27;-&gt; Success&#x27;:
+    raise ValueError(machine.response)
+<span class="kw">if</span> len(machine.text_words) &gt; 8192 or len(machine.data_image) &gt; 1536:
+    raise ValueError(&#x27;kernel excede ROM ou dados estáticos&#x27;)
+<span class="comment"># Após montar manifest com mensagens e padding:</span>
+old.write_images(manifest, output_dir, assembly)</code></pre></article><article class="code-panel"><h2>Produtos para o hardware</h2><div class="lang">Python · operating_system.target.build</div><p class="location">operating_system/target/build.py:132</p><pre><code><span class="comment"># Recorte de write_images</span>
+output_dir = Path(output_dir)
+output_dir.mkdir(parents=True, exist_ok=True)
+<span class="kw">for</span> name, words in ((&quot;rom&quot;, manifest[&quot;words&quot;]),
+                    (&quot;ram&quot;, manifest[&quot;data&quot;])):
+    (output_dir / f&quot;{name}.hex&quot;).write_text(
+        &quot;&quot;.join(f&quot;{word:08x}\n&quot; <span class="kw">for</span> word in words), encoding=&quot;ascii&quot;)
+    (output_dir / f&quot;{name}.mif&quot;).write_text(_mif(words), encoding=&quot;ascii&quot;)</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Código simplificado/recortado para exposição; não é um arquivo executável completo. build_image combina fontes C-minus e inicializa mensagens nos dados. write_images produz HEX/MIF, manifest.json e image.asm. Quartus usa as imagens para compor a configuração FPGA. A mensagem de erro do recorte foi encurtada; a origem inclui contagens. Essa preparação não é uma BIOS carregando o kernel do disco em runtime.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-programs" class="slide support" aria-hidden="true" aria-label="Apoio: Entradas no C-minus"><h1>Entradas no C-minus</h1><div class="code-grid "><article class="code-panel"><h2>Syscalls dos usuários</h2><div class="lang">C-minus · WRAPPERS / compose_user_source</div><p class="location">operating_system/preempt/programs.py:36</p><pre><code><span class="comment">/* C-minus inserido por compose_user_source */</span>
+<span class="kw">int</span> input(<span class="kw">void</span>) { <span class="kw">return</span> hw_trap(1, 0); }
+<span class="kw">void</span> output(<span class="kw">int</span> value) { hw_trap(2, value); <span class="kw">return</span>; }
+<span class="kw">int</span> fork(<span class="kw">void</span>) { <span class="kw">return</span> hw_trap(4, 0); }
+<span class="kw">void</span> yield(<span class="kw">void</span>) { hw_trap(5, 0); <span class="kw">return</span>; }
+<span class="comment">/* main do usuário vira user_main; task0 chama user_main</span>
+   e termina com hw_trap(3, 0). */</code></pre></article><article class="code-panel"><h2>Versão automática · soma</h2><div class="lang">C-minus · programa asoma</div><p class="location">operating_system/preempt/programs_auto/asoma.cm:3</p><pre><code><span class="comment">/* Recorte: declarações locais omitidas */</span>
+n = 10;
+i = 1;
+sum = 0;
+<span class="kw">while</span> (i &lt;= n) {
+    sum = sum + i;
+    i = i + 1;
+}
+output(sum);
+<span class="kw">return</span>;</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Código simplificado/recortado para exposição; não é um arquivo executável completo. As versões automáticas usam atribuições reais em suas fontes C-minus. O Arduino não injeta respostas. compose_user_source renomeia main por tokens e insere wrappers de trap e encerramento; o catálogo contém dez originais e dez automáticos, com no máximo dez usuários ativos simultaneamente.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-validation" class="slide support" aria-hidden="true" aria-label="Apoio: Oráculo dos resultados"><h1>Oráculo dos resultados</h1><div class="code-grid single"><article class="code-panel"><h2>Término e valores canônicos</h2><div class="lang">Python · tools.run_preempt_kernel</div><p class="location">tools/run_preempt_kernel.py:23</p><pre><code><span class="comment"># Recorte de verify_results; mensagens encurtadas</span>
+<span class="kw">if</span> values(cpu, manifest, &#x27;state&#x27;, 11)[1:] != [4] * 10:
+    raise AssertionError(&#x27;dez usuários devem terminar&#x27;)
+<span class="kw">if</span> values(cpu, manifest, &#x27;exitcode&#x27;, 11)[1:] != [0] * 10:
+    raise AssertionError(&#x27;todos devem retornar zero&#x27;)
+expected = {pid: list(SELECTED_TEN_PRESET_VECTORS[index][2])
+            <span class="kw">for</span> pid, index in enumerate(BATCH_ORDER, 1)}
+actual = {pid: [v <span class="kw">for</span> owner, v in peripheral.outputs <span class="kw">if</span> owner == pid]
+          <span class="kw">for</span> pid in range(1, 11)}
+<span class="kw">if</span> actual != expected:
+    raise AssertionError(&#x27;saídas canônicas divergentes&#x27;)</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Código simplificado/recortado para exposição; não é um arquivo executável completo. O runner compara modelo/RTL e também exige valores canônicos independentes, estado terminal e exit zero. BATCH_ORDER coloca carga primeiro. Resultado numérico não é sinônimo de exit. Este slide explica a verificação implementada; não afirma execução nova de testes nem prova física da atualização automática.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-frontend" class="slide support" aria-hidden="true" aria-label="Apoio: Frontend em C"><h1>Frontend em C</h1><div class="code-grid single"><article class="code-panel"><h2>Flex · Bison · AST · semântica</h2><div class="lang">C-minus · driver do compilador</div><p class="location">compiler/main.c:34</p><pre><code><span class="comment">/* Fluxo condensado de main: verificações resumidas */</span>
+resetAnalysisState();
+syntax_tree = NULL;
+initScopeStack();
+initSymbolTable(&amp;symtab);
+declareBuiltins(&amp;symtab);
+<span class="kw">int</span> parseResult = yyparse(); /* Bison chama Flex */
+<span class="comment">/* Erros léxicos/sintáticos impedem análise seguinte */</span>
+<span class="kw">if</span> (syntax_tree) {
+    writeAstFile(syntax_tree);
+    SemanticReport report =
+        semanticAnalyze(syntax_tree, &amp;symtab);
+}</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Código simplificado/recortado para exposição. Flex está em compiler/parser/lexer.l; Bison em compiler/parser/parser.y; AST em compiler/src/syntax_tree.c; semanticAnalyze em compiler/src/semantic.c verifica tipos/escopos e condiciona geração de IR. O recorte não representa os ramos de erro completos de main.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-backend" class="slide support" aria-hidden="true" aria-label="Apoio: Backend em Python"><h1>Backend em Python</h1><div class="code-grid single"><article class="code-panel"><h2>Montagem do assembly</h2><div class="lang">Python · gerador de assembly</div><p class="location">compiler/codegen/codegen.py:872</p><pre><code><span class="comment"># Recorte final de generate_assembly</span>
+final_code.append(&quot;.data&quot;)
+final_code.append(f&quot;stack_space: .space {STACK_WORDS}&quot;)
+directives = data_manager.generate_data_directives(
+    symbol_table, global_initial_values)
+final_code.extend(directives)
+<span class="kw">return</span> &quot;\n&quot;.join(final_code)</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Código simplificado/recortado para exposição. generate_assembly recebe IR textual, coleta funções/globais e gera instruções, prólogos, epílogos e diretivas de dados. O fragmento mostra a seção final; DataMemoryManager, FunctionContext e as passagens anteriores fazem o restante. Esse Python roda no PC, não como kernel.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><section id="apoio-assembler" class="slide support" aria-hidden="true" aria-label="Apoio: Codificação em Python"><h1>Codificação em Python</h1><div class="code-grid single"><article class="code-panel"><h2>Rótulos · layout · palavras</h2><div class="lang">Python · assembler.FullCode</div><p class="location">compiler/codegen/assembler.py:93</p><pre><code><span class="comment"># Recorte de FullCode.__init__</span>
+try:
+    self._parse_source()
+    self._build_data_labels()
+    self._stabilize_text_layout()
+    self._assign_literal_addresses()
+    self._encode()
+except Exception as error:
+    self.response = f&quot;Error: {error}&quot;</code></pre></article></div><p class="support-summary"><strong>Recorte simplificado.</strong> Código simplificado/recortado para exposição. FullCode organiza texto/dados, estabiliza tamanhos e endereços, posiciona literais e codifica instruções. text_words e data_image alimentam os builders; text_origin permite endereçar usuários a partir de 8192. Erros deixam response diferente de Success.</p><footer class="support-footer"><a href="#voltar" data-back>← Voltar à apresentação · B</a><a href="#apoio-indice" data-index>Índice técnico · A</a><span>24 / 24 · Apoio técnico</span></footer></section><div id="progress"></div></main><div id="help">H controles · A índice técnico · B voltar · T cronômetro · Enter tela cheia · L laser · F foco · R reiniciar</div><nav id="hud" aria-label="Controles de apresentação"><button id="prev" aria-label="Slide anterior">←</button><span id="count"></span><button id="next" aria-label="Próximo slide">→</button><button id="back">Voltar</button><button id="technical">Apoio</button><span id="clock">00:00 / 20:00</span><button id="timer">Iniciar</button><button id="full">Tela cheia</button></nav><div id="pointer"></div><div id="spot"></div><script>
+    const slides=[...document.querySelectorAll('.slide')], $=s=>document.querySelector(s);
+    const terms={header:'header',flash:'flash',EEPROM:'eeprom',MicroFS:'microfs',SPI:'spi',checksum:'checksum',
+      load_step:'loader',start_image:'loader',hw_install:'cache',processctx:'context',kernelctx:'context',
+      fork_user:'fork',queue_io:'io',sh_parse:'shell',sh_run:'batch',sh_send:'send',commit:'microfs',
+      file_open:'fileio',file_io:'fileio',file_change:'filechange',PREEMPT_QUANTUM:'timer'};
+    const matcher=new RegExp('\b('+Object.keys(terms).join('|')+')\b','gi');
+    const keys=Object.fromEntries(Object.entries(terms).map(([k,v])=>[k.toLowerCase(),v]));
+    const walker=document.createTreeWalker($('#stage'),NodeFilter.SHOW_TEXT),textNodes=[];
+    while(walker.nextNode())if(!walker.currentNode.parentElement.closest('a,.location,.lang,.slide-number'))textNodes.push(walker.currentNode);
+    for(const node of textNodes){const text=node.textContent;matcher.lastIndex=0;if(!matcher.test(text))continue;matcher.lastIndex=0;
+      const fragment=document.createDocumentFragment();let last=0;for(const match of text.matchAll(matcher)){
+        fragment.append(document.createTextNode(text.slice(last,match.index)));const a=document.createElement('a');
+        a.className='topic-link';a.dataset.topic=keys[match[0].toLowerCase()];a.href='#apoio-'+a.dataset.topic;a.textContent=match[0];fragment.append(a);last=match.index+match[0].length;
+      }fragment.append(document.createTextNode(text.slice(last)));node.replaceWith(fragment);}
+    let index=0,origin=0,trail=[],start=null,elapsed=0,playing=false,laser=false,spot=false,hideTimer;
+    const fmt=s=>`${Math.floor(s/60).toString().padStart(2,'0')}:${Math.floor(s%60).toString().padStart(2,'0')}`;
+    function resize(){document.documentElement.style.setProperty('--scale',Math.min(innerWidth/1600,innerHeight/900))}addEventListener('resize',resize);resize();
+    function render(){slides.forEach((s,i)=>{s.classList.toggle('active',i===index);s.setAttribute('aria-hidden',i!==index);s.inert=i!==index});
+      $('#progress').style.width=(Math.min(index+1,24)/24*100)+'%';$('#count').textContent=index<24?`${index+1} / 24`:'24 / 24 · Apoio';
+      $('#prev').disabled=index===0;$('#next').disabled=index===slides.length-1;$('#back').style.display=index>=24?'block':'none';
+      history.replaceState(null,'',index<24?'#'+(index+1):'#'+slides[index].id);}
+    function go(n){index=Math.max(0,Math.min(slides.length-1,n));if(index<24){origin=index;trail=[]}render()}
+    function topic(id){if(index<24){origin=index;trail=[]}else trail.push(index);const n=slides.findIndex(s=>s.id==='apoio-'+id);if(n>=24){index=n;render()}}
+    function back(){index=trail.length?trail.pop():origin;render()}
+    function hud(){document.body.classList.add('controls');clearTimeout(hideTimer);hideTimer=setTimeout(()=>document.body.classList.remove('controls'),3500)}
+    function toggleClock(){if(playing){elapsed+=(performance.now()-start)/1000;playing=false}else{start=performance.now();playing=true}$('#timer').textContent=playing?'Pausar':'Iniciar'}
+    function reset(){elapsed=0;playing=false;start=null;$('#timer').textContent='Iniciar';go(0)}
+    async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){hud()}}
+    $('#prev').onclick=()=>go(index-1);$('#next').onclick=()=>go(index+1);$('#timer').onclick=toggleClock;$('#full').onclick=full;$('#back').onclick=back;$('#technical').onclick=()=>topic('indice');
+    document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.topic){e.preventDefault();topic(a.dataset.topic)}else if(a.hasAttribute('data-back')){e.preventDefault();index=origin;trail=[];render()}else if(a.hasAttribute('data-index')){e.preventDefault();topic('indice')}});
+    addEventListener('keydown',e=>{if(e.target.closest('button,a')&&[' ','Enter'].includes(e.key))return;if(['ArrowRight','ArrowLeft','PageDown','PageUp',' ','Home','End'].includes(e.key))e.preventDefault();switch(e.key.toLowerCase()){
+    case 'arrowright':case 'pagedown':case ' ':go(index+1);break;case 'arrowleft':case 'pageup':go(index-1);break;case 'home':go(0);break;case 'end':go(23);break;
+    case 'a':topic('indice');break;case 'b':if(index>=24)back();break;case 'h':document.body.classList.toggle('controls');break;
+    case 'l':laser=!laser;$('#pointer').style.display=laser?'block':'none';break;case 'f':spot=!spot;$('#spot').style.display=spot?'block':'none';break;
+    case 'enter':full();break;case 't':toggleClock();break;case 'r':reset();break;case 'escape':if(index>=24)back();spot=false;laser=false;$('#spot').style.display='none';$('#pointer').style.display='none';break}});
+    addEventListener('pointermove',e=>{$('#pointer').style.left=(e.clientX-7)+'px';$('#pointer').style.top=(e.clientY-7)+'px';$('#spot').style.setProperty('--x',e.clientX+'px');$('#spot').style.setProperty('--y',e.clientY+'px');if(e.clientY>innerHeight-90)hud()});
+    let touchX;addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>60)go(index+(dx<0?1:-1))},{passive:true});
+    setInterval(()=>{$('#clock').textContent=fmt(elapsed+(playing?(performance.now()-start)/1000:0))+' / 20:00'},250);
+    const hash=location.hash.slice(1),initial=Number(hash);if(initial>=1&&initial<=24)index=initial-1;else{const n=slides.findIndex(s=>s.id===hash);if(n>=24)index=n}render();hud();
+    </script></body></html>

@@ -13,9 +13,9 @@ tarefa realmente precisar deles.
 - `compiler/`: compilador, testes, entradas e artefatos da pipeline.
 - `processor/`: projeto de hardware e encaminhamento de comandos do compilador.
 - `tools/`: automações compartilhadas, geração de MIF, regressões e simulador.
-- `reports/sistema-operacional/`: relatório final e planejamentos do microOS;
-  materiais anteriores ficam em `reports/compilador-cminus-2025/` e
-  `reports/processador-arm-2024-2/`.
+- `reports/`: relatórios por disciplina e ordem: `01-arquitetura-e-organizacao-de-computadores/`, `02-compiladores/` e `03-sistemas-operacionais/`.
+- `versoes/`: marcos anteriores numerados e índice do perfil atual; preserve fontes compartilhadas nos caminhos usados pelos builds.
+- `projeto_final/`: snapshot autocontido da entrega; fontes canônicas permanecem em compiler/operating_system/processor.
 - `.agents/skills/`: procedimentos locais descobertos sob demanda.
 - `.agents/tasks/`: contexto de tarefas que precisam sobreviver a outros chats.
 
