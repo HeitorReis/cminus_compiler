@@ -6,5 +6,6 @@
 - 04-limpeza-definitiva/: operações e verificações da limpeza atual.
 
 - 05-entrega-sem-testes/: redução do pacote para construção, programação e demonstração, sem infraestrutura de testes.
+- [06-apresentacao/entrega/](06-apresentacao/entrega/): apresentação e apoio em HTML; PDF somente dos 24 slides principais.
 
 A entrega para construir e demonstrar fica em projeto_final/README.md, na raiz do repositório. A sequência dos marcos técnicos está em versoes/README.md. Arquivos de desenvolvimento e relatórios não participam da execução nas placas.

@@ -7,12 +7,12 @@ set_global_assignment -name NUM_PARALLEL_PROCESSORS 4
 set_global_assignment -name OPTIMIZATION_TECHNIQUE SPEED
 set_global_assignment -name FITTER_EFFORT "STANDARD FIT"
 set_global_assignment -name AUTO_RESOURCE_SHARING OFF
-set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to "*|sck_sync[0]"
-set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to "*|mosi_sync[0]"
-set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to "*|cs_sync[0]"
-set_instance_assignment -name SYNCHRONIZER_TOGGLE_RATE 250000 -to "*|sck_sync[0]"
-set_instance_assignment -name SYNCHRONIZER_TOGGLE_RATE 125000 -to "*|mosi_sync[0]"
-set_instance_assignment -name SYNCHRONIZER_TOGGLE_RATE 2000 -to "*|cs_sync[0]"
+set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to *|sck_sync[0]
+set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to *|mosi_sync[0]
+set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to *|cs_sync[0]
+set_instance_assignment -name SYNCHRONIZER_TOGGLE_RATE 250000 -to *|sck_sync[0]
+set_instance_assignment -name SYNCHRONIZER_TOGGLE_RATE 125000 -to *|mosi_sync[0]
+set_instance_assignment -name SYNCHRONIZER_TOGGLE_RATE 2000 -to *|cs_sync[0]
 set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
 # Internal clock timing only; external SPI paths still require bench qualification.
 set_global_assignment -name SDC_FILE SoftwareOS.sdc
@@ -60,8 +60,8 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SPI_CS_N
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SPI_MOSI
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SPI_SCK
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SPI_MISO
-set_parameter -name ROM_MIF "../../operating_system/preempt/build/rom.mif"
-set_parameter -name DATA_MIF "../../operating_system/preempt/build/ram.mif"
+set_parameter -name ROM_MIF ../../operating_system/preempt/build/rom.mif
+set_parameter -name DATA_MIF ../../operating_system/preempt/build/ram.mif
 
 set_global_assignment -name LAST_QUARTUS_VERSION "20.1.1 Lite Edition"
 set_global_assignment -name ENABLE_OCT_DONE OFF
