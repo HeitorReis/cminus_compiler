@@ -2,7 +2,8 @@
 // policy. All state uses clock (50 MHz); reset is synchronous and active high.
 // SPI: mode 0, MSB first, 125 kHz. Keep CS setup/hold and each SCK half-period
 // at least four clock cycles. Byte order: A5 5A flags word[7:0] ... word[31:24]
-// CRC8 (poly 07, init 00, no reflection). Flags: {5'b0, own_seq, rx_ack, valid}.
+// Reserved options for future additions
+// Flags: {5'b0, own_seq, rx_ack, valid}.
 // RX ACK advances on FIFO enqueue, including consume/refill on the same cycle.
 module software_os_spi(
     input clock, input reset,
@@ -22,29 +23,14 @@ module software_os_spi(
     reg [6:0] bit_count;
     reg frame_pending;
 
-    function [7:0] crc8;
-        input [55:0] body;
-        reg [7:0] value;
-        integer i;
-        begin
-            value = 0;
-            for (i = 55; i >= 0; i = i - 1) begin
-                if (value[7] ^ body[i]) value = (value << 1) ^ 8'h07;
-                else value = value << 1;
-            end
-            crc8 = value;
-        end
-    endfunction
-
     wire [31:0] outgoing_word = tx_pending ? tx_word : 32'd0;
     wire [55:0] outgoing_body = {8'ha5, 8'h5a,
         5'b0, own_seq, last_rx_seq, tx_pending,
         outgoing_word[7:0], outgoing_word[15:8],
         outgoing_word[23:16], outgoing_word[31:24]};
-    wire [63:0] prepared_frame = {outgoing_body, crc8(outgoing_body)};
+    wire [63:0] prepared_frame = {outgoing_body, 8'h00};
     wire frame_good = bit_count == 7'd64 && rx_shift[63:48] == 16'ha55a &&
-        rx_shift[47:43] == 0 &&
-        crc8(rx_shift[63:8]) == rx_shift[7:0];
+        rx_shift[47:43] == 0;
 
     assign tx_ready = !reset && !tx_pending;
     // The top-level wrapper owns the tri-state driver. Electrical release must

@@ -10,33 +10,14 @@ enum : uint8_t { OP_INPUT = 1, OP_OUTPUT = 2, OP_READBLOCK = 3, OP_WRITEBLOCK = 
                  OP_CODE = 10, OP_HEADER = 11, OP_DATA = 12 };
 enum : int32_t { STATUS_OK = 0, STATUS_EIO = -5, STATUS_EBUSY = -16, STATUS_EINVAL = -22 };
 const uint8_t CS_PIN = 10;
-// Disable local terminal echo, or set this false when the terminal echoes input itself.
-const bool ECHO_TEXT = true;
 const uint16_t PAYLOAD_SIZE = 448;
-
-uint8_t crc8(const uint8_t *bytes, uint8_t size) {
-  uint8_t crc = 0;
-  while (size--) {
-    crc ^= *bytes++;
-    for (uint8_t i = 0; i < 8; ++i)
-      crc = (crc & 0x80) ? uint8_t((crc << 1) ^ 0x07) : uint8_t(crc << 1);
-  }
-  return crc;
-}
-
-uint16_t crc16Byte(uint16_t crc, uint8_t value) {
-  crc ^= uint16_t(value) << 8;
-  for (uint8_t i = 0; i < 8; ++i)
-    crc = (crc & 0x8000) ? uint16_t((crc << 1) ^ 0x1021) : uint16_t(crc << 1);
-  return crc;
-}
 
 struct Disk {
   enum Phase : uint8_t { IDLE, SNAPSHOT, INVALIDATE, CHECK_INVALID, BODY, VERIFY, PUBLISH, CONFIRM };
   uint8_t image[PAYLOAD_SIZE];
   int8_t active = -1;
   uint8_t target = 0;
-  uint16_t sequence = 0, nextSequence = 0, checksum = 0, offset = 0;
+  uint16_t sequence = 0, nextSequence = 0, offset = 0;
   Phase phase = IDLE;
   bool completed = false, formatting = false;
   uint8_t modifiedBlock = 0;
@@ -48,12 +29,9 @@ struct Disk {
 
   bool valid(uint8_t bank) const {
     uint16_t base = uint16_t(bank) * 512;
-    if (EEPROM.read(base) != 0xA5 || EEPROM.read(base + 1) != 'C' ||
-        EEPROM.read(base + 2) != 'B' || EEPROM.read(base + 3) != 1) return false;
-    uint16_t crc = 0xFFFF;
-    for (uint16_t i = 1; i < 456; ++i)
-      if (i != 6 && i != 7) crc = crc16Byte(crc, EEPROM.read(base + i));
-    return crc == read16(base + 6);
+    // Reserved options for future additions
+    return EEPROM.read(base) == 0xA5 && EEPROM.read(base + 1) == 'C' &&
+           EEPROM.read(base + 2) == 'B' && EEPROM.read(base + 3) == 1;
   }
 
   void mount() {
@@ -65,7 +43,7 @@ struct Disk {
       uint16_t delta = uint16_t(read16(516) - read16(4));
       if (delta == 0x8000) return;
       if (delta == 0) {
-        for (uint16_t i = 6; i < 456; ++i)
+        for (uint16_t i = 8; i < 456; ++i)
           if (EEPROM.read(i) != EEPROM.read(512 + i)) return;
       }
       active = (delta != 0 && delta < 0x8000) ? 1 : 0;
@@ -83,8 +61,7 @@ struct Disk {
       case 3: return 1;
       case 4: return uint8_t(nextSequence);
       case 5: return uint8_t(nextSequence >> 8);
-      case 6: return uint8_t(checksum);
-      case 7: return uint8_t(checksum >> 8);
+      case 6: case 7: return 0; // Reserved options for future additions
       default: return image[index - 8];
     }
   }
@@ -95,8 +72,6 @@ struct Disk {
     formatting = format;
     modifiedBlock = block;
     if (!format) memcpy(image + uint16_t(block) * 64, data, 64);
-    checksum = 0xFFFF;
-    for (uint8_t i = 1; i < 6; ++i) checksum = crc16Byte(checksum, expected(i));
     offset = 0;
     completed = false;
     phase = SNAPSHOT;
@@ -117,7 +92,6 @@ struct Disk {
           if (formatting) image[offset] = 0;
           else if (offset / 64 != modifiedBlock)
             image[offset] = EEPROM.read(uint16_t(active) * 512 + 8 + offset);
-          checksum = crc16Byte(checksum, image[offset]);
         }
         if (offset == PAYLOAD_SIZE) phase = INVALIDATE;
         break;
@@ -168,8 +142,6 @@ struct Reply {
 
 struct PendingInput { uint8_t op, pid, token; bool prompted; };
 
-enum LinkState : uint8_t { LINK_STARTING, LINK_OK, LINK_BAD, LINK_NO_VALID };
-
 struct Device {
   Disk disk;
   Reply replies[4];
@@ -184,10 +156,8 @@ struct Device {
   bool needArgument = false, badByte = false;
   bool txBusy = false, txSequence = false, lastReceived = false;
   uint32_t txWord = 0, lastPoll = 0;
-  uint32_t lastStatus = 0;
-  uint16_t goodFrames = 0, badFrames = 0;
-  uint8_t lastRx0 = 0, lastRx1 = 0;
-  LinkState reportedLink = LINK_STARTING;
+  uint32_t lastValidFrame = 0;
+  bool handshakeReceived = false, handshakeReported = false, linkWarning = false;
   uint32_t magnitude = 0;
   bool negative = false, signSeen = false, digits = false, trailing = false;
   bool invalidLine = false, discardLine = false, swallowLF = false;
@@ -347,19 +317,17 @@ struct Device {
     frame[0] = 0xA5; frame[1] = 0x5A;
     frame[2] = (txBusy ? 1 : 0) | (lastReceived ? 2 : 0) | (txSequence ? 4 : 0);
     for (uint8_t i = 0; i < 4; ++i) frame[3 + i] = uint8_t(txWord >> (8 * i));
-    frame[7] = crc8(frame, 7);
+    frame[7] = 0; // Reserved options for future additions
   }
 
   void acceptFrame(const uint8_t *frame) {
-    lastRx0 = frame[0];
-    lastRx1 = frame[1];
-    if (frame[0] != 0xA5 || frame[1] != 0x5A || (frame[2] & 0xF8) ||
-        crc8(frame, 7) != frame[7]) {
-      if (badFrames != 65535) ++badFrames;
-      return;
+    // Reserved options for future additions
+    if (frame[0] != 0xA5 || frame[1] != 0x5A || (frame[2] & 0xF8)) return;
+    lastValidFrame = micros();
+    if (txBusy && bool(frame[2] & 2) == txSequence) {
+      txBusy = false;
+      handshakeReceived = true;
     }
-    if (goodFrames != 65535) ++goodFrames;
-    if (txBusy && bool(frame[2] & 2) == txSequence) txBusy = false;
     bool sequence = bool(frame[2] & 4);
     if ((frame[2] & 1) && sequence != lastReceived) {
       uint32_t word = 0;
@@ -391,26 +359,19 @@ struct Device {
   }
 
   void status() {
-    uint32_t now = micros();
-    if (uint32_t(now - lastStatus) < 2000000UL) return;
-    if (goodFrames || badFrames) {
-      LinkState current = badFrames ? (goodFrames ? LINK_BAD : LINK_NO_VALID) : LINK_OK;
-      bool report = current != reportedLink &&
-                    (current != LINK_OK || reportedLink == LINK_BAD || reportedLink == LINK_NO_VALID);
-      if (report && Serial.availableForWrite() < 48) return;
-      if (report) {
-        if (current == LINK_OK) Serial.println(F("INFO SPI_RECOVERED"));
-        else {
-          Serial.print(current == LINK_NO_VALID ? F("WARN SPI_NO_VALID bad=") : F("WARN SPI_BAD bad="));
-          Serial.print(int32_t(badFrames));
-          Serial.print(F(" rx=")); Serial.print(lastRx0);
-          Serial.print(F(",")); Serial.println(lastRx1);
-        }
+    if (Serial.availableForWrite() < 24) return;
+    if (uint32_t(micros() - lastValidFrame) >= 2000000UL) {
+      if (!linkWarning) {
+        Serial.println(F("WARN SPI_NO_VALID"));
+        linkWarning = true;
       }
-      reportedLink = current;
+    } else if (linkWarning) {
+      Serial.println(F("INFO SPI_RECOVERED"));
+      linkWarning = false;
+    } else if (handshakeReceived && !handshakeReported) {
+      Serial.println(F("INFO SPI_HANDSHAKE"));
+      handshakeReported = true;
     }
-    goodFrames = badFrames = 0;
-    lastStatus = now;
   }
 
   void terminal() {
@@ -428,7 +389,7 @@ struct Device {
                                 inputs[inputHead].op == OP_READLINE_PROMPT);
       bool echoByte = text && !end && !invalidLine && lineLength < 63 &&
                       (c == '\t' || (uint8_t(c) >= 32 && uint8_t(c) <= 126));
-      if (ECHO_TEXT && text && !discardLine &&
+      if (text && !discardLine &&
           Serial.availableForWrite() < (end ? 2 : (echoByte ? 1 : 0))) return;
       if (inputCount && !discardLine) {
         if (text && lineReply < 0) {
@@ -446,7 +407,7 @@ struct Device {
         continue;
       }
       if (end) {
-        if (ECHO_TEXT && text) {
+        if (text) {
           const uint8_t newline[2] = {'\r', '\n'};
           Serial.write(newline, 2);
         }
@@ -464,10 +425,8 @@ struct Device {
           invalidLine = true;
         else if (!invalidLine) {
           replies[lineReply].data[lineLength++] = uint8_t(c);
-          if (ECHO_TEXT) {
-            uint8_t byte = uint8_t(c);
-            Serial.write(&byte, 1);
-          }
+          uint8_t byte = uint8_t(c);
+          Serial.write(&byte, 1);
         }
       } else if (c == ' ' || c == '\t') {
         if (digits || signSeen) trailing = true;
@@ -492,7 +451,7 @@ struct Device {
     SPI.begin();
     disk.mount();
     lastPoll = micros();
-    lastStatus = lastPoll;
+    lastValidFrame = lastPoll;
   }
 
   void step() {

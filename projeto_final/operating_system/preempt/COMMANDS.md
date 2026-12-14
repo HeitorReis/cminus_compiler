@@ -342,10 +342,14 @@ de sequência do frame SPI; são camadas diferentes do protocolo.
 |-95|Operação não suportada|cd para diretório inexistente no modelo ou versão de console incompatível|
 
 Números negativos produzidos por OUTPUT também podem ser dados do programa;
-interpretar a operação antes de considerá-los erro. WARN SPI_BAD e
-WARN SPI_NO_VALID são diagnósticos do enlace do Arduino, não comandos nem
-códigos de término da CPU. INFO SPI_RECOVERED indica recuperação da janela
-de monitoramento. OUTPUT pode entrar entre chunks do texto da shell,
+interpretar a operação antes de considerá-los erro. O Arduino emite
+`BOOT preempt_os_io 115200` ao iniciar e `INFO SPI_HANDSHAKE` uma vez,
+quando a FPGA confirma o recebimento de uma palavra enviada pelo Arduino.
+`WARN SPI_NO_VALID` avisa após dois segundos sem frame com cabeçalho/flags
+válidos; `INFO SPI_RECOVERED` indica a volta de um frame válido após o aviso.
+Esses diagnósticos não são comandos nem códigos de término da CPU. Não há
+contadores de diagnóstico nem verificação de CRC nesta versão.
+OUTPUT pode entrar entre chunks do texto da shell,
 quebrando uma palavra; esse problema de apresentação ainda está documentado.
 
 ## 7. Formas que não existem

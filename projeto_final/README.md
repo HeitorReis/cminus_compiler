@@ -20,7 +20,22 @@ Placa OMDAZZ com chip EP4CE10E22C8N (projeto EP4CE10E22C8), top PreemptOS. Abrir
 
 Arduino D10→FPGA P1/11 (CS), D11→P1/7 (MOSI), D13→P1/2 (SCK), D12←P1/3 (MISO), GND comum. Números correspondem à serigrafia, não à contagem de furos. Entradas FPGA são3,3V: manter os conversores/divisores da montagem validada; não aplicar5V direto. O retorno MISO direto experimental não está qualificado eletricamente. Veja HARDWARE.md para alimentação e montagem. QSF é a fonte completa para displays/pinagem.
 
-Para reproduzir os bytes existentes: na IDE Arduino abrir operating_system/io_module/preempt_os_io/preempt_os_io.ino com seu catalog.h; para o par congelado, copiar primeiro programacao_original/catalog.h sobre o catalog.h do sketch, escolher Uno e porta real, carregar explicitamente. No Quartus Programmer escolher USB-Blaster/JTAG e programacao_original/PreemptOS_EP4CE10.sof, Program/Configure e Start. Para fontes reconstruídas, usar SOF gerado em processor/Processor_home_testing/preempt_os_ep4ce10_output/. Nunca misturar firmware cooperativo com este SOF. Nenhum build deste pacote programa dispositivos. Upload normal não formata EEPROM.
+Na IDE Arduino abrir operating_system/io_module/preempt_os_io/preempt_os_io.ino com seu catalog.h, escolher Uno e porta real e carregar explicitamente. No Quartus Programmer escolher USB-Blaster/JTAG e o novo SOF gerado em processor/Processor_home_testing/preempt_os_ep4ce10_output/, Program/Configure e Start. O sketch simplificado exige reconstruir o SOF: programacao_original/PreemptOS_EP4CE10.sof ainda exige CRC e não é compatível com ele, mesmo trocando catalog.h. Os arquivos congelados em programacao_original/ permanecem preservados; sua reprodução requer o firmware anterior com CRC e o catálogo correspondente. Nunca misturar firmware cooperativo com este SOF. Nenhum build deste pacote programa dispositivos. Upload normal não formata EEPROM.
+
+## Arduino simplificado
+
+O sketch não calcula nem verifica CRC. O oitavo byte das mensagens SPI e os bytes6..7 de cada banco EEPROM ficam reservados, escritos como zero e ignorados nas verificações de integridade. O frame continua com8bytes e o cabeçalho EEPROM com8bytes; os dados mantêm suas posições. A FPGA deste pacote usa a mesma convenção. Volumes anteriores continuam legíveis, mas novas gravações não têm CRC válido para o firmware antigo. Sem CRC, alterações acidentais nos dados podem passar despercebidas.
+
+Foram retirados os contadores de diagnóstico e a opção de desligar o eco. O eco de texto fica sempre ativo; desative o eco local do terminal. INPUT/OUTPUT com PID/token, prompts da shell, serviços de E/S, filas, confirmação de recebimento, limites de entrada e gravação em dois bancos EEPROM continuam funcionando. A conferência da gravação EEPROM também permanece.
+
+O diagnóstico serial é simples, sem estatísticas:
+
+- `BOOT preempt_os_io 115200`: o Arduino iniciou; sozinho não comprova comunicação com a FPGA.
+- `INFO SPI_HANDSHAKE`: a FPGA confirmou pelo bit ACK o recebimento de uma palavra enviada pelo Arduino. Aparece uma vez por inicialização, depois da primeira confirmação.
+- `WARN SPI_NO_VALID`: passaram dois segundos sem receber um frame com cabeçalho e flags válidos. O aviso não se repete enquanto a falha persiste.
+- `INFO SPI_RECOVERED`: voltou a chegar um frame válido após um aviso. Indica recuperação da recepção; a confirmação de envio é indicada pelo HANDSHAKE.
+
+Essas mensagens aguardam espaço na saída serial. As verificações de cabeçalho, flags e confirmação de recebimento permanecem; o campo reservado continua sem CRC.
 
 ## Início e demonstração
 
