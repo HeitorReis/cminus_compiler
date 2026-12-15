@@ -1,4 +1,4 @@
-/* One image, shared absolute RAM. Only hw_* are compiler intrinsics. */
+/* Kernel e shell compartilham a RAM; funções hw_* acessam os recursos da CPU por instruções especiais. */
 int kernelctx[35];
 int ctx0[35];
 int ctx1[35];
@@ -8,69 +8,67 @@ int image[11];
 int entries[11];
 int codewords[11];
 int checksums[11];
-int syscall[11];
+int syscall[11]; /* 0 sem chamada pendente, 1 aguardando entrada, 2 aguardando saída. */
 int exitcode[11];
-int cached[1];
-int loading[1];
+int cached[1]; /* Identificador da imagem na cache de instruções da FPGA; -1 indica código ainda não liberado para execução. */
+int loading[1]; /* 0 indica ausência de carga; um PID positivo identifica o processo cujo código está sendo carregado. */
 int loadpos[1];
 int loadsum[1];
 int command_id[1];
-int state[12];
-int pending[12];
+int state[12]; /* 0 livre, 1 pronto, 2 executando, 3 bloqueado, 4 terminado, 5 aguardando liberação do lote. */
+int pending[12]; /* 0 indica ausência de requisição; outro valor identifica a operação pendente. */
 int token[12];
 int result[12];
 int value[12];
-int handle[12];
-/* One-word arrays make shared state stores explicit at control-flow joins. */
-int current[1];
+int handle[12]; /* -1 indica que o processo não possui arquivo aberto. */
+int current[1]; /* PID em execução; 0 identifica a shell. */
 int last[1];
-int broken[1];
-int rxphase[1];
+int broken[1]; /* 1 indica transporte indisponível; 0 permite enviar requisições. */
+int rxphase[1]; /* 0 aguarda cabeçalho, 1 aguarda resultado, 2 recebe dados. */
 int rxpid[1];
 int rxop[1];
 int rxmatch[1];
 int rxstatus[1];
 int rxleft[1];
 int rxindex[1];
-int owner[1];
-int mounted[1];
+int owner[1]; /* -1 libera o sistema de arquivos; outro valor identifica o único PID autorizado a alterá-lo. */
+int mounted[1]; /* 1 indica volume montado; 0 impede o uso dos arquivos. */
 int metadata[64];
 int blockdata[64];
-/* Bulk responses remain owned by their PID until it resumes. */
-/* Shell owns64 RX words, loader owns32; users only have scalar syscalls. */
+/* Respostas com dados permanecem reservadas ao PID até ele retomar. */
+/* A shell usa 64 palavras de recepção e o carregador 32; processos de usuário recebem apenas valores numéricos. */
 int rxdata[96];
 int filename[12];
 int newname[12];
 int filedata[64];
 
-/* READY=1, RUNNING=2, BLOCKED=3, TERMINATED=4. */
 void suspend(void) {
-    /* Only privileged shell code calls this function. Native users enter
-       through TRAP and the hardware saves them into ctx1 instead. */
+    /* A shell devolve o controle ao kernel por esta função. Programas de usuário
+       usam a instrução TRAP, que salva seus registradores em ctx1 antes de entrar no kernel. */
     hw_switch(ctx0, kernelctx);
 }
 
 void yield(void) {
-    state[current[0]] = 1;
+    state[current[0]] = 1; /* O processo fica pronto para outra rodada. */
     suspend();
 }
 
 void task_exit(void) {
     while (1) {
-        state[current[0]] = 4;
+        state[current[0]] = 4; /* O processo fica terminado. */
         suspend();
     }
 }
 
 void transport_error(void) {
     int i;
-    broken[0] = 1;
-    rxphase[0] = 0;
+    broken[0] = 1; /* O transporte é marcado como indisponível. */
+    rxphase[0] = 0; /* Reinicia a leitura de respostas; broken mantém o transporte indisponível. */
     i = 0;
     while (i < 12) {
         if (pending[i] != 0) {
             result[i] = 0 - 5;
-            pending[i] = 0;
+            pending[i] = 0; /* Libera a requisição pendente após a falha. */
             if (state[i] == 3) state[i] = 1;
         }
         i = i + 1;
@@ -80,13 +78,13 @@ void transport_error(void) {
 void complete(void) {
     if (rxmatch[0] != 0) {
         result[rxpid[0]] = rxstatus[0];
-        pending[rxpid[0]] = 0;
+        pending[rxpid[0]] = 0; /* A resposta concluiu a requisição deste PID. */
         if (state[rxpid[0]] == 3) state[rxpid[0]] = 1;
     }
-    rxphase[0] = 0;
+    rxphase[0] = 0; /* Volta a aguardar o cabeçalho de uma resposta. */
 }
 
-/* Bounded drain: a partial response survives across scheduler iterations. */
+/* Recepção limitada por passo; respostas parciais são preservadas entre rodadas do escalonador. */
 void poll(void) {
     int budget;
     int datum;
@@ -94,7 +92,7 @@ void poll(void) {
     int sequence;
     budget = 80;
     while (budget > 0) {
-        if (hw_available() == 0) return;
+        if (hw_available() == 0) return; /* 0 indica fila de recepção vazia; tenta novamente na próxima rodada. */
         datum = hw_poll();
         budget = budget - 1;
         if (broken[0] == 0) {
@@ -124,12 +122,12 @@ void poll(void) {
                 if (pending[rxpid[0]] == rxop[0]) {
                     if (token[rxpid[0]] == sequence) rxmatch[0] = 1;
                 }
-                rxphase[0] = 1;
+                rxphase[0] = 1; /* A próxima palavra informa o resultado da operação. */
             } else if (rxphase[0] == 1) {
                 rxstatus[0] = datum;
                 rxleft[0] = 0;
                 rxindex[0] = 0;
-                if (datum == 0) {
+                if (datum == 0) { /* Resultado 0 indica sucesso; respostas de erro não trazem dados. */
                     if (rxop[0] == 1) rxleft[0] = 1;
                     if (rxop[0] == 8) rxleft[0] = 1;
                     if (rxop[0] == 3) rxleft[0] = 64;
@@ -138,7 +136,7 @@ void poll(void) {
                     if (rxop[0] > 9) rxleft[0] = 32;
                 }
                 if (rxleft[0] == 0) complete();
-                else rxphase[0] = 2;
+                else rxphase[0] = 2; /* As próximas palavras contêm os dados da resposta. */
             } else {
                 if (rxmatch[0] != 0) {
                     if (rxop[0] == 1) value[rxpid[0]] = datum;
@@ -166,11 +164,11 @@ int send_word(int word) {
     attempts = 512;
     while (attempts > 0) {
         if (broken[0] != 0) return 0 - 5;
-        if (hw_send(word) == 1) return 0;
+        if (hw_send(word) == 1) return 0; /* Se a fila de envio aceitar a palavra (1), retorna sucesso (0). */
         poll();
         attempts = attempts - 1;
     }
-    /* A partially queued command cannot be safely retried as a new frame. */
+    /* Um comando enviado parcialmente não pode ser repetido como se fosse uma nova requisição. */
     transport_error();
     return 0 - 5;
 }
@@ -203,7 +201,7 @@ int request(int op, int arg) {
         }
     }
     while (pending[pid] != 0) {
-        state[pid] = 3;
+        state[pid] = 3; /* Bloqueia o processo até a conclusão da entrada ou saída. */
         suspend();
     }
     return result[pid];
@@ -211,10 +209,10 @@ int request(int op, int arg) {
 
 void lock(void) {
     while (owner[0] != (0 - 1)) yield();
-    owner[0] = current[0];
+    owner[0] = current[0]; /* O processo atual assume a trava do sistema de arquivos. */
 }
 
-/* Name arrays contain eight accessible words, including a NUL terminator. */
+/* Nomes ocupam até oito palavras, incluindo o zero final. */
 int namelen(int name[]) {
     int i;
     int j;
@@ -290,7 +288,7 @@ int fs_mount(void) {
     i = 0;
     while (i < 11) {
         if (handle[i] >= 0) {
-            owner[0] = 0 - 1;
+            owner[0] = 0 - 1; /* Libera a trava do sistema de arquivos. */
             return 0 - 16;
         }
         i = i + 1;
@@ -328,7 +326,7 @@ int fs_mount(void) {
         }
         if (status == 0) mounted[0] = 1;
     }
-    owner[0] = 0 - 1;
+    owner[0] = 0 - 1; /* Libera a trava do sistema de arquivos. */
     return status;
 }
 
@@ -339,7 +337,7 @@ int fs_format(void) {
     i = 0;
     while (i < 11) {
         if (handle[i] >= 0) {
-            owner[0] = 0 - 1;
+            owner[0] = 0 - 1; /* Libera a trava do sistema de arquivos. */
             return 0 - 16;
         }
         i = i + 1;
@@ -355,11 +353,11 @@ int fs_format(void) {
         status = commit();
         if (status == 0) mounted[0] = 1;
     }
-    owner[0] = 0 - 1;
+    owner[0] = 0 - 1; /* Libera a trava do sistema de arquivos. */
     return status;
 }
 
-/* mode 0: existing; mode 1: existing or create, without truncation. */
+/* Modo 0: abre existente; modo 1: abre ou cria, sem apagar o conteúdo. */
 int file_open(int name[], int mode) {
     int slot;
     int i;
@@ -388,7 +386,7 @@ int file_open(int name[], int mode) {
                             status = commit();
                             if (status != 0) slot = 4;
                             else handle[current[0]] = slot;
-                            owner[0] = 0 - 1;
+                            owner[0] = 0 - 1; /* Libera a trava do sistema de arquivos. */
                             if (status != 0) return status;
                             return slot;
                         }
@@ -404,11 +402,11 @@ int file_open(int name[], int mode) {
             }
         }
     }
-    owner[0] = 0 - 1;
+    owner[0] = 0 - 1; /* Libera a trava do sistema de arquivos. */
     return status;
 }
 
-/* Whole-file calls: read from byte zero; write replaces the entire file. */
+/* A leitura começa no byte zero; a escrita substitui todo o arquivo. */
 int file_io(int fd, int buffer[], int count, int write) {
     int i;
     int status;
@@ -426,11 +424,11 @@ int file_io(int fd, int buffer[], int count, int write) {
                 blockdata[i] = 0;
                 if (i < count) {
                     if (buffer[i] < 0) {
-                        owner[0] = 0 - 1;
+                        owner[0] = 0 - 1; /* Libera a trava do sistema de arquivos. */
                         return 0 - 22;
                     }
                     if (buffer[i] > 255) {
-                        owner[0] = 0 - 1;
+                        owner[0] = 0 - 1; /* Libera a trava do sistema de arquivos. */
                         return 0 - 22;
                     }
                     blockdata[i] = buffer[i];
@@ -455,18 +453,18 @@ int file_io(int fd, int buffer[], int count, int write) {
         }
         if (status == 0) status = count;
     }
-    owner[0] = 0 - 1;
+    owner[0] = 0 - 1; /* Libera a trava do sistema de arquivos. */
     return status;
 }
 
 int file_close(int fd) {
     if (fd < 0) return 0 - 9;
     if (handle[current[0]] != fd) return 0 - 9;
-    handle[current[0]] = 0 - 1;
+    handle[current[0]] = 0 - 1; /* O processo deixa de possuir arquivo aberto. */
     return 0;
 }
 
-/* A zero new name removes the file. Both operations refuse open files. */
+/* Nome novo vazio remove o arquivo; remoção e renomeação recusam arquivos abertos. */
 int file_change(int name[], int replacement[]) {
     int slot;
     int i;
@@ -499,7 +497,7 @@ int file_change(int name[], int replacement[]) {
             }
         }
     }
-    owner[0] = 0 - 1;
+    owner[0] = 0 - 1; /* Libera a trava do sistema de arquivos. */
     return status;
 }
 
