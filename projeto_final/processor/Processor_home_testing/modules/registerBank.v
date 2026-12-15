@@ -1,4 +1,4 @@
-module registerBank #(parameter SOFTWARE_OS=0) (
+module registerBank (
 
 	// Addresses
 	input [4:0] RhAddress,
@@ -40,11 +40,11 @@ module registerBank #(parameter SOFTWARE_OS=0) (
 
 	reg [31:0] regBank [31:0]; // Register bank
 	reg [31:0] LinkRegister;
-	wire [4:0] rh_read_address=(SOFTWARE_OS && context_read) ? context_read_addr : RhAddress;
+	wire [4:0] rh_read_address=context_read ? context_read_addr : RhAddress;
 	wire [31:0] rh_read_value=regBank[rh_read_address];
 	
 
-	generate if (SOFTWARE_OS) begin : software_writes
+	generate begin : software_writes
 		reg previous_clock;
 		wire write_register=context_write || (clock && !previous_clock && store_reg_signal);
 		wire [4:0] write_address=context_write ? context_write_addr : RdAddress;
@@ -63,22 +63,9 @@ module registerBank #(parameter SOFTWARE_OS=0) (
 					LinkRegister <= new_LinkValue;
 			end
 		end
-		// CTX owns the halted datapath, so snapshot reads can share the Rh mux.
+		// Durante a troca de contexto, a CPU fica parada e libera a leitura de Rh.
 		assign context_read_data = rh_read_value;
 		assign context_link = LinkRegister;
-	end else begin : legacy_writes
-		assign context_read_data = 32'd0;
-		assign context_link = 32'd0;
-	always@(posedge clock) begin
-		// If should write
-		if ( store_reg_signal ) begin
-			regBank[RdAddress] <= WriteData; // Write
-		end
-					
-		if ( store_link_signal ) begin
-			LinkRegister <= new_LinkValue;
-		end
-	end
 	end endgenerate
 	
 	
@@ -87,8 +74,8 @@ module registerBank #(parameter SOFTWARE_OS=0) (
 		r31_value <= regBank[31];
 		r4_value <= regBank[4];
 		
-		// Keep the retiring instruction's operands stable through its flags/PC edge.
-		if (!SOFTWARE_OS || !clock) begin
+		// Mantém os operandos estáveis até atualizar as flags e o PC.
+		if (!clock) begin
 			RhValue <= rh_read_value;
 			RoValue <= regBank[RoAddress];
 			RdValue <= regBank[RdAddress];

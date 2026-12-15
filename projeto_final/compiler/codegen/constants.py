@@ -2,14 +2,6 @@ STACK_WORDS = 64
 INITIAL_SP = STACK_WORDS - 1
 DATA_SECTION_BASE = STACK_WORDS
 
-MICROOS_DATA_WORDS = 224
-MICROOS_ROM_WORDS = 4096
-MICROOS_SERVICES = {
-    'yield': 0, 'exit': 1, 'getpid': 2, 'input': 3, 'output': 4,
-    'os_open': 5, 'os_read': 6, 'os_write': 7, 'os_close': 8,
-    'os_remove': 9, 'os_rename': 10,
-}
-
 SOFTWARE_OS_RAM_WORDS = 2048
 SOFTWARE_OS_ROM_WORDS = 4096
 SOFTWARE_OS_STATIC_WORDS = 1024

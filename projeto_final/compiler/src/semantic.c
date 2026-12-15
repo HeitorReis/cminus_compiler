@@ -90,15 +90,6 @@ SemanticReport semanticAnalyze(AstNode *root, SymbolTable *symtab) {
 
     remove(IR_OUTPUT_PATH);
 
-    const char *software_profile = getenv("CMINUS_SOFTWARE_OS");
-    const char *microos_profile = getenv("CMINUS_MICROOS");
-    if (software_profile && strcmp(software_profile, "1") == 0 &&
-        microos_profile && strcmp(microos_profile, "1") == 0) {
-        semanticError(0, &ctx, "software OS and microOS profiles are mutually exclusive");
-        report.error_count = ctx.error_count;
-        return report;
-    }
-
     if (!root || root->kind != AST_PROGRAM) {
         fprintf(stderr, "Internal error: semanticAnalyze expects AST_PROGRAM\n");
         report.error_count = 1;
@@ -197,10 +188,8 @@ static void analyzeFunctionDeclaration(AstNode *decl, SemanticContext *ctx) {
         return;
     }
 
-    const char *profile = getenv("CMINUS_MICROOS");
     const char *software_profile = getenv("CMINUS_SOFTWARE_OS");
-    int protected_builtins = (profile && strcmp(profile, "1") == 0) ||
-        (software_profile && strcmp(software_profile, "1") == 0);
+    int protected_builtins = software_profile && strcmp(software_profile, "1") == 0;
     int redeclared_builtin = protected_builtins &&
         function_symbol->declLines && function_symbol->declLines->line == 0;
     if (function_symbol->kind != SYMBOL_FUNC || redeclared_builtin ||

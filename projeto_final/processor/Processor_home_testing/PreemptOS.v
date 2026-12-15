@@ -43,7 +43,7 @@ module PreemptOS #(
         .rx_valid(rx_valid), .rx_data(rx_data), .rx_ready(rx_ready),
         .tx_valid(tx_valid), .tx_data(tx_data), .tx_ready(tx_ready)
     );
-    integrated #(.SOFTWARE_OS(1), .PREEMPT_OS(1), .PREEMPT_QUANTUM(PREEMPT_QUANTUM),
+    integrated #(.PREEMPT_QUANTUM(PREEMPT_QUANTUM),
         .ROM_ADDR_WIDTH(13), .RAM_ADDR_WIDTH(12), .RAM_WORDS(3072),
         .ROM_MIF(ROM_MIF), .ROM_HEX(ROM_HEX), .DATA_MIF(DATA_MIF), .DATA_HEX(DATA_HEX)) core(
         .clock(cpu_clock), .fast_clock(CLOCK_50), .reset(reset),

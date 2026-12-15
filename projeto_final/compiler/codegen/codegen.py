@@ -1,8 +1,7 @@
 import collections
 import re
-from symbol_table import Type, IntegerType, ArrayType, Symbol, SymbolTable # <-- ADICIONE ESTA LINHA
+from symbol_table import IntegerType, ArrayType, Symbol, SymbolTable
 from constants import (STACK_WORDS, INITIAL_SP, DATA_SECTION_BASE,
-                       MICROOS_DATA_WORDS, MICROOS_SERVICES,
                        SOFTWARE_OS_STATIC_WORDS, SOFTWARE_OS_INITIAL_SP,
                        SOFTWARE_OS_FRAME_WORDS, SOFTWARE_OS_INTRINSICS)
 
@@ -19,8 +18,6 @@ IR_TO_ASSEMBLY_BRANCH = {
 SPECIAL_REGS = {  'retval': 'r0', 'pseudo': 'r27', 'lr': 'r28', 'sp': 'r29','spill': 'r30', 'fp': 'r31'}
 ARG_REGS = ['r1', 'r2', 'r3']
 
-# Contador para alocar regiões únicas de memória para cada chamada de função
-CALL_ALLOC_COUNTER = collections.defaultdict(int)
 IR_TEMP_RE = re.compile(r"^t\d+$|^t_ret_\d+$")
 
 
@@ -362,7 +359,7 @@ class RegisterAllocator:
         if should_store:
             if not is_temp:
                 addr_reg = self.SPILL_TEMP_REG
-                if (self.func_context.microos or self.func_context.software_os) and var_name in self.func_context.stack_layout:
+                if self.func_context.software_os and var_name in self.func_context.stack_layout:
                     self.func_context.emit_frame_address(
                         addr_reg, self.func_context.stack_layout[var_name])
                     self.func_context.add_instruction(f"\tstore: [{addr_reg}] = {reg}")
@@ -436,9 +433,8 @@ class RegisterAllocator:
         self.lru_order.append(reg)
 
 class FunctionContext:
-    def __init__(self, name, data_manager, microos=False, software_os=False):
+    def __init__(self, name, data_manager, *, software_os=False):
         self.name = name
-        self.microos = microos
         self.software_os = software_os
         self.instructions = []
         self.data_manager = data_manager
@@ -557,17 +553,6 @@ def emit_call(func_ctx, func_name, dest=None, argument_count=None):
             dest_reg = alloc.get_reg_for_temp(dest)
             func_ctx.add_instruction(f"\tmov: {dest_reg} = {SPECIAL_REGS['retval']}")
         return
-    if func_ctx.microos and func_name in MICROOS_SERVICES:
-        alloc.spill_all_dirty()
-        pushed_count = emit_pending_args(func_ctx)
-        func_ctx.add_instruction(f"\tsys: {MICROOS_SERVICES[func_name]}")
-        if dest is not None:
-            dest_reg = alloc.get_reg_for_temp(dest)
-            func_ctx.add_instruction(f"\tmov: {dest_reg} = {SPECIAL_REGS['retval']}")
-        cleanup_pending_args(func_ctx, pushed_count)
-        func_ctx.pending_args = outer_args
-        alloc.invalidate_non_temps()
-        return
     alloc.spill_all_for_call()
     pushed_count = emit_pending_args(func_ctx)
 
@@ -667,7 +652,7 @@ def translate_instruction(instr_parts, func_ctx):
             assembly_op = op_map[op_str]
             
             immediate_operand = is_integer_literal(arg2) and (
-                not (func_ctx.microos or func_ctx.software_os) or -512 <= int(arg2) <= 511)
+                not func_ctx.software_os or -512 <= int(arg2) <= 511)
             if immediate_operand:
                 assembly_op += 'i'
                 op2_val = arg2
@@ -869,11 +854,9 @@ def translate_instruction(instr_parts, func_ctx):
         del func_ctx.last_comparison
         return
 
-def generate_assembly(ir_list, microos=False, software_os=False,
+def generate_assembly(ir_list, *, software_os=False,
                       static_words=SOFTWARE_OS_STATIC_WORDS,
                       initial_sp=SOFTWARE_OS_INITIAL_SP):
-    if microos and software_os:
-        raise ValueError("software OS and microOS profiles are mutually exclusive")
     print("\n\n=== INICIANDO GERAÇÃO DE ASSEMBLY ===")
     functions = collections.OrderedDict()
     data_manager = DataMemoryManager(base_address=DATA_SECTION_BASE)
@@ -889,13 +872,10 @@ def generate_assembly(ir_list, microos=False, software_os=False,
             if not func_name.startswith('L'):
                 if func_name not in functions:
                     print(f"[Passagem 1A] Função encontrada: '{func_name}'")
-                    functions[func_name] = FunctionContext(func_name, data_manager, microos, software_os)
+                    functions[func_name] = FunctionContext(func_name, data_manager, software_os=software_os)
 
     if not functions and any(ir_list):
-        functions['main'] = FunctionContext('main', data_manager, microos, software_os)
-
-    if microos and 'main' not in functions:
-        raise ValueError("microOS program requires main")
+        functions['main'] = FunctionContext('main', data_manager, software_os=software_os)
     if software_os and 'main' not in functions:
         raise ValueError("software OS program requires main")
 
@@ -941,7 +921,7 @@ def generate_assembly(ir_list, microos=False, software_os=False,
             elif directive == '.word':
                 print(f"[Passagem 1B] Declaração de Inteiro Global encontrada: '{var_name}'")
                 symbol_type = IntegerType()
-                if microos or software_os:
+                if software_os:
                     global_initial_values[var_name] = int(size_str)
             
             if symbol_type:
@@ -950,8 +930,6 @@ def generate_assembly(ir_list, microos=False, software_os=False,
                 symbol_table.add_symbol(symbol)
     
     print(f"--- Fim da Passagem 1: {len(symbol_table.symbols)} símbolos globais encontrados. ---\n")
-    if microos and DATA_SECTION_BASE + data_manager.next_offset > MICROOS_DATA_WORDS:
-        raise ValueError("microOS globals exceed local data addresses 64..223")
     if software_os and DATA_SECTION_BASE + data_manager.next_offset > static_words:
         needed = DATA_SECTION_BASE + data_manager.next_offset
         raise ValueError(f"software OS globals need {needed} words; limit is {static_words}")
@@ -981,8 +959,6 @@ def generate_assembly(ir_list, microos=False, software_os=False,
         ordered_vars = []
         seen_vars = set()
         IR_KEYWORDS = {'if_false', 'goto', 'call', 'arg', 'param', 'return', 'output', 'input'}
-        if microos:
-            IR_KEYWORDS.update(MICROOS_SERVICES)
         if software_os:
             IR_KEYWORDS.update(SOFTWARE_OS_INTRINSICS)
         LABEL_RE = re.compile(r'^L\d+$')   # L0, L1, L2...
@@ -1059,7 +1035,7 @@ def generate_assembly(ir_list, microos=False, software_os=False,
             if var_name not in func_ctx.stack_layout:
                 func_ctx.stack_layout[var_name] = current_offset
                 size = func_ctx.local_array_sizes.get(var_name, 1)
-                if microos or software_os:
+                if software_os:
                     if size <= 0:
                         raise ValueError(f"invalid array size in {func_name}: {var_name}")
                     func_ctx.stack_layout[var_name] = current_offset - size + 1
@@ -1084,7 +1060,7 @@ def generate_assembly(ir_list, microos=False, software_os=False,
         for var_name in func_ctx.local_vars:
             local_words += func_ctx.local_array_sizes.get(var_name, 1)
 
-        func_ctx.local_stack_size = local_words + (0 if microos or software_os else len(temp_vars))
+        func_ctx.local_stack_size = local_words + (0 if software_os else len(temp_vars))
         print(f"--> Tamanho total do frame para '{func_name}': {func_ctx.local_stack_size} palavras.")
         
         # Inicia a geração de código
@@ -1104,13 +1080,12 @@ def generate_assembly(ir_list, microos=False, software_os=False,
         
         print(f"-> Finalizando a função '{func_name}', fazendo spill de todos os registradores sujos.")
         func_ctx.allocator.spill_all_dirty()
-        if microos or software_os:
+        if software_os:
             func_ctx.local_stack_size = -func_ctx.next_stack_slot - 1
             frame_words = func_ctx.local_stack_size + (0 if func_name == 'main' else 2)
-            frame_limit = SOFTWARE_OS_FRAME_WORDS if software_os else INITIAL_SP
+            frame_limit = SOFTWARE_OS_FRAME_WORDS
             if frame_words > frame_limit:
-                profile_name = 'software OS' if software_os else 'microOS'
-                raise ValueError(f"{profile_name} stack frame for {func_name} needs {frame_words} words; maximum is {frame_limit}")
+                raise ValueError(f"software OS stack frame for {func_name} needs {frame_words} words; maximum is {frame_limit}")
     print("--- Fim da Passagem 2 ---\n")
 
     # --- Etapa 3: Montagem Final ---
@@ -1154,11 +1129,7 @@ def generate_assembly(ir_list, microos=False, software_os=False,
             final_code.append(f"\taddi: {SPECIAL_REGS['sp']} = {SPECIAL_REGS['sp']}, 1")
         
         if func_name == 'main':
-            if microos:
-                final_code.append("\tmovi: r1 = 0")
-                final_code.append("\tsys: 1")
-            else:
-                final_code.append("\tret:")
+            final_code.append("\tret:")
         else:
             final_code.append(f"\tb: {SPECIAL_REGS['lr']}") 
             

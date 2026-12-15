@@ -1,11 +1,10 @@
 module integrated #(
-	parameter SOFTWARE_OS=0,
-	parameter PREEMPT_OS=0, PREEMPT_QUANTUM=1000,
-	parameter ROM_ADDR_WIDTH=PREEMPT_OS ? 13 : (SOFTWARE_OS ? 12 : 10),
-	parameter RAM_ADDR_WIDTH=PREEMPT_OS ? 12 : (SOFTWARE_OS ? 11 : 6),
-	parameter ROM_MIF="modules/program.mif", ROM_HEX="",
+	parameter PREEMPT_QUANTUM=1000,
+	parameter ROM_ADDR_WIDTH=13,
+	parameter RAM_ADDR_WIDTH=12,
+	parameter ROM_MIF="", ROM_HEX="",
 	parameter DATA_MIF="", DATA_HEX="",
-	parameter RAM_WORDS=PREEMPT_OS ? 3072 : (2**RAM_ADDR_WIDTH)
+	parameter RAM_WORDS=3072
 )(
 
 	input clock,
@@ -36,8 +35,7 @@ module integrated #(
 
 );
 
-	localparam CORE_SOFTWARE=SOFTWARE_OS || PREEMPT_OS;
-
+	localparam PREEMPT_OS=1;
 	// Values
 	wire [31:0] extended_immediate;
 	wire [31:0] current_link_value;
@@ -99,12 +97,12 @@ module integrated #(
 		(current_instr_addr<8192 || current_instr_addr>8703);
 	wire division_zero=PREEMPT_OS && user_mode && TypeCode==0 && OpCode==3 &&
 		(is_immediate ? extended_immediate==0 : ro_value==0);
-	wire os_block=CORE_SOFTWARE && (os_busy || preempt_block);
+	wire os_block=os_busy || preempt_block;
 	wire div_hold, div_write;
 	wire [31:0] div_result;
-	wire flags_hold=CORE_SOFTWARE && (os_block || TypeCode==2'b10 || div_hold);
+	wire flags_hold=os_block || TypeCode==2'b10 || div_hold;
 
-	generate if (CORE_SOFTWARE) begin : software_division
+	generate begin : software_division
 		localparam IDLE=0, WAIT_RESULT=1, READY=2, COMMIT=3;
 		reg [1:0] phase;
 		reg previous_clock;
@@ -131,13 +129,11 @@ module integrated #(
 				endcase
 			end
 		end
-	end else begin : legacy_division
-		assign div_hold=0, div_write=1, div_result=0, division_busy=0;
 	end endgenerate
 
-	generate if (CORE_SOFTWARE) begin : software_extensions
+	generate begin : software_extensions
 		software_os_extensions #(.RAM_ADDR_WIDTH(RAM_ADDR_WIDTH),
-			.RAM_WORDS(RAM_WORDS), .PREEMPT_OS(PREEMPT_OS), .PREEMPT_QUANTUM(PREEMPT_QUANTUM)) extensions(
+			.RAM_WORDS(RAM_WORDS), .PREEMPT_QUANTUM(PREEMPT_QUANTUM)) extensions(
 			.fast_clock(fast_clock), .clock(clock), .reset(reset),
 			.instruction(current_instr_code), .pc(current_instr_addr),
 			.rh_value(rh_value), .ro_value(ro_value), .write_condition(write_condition),
@@ -157,14 +153,6 @@ module integrated #(
 			.instruction_block(preempt_block), .user_mode(user_mode), .mapped_base(mapped_base),
 			.cache_write(cache_write), .cache_addr(cache_addr), .cache_data(cache_data)
 		);
-	end else begin : no_software_extensions
-		assign os_hold=0, os_busy=0, os_resume=0, os_restore_flags=0;
-		assign os_pc=0, os_flags=0, os_read_addr=0, os_write_addr=0;
-		assign os_reg_write=0, os_link_write=0, os_write_data=0;
-		assign os_memory_active=0, os_memory_write=0, os_memory_addr=0, os_memory_data=0;
-		assign rx_ready=0, tx_valid=0, tx_data=0;
-		assign preempt_block=0, user_mode=0, mapped_base=0;
-		assign cache_write=0, cache_addr=0, cache_data=0;
 	end endgenerate
 
 	// Assignments
@@ -183,7 +171,7 @@ module integrated #(
 	ControlUnit integrated0(
 
 		
-		// A forbidden user IN must not latch the legacy peripheral wait.
+		// IN em modo usuário deve gerar falha sem esperar pelo periférico.
 		.instruction((PREEMPT_OS && user_mode && current_instr_code[27:26]==0 &&
 			current_instr_code[23:20]==9) ?
 			{current_instr_code[31:24],4'd8,current_instr_code[19:0]} : current_instr_code),
@@ -224,11 +212,9 @@ module integrated #(
 		.should_branch_to_link(should_branch_to_link)
 	);
 	
-	PC_main #(.SOFTWARE_OS(CORE_SOFTWARE), .PREEMPT_OS(PREEMPT_OS)) integrated1(
+	PC_main integrated1(
 
-		// Branch ALU returns operand2 unchanged. Bypass the unrelated ALU mux
-		// in the software profile, keeping the original branch calculation.
-		.branch_value(CORE_SOFTWARE ? (is_immediate ? extended_immediate : ro_value) : alu_result),
+		.branch_value(is_immediate ? extended_immediate : ro_value),
 		.link_value(current_link_value), // RegBank
 		
 		.should_branch(should_branch),
@@ -246,8 +232,7 @@ module integrated #(
 		.context_hold(os_hold || div_hold), .context_load(os_resume), .context_pc(os_pc)
 	);
 	
-	InstructionMemory #(.ADDR_WIDTH(ROM_ADDR_WIDTH), .MIF_FILE(ROM_MIF), .HEX_FILE(ROM_HEX),
-		.PREEMPT_OS(PREEMPT_OS)) integrated2(
+	InstructionMemory #(.ADDR_WIDTH(ROM_ADDR_WIDTH), .MIF_FILE(ROM_MIF), .HEX_FILE(ROM_HEX)) integrated2(
 		.addr(current_instr_addr[ROM_ADDR_WIDTH-1:0]),
 		.clock(clock),
 		.fast_clock(fast_clock),
@@ -263,7 +248,7 @@ module integrated #(
 	assign store_link_signal = write_condition & should_store_link & ~os_block;
 	assign store_reg_signal = write_condition & ((TypeCode == 2'b00) | ( (TypeCode == 2'b01) & Load_bit )) & ~os_block & div_write;
 	
-	registerBank #(.SOFTWARE_OS(CORE_SOFTWARE)) integrated3(
+	registerBank integrated3(
 
 		// Addresses
 		.RhAddress(rh_addr),
@@ -301,7 +286,7 @@ module integrated #(
 		.context_link_write(os_link_write), .context_link_data(ram_output)
 	);
 	
-	ALUControl #(.SOFTWARE_OS(CORE_SOFTWARE)) integrated4(
+	ALUControl integrated4(
 
 		// Codes
 		.OpCode(OpCode),
@@ -325,7 +310,7 @@ module integrated #(
 	);
 	
 	assign update_output_reg_signal = (OpCode == 4'b1010) & (TypeCode == 2'b00) &
-		(!CORE_SOFTWARE || (write_condition && !os_block));
+		write_condition & ~os_block;
 	
 	output_manager integrated8(
 	
@@ -339,7 +324,7 @@ module integrated #(
 	);
 	
 
-	CPSR_module #(.SOFTWARE_OS(CORE_SOFTWARE)) integrated5(
+	CPSR_module integrated5(
 
 		.ALUresult(alu_result),
 		
@@ -362,11 +347,9 @@ module integrated #(
 	
 	assign store_condition = write_condition & (~Load_bit) & (TypeCode == 2'b01) & ~os_block;
 	
-	DataMemory #(.DATA_WIDTH(CORE_SOFTWARE ? 32 : 64), .ADDR_WIDTH(RAM_ADDR_WIDTH),
-		.SOFTWARE_OS(CORE_SOFTWARE), .RAM_WORDS(RAM_WORDS),
+	DataMemory #(.DATA_WIDTH(32), .ADDR_WIDTH(RAM_ADDR_WIDTH), .RAM_WORDS(RAM_WORDS),
 		.MIF_FILE(DATA_MIF), .HEX_FILE(DATA_HEX)) integrated6(
-		// STORE transfers Rh unchanged; skip the arithmetic result selector.
-		.new_data(CORE_SOFTWARE ? rh_value : alu_result),
+		.new_data(rh_value),
 		.mem_addr(data_address[RAM_ADDR_WIDTH-1:0]),
 		.write_addr(data_address[RAM_ADDR_WIDTH-1:0]),
 		.clock(clock),

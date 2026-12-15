@@ -1,9 +1,9 @@
 // Atomic mechanisms only. Software supplies both absolute context addresses.
 // Context: r0..r31, continuation PC, dedicated link, flags (35 words).
 module software_os_extensions #(
-    parameter RAM_ADDR_WIDTH=11,
-    parameter PREEMPT_OS=0, PREEMPT_QUANTUM=1000,
-    parameter RAM_WORDS=2**RAM_ADDR_WIDTH
+    parameter RAM_ADDR_WIDTH=12,
+    parameter PREEMPT_QUANTUM=1000,
+    parameter RAM_WORDS=3072
 )(
     input fast_clock, clock, reset,
     input [31:0] instruction, pc, rh_value, ro_value,
@@ -30,7 +30,6 @@ module software_os_extensions #(
     output tx_valid,
     output [31:0] tx_data,
     input tx_ready,
-    // Optional inputs are ignored completely in the cooperative profile.
     input memory_fault, pc_fault, division_zero, division_busy,
     input instruction_complete,
     output instruction_block, user_mode,
@@ -39,6 +38,7 @@ module software_os_extensions #(
     output [8:0] cache_addr,
     output [31:0] cache_data
 );
+    localparam PREEMPT_OS=1;
     localparam IDLE=0, SAVE=1, LOAD_ISSUE=2, LOAD_WAIT=3,
                LOAD_APPLY=4, IO=5, IO_WRITE=6, DONE=7,
                LIT_ISSUE=8, LIT_WAIT=9, LIT_APPLY=10;
@@ -84,7 +84,6 @@ module software_os_extensions #(
     wire forbidden=user_mode && write_condition &&
         ((any_type10 && !trap) ||
          (instruction[27:26]==0 && (instruction[23:20]==9 || instruction[23:20]==10)));
-    // Case equality safely ignores unconnected optional fault ports in old benches.
     wire fault=user_mode && ((pc_fault===1'b1) || !mapped_valid || forbidden ||
         (write_condition && ((memory_fault===1'b1) || (division_zero===1'b1))));
     wire syscall=user_mode && trap && write_condition;

@@ -16,13 +16,12 @@ set_instance_assignment -name SYNCHRONIZER_TOGGLE_RATE 2000 -to "*|cs_sync[0]"
 set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
 # Internal clock timing only; external SPI paths still require bench qualification.
 set_global_assignment -name SDC_FILE SoftwareOS.sdc
-set_global_assignment -name VERILOG_FILE SoftwareOS.v
+set_global_assignment -name VERILOG_FILE modules/software_os_hex_display.v
 set_global_assignment -name VERILOG_FILE PreemptOS.v
 set_global_assignment -name VERILOG_FILE integrated.v
 set_global_assignment -name VERILOG_FILE mux_write_in_reg.v
 set_global_assignment -name VERILOG_FILE modules/registerBank.v
 set_global_assignment -name VERILOG_FILE modules/PC_main.v
-set_global_assignment -name VERILOG_FILE modules/output_module.v
 set_global_assignment -name VERILOG_FILE modules/output_manager.v
 set_global_assignment -name VERILOG_FILE modules/InstructionMemory.v
 set_global_assignment -name VERILOG_FILE modules/FlagVerifier.v
@@ -33,7 +32,6 @@ set_global_assignment -name VERILOG_FILE modules/CPSR_module.v
 set_global_assignment -name VERILOG_FILE modules/ControlUnit.v
 set_global_assignment -name VERILOG_FILE modules/ALUControl.v
 set_global_assignment -name VERILOG_FILE modules/alu.v
-set_global_assignment -name VERILOG_FILE modules/home_display.v
 set_global_assignment -name VERILOG_FILE modules/software_os_extensions.v
 set_global_assignment -name VERILOG_FILE modules/software_os_divider.v
 set_global_assignment -name VERILOG_FILE modules/software_os_spi.v

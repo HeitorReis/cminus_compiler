@@ -1,4 +1,4 @@
-module CPSR_module #(parameter SOFTWARE_OS=0) (
+module CPSR_module (
 
 	input [31:0] ALUresult,
 	
@@ -34,7 +34,7 @@ module CPSR_module #(parameter SOFTWARE_OS=0) (
 
 	);
 
-	CPSRegister #(.SOFTWARE_OS(SOFTWARE_OS)) CPSRegister(
+	CPSRegister CPSRegister(
 		// Set Condition code
 		.should_set(set_cond_bit),
 		.write_condition(write_condition),

@@ -2,7 +2,7 @@ import collections
 import re
 from dataclasses import dataclass
 
-from constants import STACK_WORDS, SOFTWARE_OS_STATIC_WORDS
+from constants import SOFTWARE_OS_STATIC_WORDS
 
 CONDITION_CODES = {
     'do': '0000',
@@ -37,7 +37,6 @@ INSTRUCTION_INFO = {
     'load': ('01', '0001'),
     'b': ('11', '0000'),
     'bl': ('11', '1000'),
-    'sys': ('10', '0000'),
     'ctx': ('10', '0001'),
     'rx': ('10', '0010'),
     'tx': ('10', '0011'),
@@ -91,17 +90,14 @@ class ParsedInstruction:
 
 
 class FullCode:
-    def __init__(self, assembly_code_lines, microos=False, data_limit=None, software_os=False,
+    def __init__(self, assembly_code_lines, *, data_limit=None, software_os=False,
                  text_origin=0, compact_literals=False):
         self.assembly_list = [line.strip() for line in assembly_code_lines if line.strip()]
-        self.microos = microos
         self.software_os = software_os
         if compact_literals and not software_os:
             raise ValueError("compact literals require the software OS profile")
         self.compact_literals = compact_literals
         self._literal_move_size = 1 if compact_literals else (4 if software_os else 2)
-        if microos and software_os:
-            raise ValueError("microOS hardware and software OS profiles are distinct")
         self.data_limit = data_limit
         if not isinstance(text_origin, int) or isinstance(text_origin, bool) or text_origin < 0:
             raise ValueError("text_origin must be a nonnegative word address")
@@ -155,12 +151,12 @@ class FullCode:
                 label, directive = [part.strip() for part in line.split(':', 1)]
                 if directive.startswith('.space'):
                     amount = int(directive.split(None, 1)[1], 0)
-                    if (self.microos or self.software_os) and amount < 0:
+                    if self.software_os and amount < 0:
                         raise ValueError("negative .space size")
                     self.data_entries.append((label, 'space', amount))
                 elif directive.startswith('.word'):
                     value = int(directive.split(None, 1)[1], 0)
-                    if (self.microos or self.software_os) and not -(1 << 31) <= value <= WORD_MASK_32:
+                    if self.software_os and not -(1 << 31) <= value <= WORD_MASK_32:
                         raise ValueError(".word value does not fit in 32 bits")
                     self.data_entries.append((label, 'word', value))
                 else:
@@ -179,15 +175,11 @@ class FullCode:
         if base_name == 'lit' and (not self.compact_literals or mnemonic != 'lit'):
             raise ValueError("LIT requires compact_literals and canonical spelling")
 
-        if base_name == 'sys' and mnemonic != 'sys':
-            raise ValueError("SYS only accepts the canonical unconditional 'sys: N' form")
-        if base_name == 'sys' and not self.microos:
-            raise ValueError("SYS requires the microOS assembly profile")
         if base_name in ('ctx', 'rx', 'tx', 'avail', 'arm', 'map', 'install', 'trap', 'cause'):
             if not self.software_os or mnemonic != base_name:
                 raise ValueError("CTX/RX/TX require the software OS profile and canonical spelling")
-        if (self.microos or self.software_os) and base_name in ('load', 'store') and 'i' in supp:
-            raise ValueError("microOS memory instructions require a register address")
+        if self.software_os and base_name in ('load', 'store') and 'i' in supp:
+            raise ValueError("software OS memory instructions require a register address")
 
         if base_name not in INSTRUCTION_INFO:
             raise ValueError(f"unknown opcode '{base_name}'")
@@ -249,14 +241,6 @@ class FullCode:
                 return {'rd': 'r0', 'rh': registers[0], 'op2': 'r0'}
             return {'rd': registers[0], 'rh': registers[1] if base_op == 'tx' else 'r0',
                     'op2': 'r0'}
-
-        if base_op == 'sys':
-            if not re.fullmatch(r'[0-9]+', operands_text):
-                raise ValueError("SYS requires an unsigned decimal service ID")
-            service = int(operands_text)
-            if not 0 <= service <= 1023:
-                raise ValueError("SYS service ID must be in 0..1023")
-            return {'service': service}
 
         if base_op in ('b', 'bl'):
             target = operands_text.strip()
@@ -401,7 +385,7 @@ class FullCode:
 
         if instruction.base_op == 'mov' and 'i' in instruction.supp:
             value = self._resolve_symbol_or_int(instruction.operands['op2'])
-            if (self.microos or self.software_os) and not -(1 << 31) <= value <= WORD_MASK_32:
+            if self.software_os and not -(1 << 31) <= value <= WORD_MASK_32:
                 raise ValueError("MOV constant does not fit in 32 bits")
             if -512 <= value <= 511:
                 return {'kind': 'single', 'size': 1}
@@ -493,7 +477,7 @@ class FullCode:
             listing_lines.append(f"literal {label} = {value}")
 
         self.data_image = [int(word, 2) for word in encoded_lines[data_start:]]
-        if self.microos or self.software_os:
+        if self.software_os:
             encoded_lines = encoded_lines[:data_start]
             debug_lines = debug_lines[:data_start]
             listing_lines = listing_lines[:data_start]
@@ -601,9 +585,6 @@ class FullCode:
             if not 0 <= address < (1 << 15):
                 raise ValueError("LIT address does not fit in 15 bits")
             return binary + register_bits(instruction.operands['rd']) + format(address, '015b')
-
-        if instruction.base_op == 'sys':
-            return binary + '0' * 10 + format(instruction.operands['service'], '010b')
 
         if instruction.base_op in ('b', 'bl'):
             target = instruction.operands['target']

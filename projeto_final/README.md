@@ -14,9 +14,13 @@ Na raiz desta pasta: `make help`, `make compile`, `make images`. `make images` r
 
 `make firmware` compila o Uno sem upload; `make quartus` compila PreemptOS_EP4CE10 sem programar. Configure ARDUINO_CLI e QUARTUS_SH no ambiente se os executáveis não estiverem no PATH. Para Windows sem make: `python -B delivery.py firmware` ou `python -B delivery.py quartus`. `make clean` remove apenas builds/caches regeneráveis; depois use `make images` antes de Quartus. Os hashes em programacao_original/sha256.json identificam os bytes congelados.
 
+O compilador da entrega usa `CMINUS_SOFTWARE_OS=1` no front-end e `software_os=True` no back-end. O perfil antigo `microos`, seus serviços embutidos e a instrução `sys` foram removidos deste pacote. As chamadas `hw_*`, a instrução `trap`, a origem de código dos usuários e os literais compactos do kernel permanecem. O parâmetro `software_os` é passado por nome nas APIs Python; o modo padrão de compilação simples também permanece disponível.
+
 ## Hardware e programação explícita
 
 Placa OMDAZZ com chip EP4CE10E22C8N (projeto EP4CE10E22C8), top PreemptOS. Abrir processor/Processor_home_testing/PreemptOS_EP4CE10.qpf. CLOCK_50=PIN23, RESET_N=25, LED=87. CPU 10 kHz, entrada 50 MHz; SoftwareOS.sdc preserva os clocks e exceções SPI. Memória: ROM8192, RAM3072, cache512 palavras de32bits;46/46 M9K ocupados.
+
+A entrega seleciona o top `PreemptOS` no projeto `PreemptOS_EP4CE10`, com quantum de1000 instruções de usuário concluídas. O hardware mantém a implementação preemptiva da última entrega e fixa `PREEMPT_OS=1` como constante interna, sem opção de selecionar o modo antigo. Os ramos legados, o top cooperativo e os displays sem uso foram removidos; as condições de preempção e proteção permanecem. `make images` gera o kernel e o catálogo de `operating_system/preempt`, e `make quartus` compila o projeto preemptivo. Pinagem, clocks e SPI com byte reservado sem CRC foram preservados.
 
 Arduino D10→FPGA P1/11 (CS), D11→P1/7 (MOSI), D13→P1/2 (SCK), D12←P1/3 (MISO), GND comum. Números correspondem à serigrafia, não à contagem de furos. Entradas FPGA são3,3V: manter os conversores/divisores da montagem validada; não aplicar5V direto. O retorno MISO direto experimental não está qualificado eletricamente. Veja HARDWARE.md para alimentação e montagem. QSF é a fonte completa para displays/pinagem.
 

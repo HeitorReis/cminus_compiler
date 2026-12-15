@@ -80,11 +80,10 @@ def compile_source(source, *, frontend=None, distro="Ubuntu"):
     with tempfile.TemporaryDirectory(prefix="cminus-software-os-") as directory:
         if os.name == "nt":
             _run(["wsl", "-d", distro, "--cd", _linux_path(directory, distro),
-                  "--", "env", "-u", "CMINUS_MICROOS", "CMINUS_SOFTWARE_OS=1",
+                  "--", "env", "CMINUS_SOFTWARE_OS=1",
                   _linux_path(frontend, distro), _linux_path(source, distro)])
         else:
             environment = dict(os.environ)
-            environment.pop("CMINUS_MICROOS", None)
             environment["CMINUS_SOFTWARE_OS"] = "1"
             _run([str(frontend), str(source)], cwd=directory, env=environment)
         ir_file = Path(directory) / IR_PATH

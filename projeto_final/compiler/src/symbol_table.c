@@ -89,7 +89,6 @@ Symbol *resolveSymbol(
 
 void initSymbolTable(SymbolTable *table) {
     table->head = NULL;
-    const char *profile = getenv("CMINUS_MICROOS");
     if (softwareOsEnabled()) {
         struct {
             const char *name;
@@ -107,27 +106,6 @@ void initSymbolTable(SymbolTable *table) {
             {"hw_cause", TYPE_INT, 0, {0}},
             {"hw_read", TYPE_INT, 1, {TYPE_INT}},
             {"hw_write", TYPE_VOID, 2, {TYPE_INT, TYPE_INT}},
-        };
-        for (size_t i = 0; i < sizeof(builtins) / sizeof(builtins[0]); ++i) {
-            declareSymbol(table, builtins[i].name, "global", SYMBOL_FUNC,
-                          0, builtins[i].result, 0);
-            setFunctionParams(table, builtins[i].name, "global",
-                              builtins[i].count, builtins[i].args);
-        }
-    } else if (profile && strcmp(profile, "1") == 0) {
-        struct {
-            const char *name;
-            int result, count, args[3];
-        } builtins[] = {
-            {"yield", TYPE_VOID, 0, {0}},
-            {"exit", TYPE_VOID, 1, {TYPE_INT}},
-            {"getpid", TYPE_INT, 0, {0}},
-            {"os_open", TYPE_INT, 2, {TYPE_ARRAY, TYPE_INT}},
-            {"os_read", TYPE_INT, 3, {TYPE_INT, TYPE_ARRAY, TYPE_INT}},
-            {"os_write", TYPE_INT, 3, {TYPE_INT, TYPE_ARRAY, TYPE_INT}},
-            {"os_close", TYPE_INT, 1, {TYPE_INT}},
-            {"os_remove", TYPE_INT, 1, {TYPE_ARRAY}},
-            {"os_rename", TYPE_INT, 2, {TYPE_ARRAY, TYPE_ARRAY}},
         };
         for (size_t i = 0; i < sizeof(builtins) / sizeof(builtins[0]); ++i) {
             declareSymbol(table, builtins[i].name, "global", SYMBOL_FUNC,
