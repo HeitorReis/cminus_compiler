@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>datapath microos Heitor Reis</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>datapath microos Heitor Reis</h1>
+    <nav aria-label="Controles do diagrama">
+      <button id="menos" type="button" title="Diminuir zoom" aria-label="Diminuir zoom">−</button>
+      <button id="mais" type="button" title="Aumentar zoom" aria-label="Aumentar zoom">+</button>
+      <button id="ajustar" type="button" title="Ajustar diagrama" aria-label="Ajustar diagrama">↺</button>
+      <button id="tela" type="button" title="Tela cheia" aria-label="Tela cheia">⛶</button>
+      <a href="datapath-completo.svg" download aria-label="Baixar SVG completo">SVG</a>
+      <a href="datapath-completo.pdf" download aria-label="Baixar PDF completo">PDF</a>
+    </nav>
+  </header>
+  <main id="viewport" tabindex="0" aria-label="Datapath completo. Use a roda para zoom, arraste para mover e clique em uma rede para destacar.">
+    <img src="datapath-completo.svg" alt="Datapath completo do microOS: CPU, memórias, multiplexadores, flags, divisor, controle, contexto, proteção e SPI.">
+  </main>
+  <p id="status" role="status" class="sr-only"></p>
+</body>
+</html>

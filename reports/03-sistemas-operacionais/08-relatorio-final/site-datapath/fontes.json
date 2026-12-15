@@ -1,0 +1,78 @@
+{
+  "consultado_em": "2026-12-14",
+  "git_head": "4e1d83cd1c41288bf3b00d1645adfec8595a88ae",
+  "worktree_modificado": true,
+  "nota": "Visão funcional do RTL local; links do histórico podem diferir deste estado.",
+  "fontes": [
+    {
+      "path": "processor/Processor_home_testing/PreemptOS.v",
+      "bytes": 2558,
+      "sha256": "cd45ab3b1ccf85981edb6f691311348aa03f02f7d671b5ff8f311d0089f90c0e"
+    },
+    {
+      "path": "processor/Processor_home_testing/integrated.v",
+      "bytes": 12499,
+      "sha256": "a2fdde3032fa73b78037bf50ed939f52b88de74ef347ab2e77adfcc8270acf58"
+    },
+    {
+      "path": "processor/Processor_home_testing/mux_write_in_reg.v",
+      "bytes": 247,
+      "sha256": "b72169e0ed860d16ba3003aeb143d3178d48d29a723fefc79d481348210f2a53"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/PC_main.v",
+      "bytes": 2998,
+      "sha256": "207f7418d91fdd9deb9523b57a2b375eaa8dea92cf6db4ed4cee011b8b6f7c91"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/InstructionMemory.v",
+      "bytes": 2161,
+      "sha256": "b979f8a43f347b837437e5b50f9f1b69dc5549ad8739b38c9f52d7ed7eba960b"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/registerBank.v",
+      "bytes": 2742,
+      "sha256": "60a0f5867a4564c934b97159cb1cb29b43b786f83600b2bd7c0c6c4571f93d3c"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/ControlUnit.v",
+      "bytes": 2593,
+      "sha256": "a93b799c73adb09b3622515ec70488387c5ef88e4e3fd87b2d3a3a402200c05a"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/CPSR_module.v",
+      "bytes": 1121,
+      "sha256": "e98a20794bc689b302ce93b80697c72298b7b7ca78ba0c92d601d1c502f8838e"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/FlagVerifier.v",
+      "bytes": 1413,
+      "sha256": "3ed04468ced1fb6588d609123fe8504756ec8e5431bf2925c9e41901f187f8c6"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/alu.v",
+      "bytes": 2066,
+      "sha256": "3b84bdfe029318001269a6944370bb5ff689c32f95c82729351d95263099e4ad"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/DataMemory.v",
+      "bytes": 1561,
+      "sha256": "e98baa3eb7b7e5652bc16ced11f359c2d489c617116f970b92fd041ceedd6572"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/software_os_divider.v",
+      "bytes": 1444,
+      "sha256": "eb78586a278b24a09b3bc89e5bffab68e8545aee27f410feaf7233042bcb7cf9"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/software_os_extensions.v",
+      "bytes": 13239,
+      "sha256": "35e8b8a65a7782c31fb0e68fc033278bc6973d98b4a773a78291fc6e07c63b76"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/software_os_spi.v",
+      "bytes": 4940,
+      "sha256": "1e842fe2bc2e208388dbe1c480a0f4ff5ad2140c96a6887171e954b1d4d0990b"
+    }
+  ]
+}

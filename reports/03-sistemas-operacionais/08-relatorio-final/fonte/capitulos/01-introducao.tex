@@ -1,0 +1,17 @@
+\chapter{Introdução}
+Um sistema operacional coordena a execução de programas e o acesso aos recursos de uma máquina. Sua construção em uma plataforma própria permite observar a ligação entre instruções, interrupções, memória e serviços normalmente ocultos pelas bibliotecas de um computador convencional. A experiência também evidencia que a correção de uma aplicação depende do acordo entre linguagem, compilador e processador.
+
+Neste projeto, os trabalhos anteriores de Arquitetura e Organização de Computadores e de Compiladores fornecem, respectivamente, uma CPU ARM-like em Verilog e um compilador C-minus. O laboratório de Sistemas Operacionais acrescenta os mecanismos e o software necessários para executar mais de um programa, preservar seus estados, atender E/S e oferecer uma interface de comandos.
+
+O sistema resultante, denominado microOS, executa seu núcleo em C-minus na CPU da FPGA. O Arduino UNO fornece a comunicação com o usuário e o armazenamento, enquanto o computador apresenta o terminal. A interface de comandos, chamada shell, permite iniciar programas, acompanhar sua execução e trabalhar com arquivos. Assim, o usuário interage com serviços que foram construídos sobre o próprio processador do projeto.
+
+O desenvolvimento partiu de uma versão cooperativa, em que cada tarefa devolvia o controle ao núcleo, até chegar à preempção, que permite interromper um programa durante o cálculo e dar vez a outro. Ao longo do relatório, são apresentados os conceitos que orientaram essa evolução, a organização do sistema e os resultados obtidos em simulação e nas placas.
+
+\chapter{Objetivos}
+\section{Objetivo geral}
+Desenvolver e avaliar um sistema operacional didático em C-minus para o processador do projeto, integrando gerenciamento de processos, memória, arquivos e dispositivos de entrada e saída em uma plataforma FPGA/Arduino.
+
+\section{Objetivos específicos}
+O trabalho busca preservar a CPU e a cadeia de compilação anteriores, estendendo suas interfaces para contexto, chamadas de sistema e interrupção por quantum. Sobre esses mecanismos, pretende criar e alternar processos com dados privados, permitir bloqueio de E/S sem interromper as demais tarefas e carregar imagens compiladas de um catálogo externo à ROM do núcleo.
+
+Também são objetivos oferecer uma shell para iniciar programas e manipular arquivos persistentes, implementar o gerenciamento de arquivos em C-minus e verificar o funcionamento conjunto do compilador, do processador e dos periféricos. Os testes permitem avaliar os recursos consumidos e identificar os pontos que ainda precisam de melhoria.

@@ -1,0 +1,9 @@
+\chapter{Considerações finais}
+O desenvolvimento do microOS reuniu os trabalhos de arquitetura e compiladores em um sistema capaz de executar programas e atender comandos na FPGA. O núcleo em C-minus coordena processos, memória, arquivos e E/S, enquanto o Arduino fornece a comunicação e o armazenamento. A shell torna essa integração visível ao usuário: permite iniciar uma aplicação, enviar seus dados, acompanhar seu estado e manipular arquivos.
+
+A passagem da execução cooperativa para a preemptiva foi um dos principais avanços. Com a preservação do contexto e o quantum, uma tarefa de cálculo pode ser interrompida para que outra execute. Nos testes do modelo e do circuito, os programas mantiveram seus valores e terminaram corretamente. O primeiro lote físico interativo também apresentou todas as saídas esperadas, embora ainda falte a consulta final dos estados.
+
+As dificuldades apareceram principalmente na conservação de valores pelo compilador, no espaço disponível para o núcleo, na troca de contexto e na comunicação entre as placas. A ROM e os blocos de memória da FPGA chegaram ao limite, o que condiciona futuras ampliações. Melhorar a apresentação do terminal, testar a persistência após desligamento completo e executar o lote automático nas placas são os próximos passos. Outra possibilidade é aproximar o catálogo de programas do sistema de arquivos, permitindo trabalhar com executáveis no armazenamento modificável.
+
+\section{Declaração de uso de inteligência artificial}
+Utilizei ferramentas de inteligência artificial como apoio pontual e superficial à geração de trechos de código, especialmente nesta disciplina de Sistemas Operacionais. Todo o código gerado foi analisado por mim, autor deste trabalho, que assumo a responsabilidade pelas decisões de implementação e pela versão apresentada. Também utilizei assistência de IA na organização e redação deste relatório.

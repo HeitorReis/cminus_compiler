@@ -1,0 +1,60 @@
+% !TEX program = pdflatex
+% Formatação adaptada do relatório-base do projeto e do modelo LabAOC fornecido.
+\documentclass[12pt,oneside,a4paper,english,brazilian]{abntex2}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{indentfirst,microtype,graphicx,xcolor,array,tabularx,booktabs,longtable,float,pdflscape}
+\usepackage{listings}
+\usepackage[brazilian,hyperpageref]{backref}
+\usepackage[alf]{abntex2cite}
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+\renewcommand{\backref}{}
+\renewcommand*{\backrefalt}[4]{\ifcase #1\or Citado na página #2.\else Citado #1 vezes nas páginas #2.\fi}
+\definecolor{azul}{RGB}{25,65,105}
+\hypersetup{colorlinks=true,linkcolor=azul,citecolor=azul,urlcolor=azul,
+ pdftitle={microOS: sistema operacional em C-minus para FPGA},
+ pdfauthor={Heitor Gabriel Barroso Reis},hypertexnames=false}
+\urlstyle{tt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.3cm}
+\setlength{\parskip}{0.15cm}
+\lstdefinelanguage{terminal}{}
+\renewcommand{\lstlistingname}{Listagem}
+\lstset{language=terminal,basicstyle=\ttfamily\footnotesize,breaklines=true,
+ columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,
+ rulecolor=\color{black!20},backgroundcolor=\color{black!2},captionpos=b}
+\newcommand{\comando}[1]{\texttt{#1}}
+\newcommand{\fonteautor}{\legend{Fonte: elaboração do autor a partir da implementação atual.}}
+\titulo{microOS: Sistema Operacional em C-minus\\para um Processador em FPGA}
+\autor{Heitor Gabriel Barroso Reis}
+\local{São José dos Campos - Brasil}
+\data{Dezembro de 2026}
+\instituicao{Universidade Federal de São Paulo - UNIFESP\par
+ Instituto de Ciência e Tecnologia - Campus São José dos Campos}
+\tipotrabalho{Relatório técnico}
+\preambulo{Relatório apresentado à Universidade Federal de São Paulo como parte dos requisitos da disciplina Laboratório de Sistemas Computacionais: Sistemas Operacionais.}
+
+\begin{document}
+\selectlanguage{brazilian}
+\frenchspacing
+\imprimircapa
+\imprimirfolhaderosto*{}
+\begin{resumo}
+Este trabalho apresenta o microOS, sistema operacional didático escrito em C-minus para o processador ARM-like desenvolvido em FPGA. O projeto dá continuidade aos laboratórios de arquitetura de computadores e compiladores, acrescentando gerenciamento de processos, memória, arquivos e entrada e saída. O desenvolvimento partiu de uma execução cooperativa e chegou à alternância preemptiva, com preservação de contexto e carregamento de programas. A CPU da FPGA executa o núcleo, a shell e as aplicações, enquanto um Arduino UNO fornece a comunicação com o terminal, o armazenamento em EEPROM e o catálogo de programas em flash. A versão atual oferece vinte programas compilados e permite até dez processos de usuário ao mesmo tempo. A avaliação combinou testes de software, simulação do processador, compilação no Quartus e ensaios nas placas. Os lotes simulados apresentaram os resultados esperados e terminaram corretamente. No primeiro lote físico interativo, as dezesseis saídas numéricas também foram recebidas, restando confirmar os estados finais e testar a versão automática nas placas. O relatório descreve a organização do sistema, as soluções adotadas e as melhorias ainda necessárias, especialmente no uso da memória, na persistência e na apresentação do terminal.
+
+\vspace{\onelineskip}
+\noindent\textbf{Palavras-chave}: Sistemas operacionais. C-minus. FPGA. Preempção. Processos. Sistemas de arquivos.
+\end{resumo}
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\textual
+\input{capitulos/01-introducao}
+\input{capitulos/02-fundamentacao}
+\input{capitulos/03-desenvolvimento}
+\input{capitulos/04-resultados}
+\input{capitulos/05-conclusao}
+\postextual
+\bibliographystyle{abntex2-alf}
+\bibliography{referencias}
+\end{document}

@@ -1,0 +1,31 @@
+{
+  "data": "2026-12-14",
+  "paginas": 26,
+  "citacoes_resolvidas": 9,
+  "referencias_internas_resolvidas": 12,
+  "figuras_vetoriais": 4,
+  "fontes_sha256_conferidas": 37,
+  "latex_sem_overfull_ou_referencias_indefinidas": true,
+  "pdf_sha256": "a34fcf551fcaa60c42927a5bf1dd47e081e1938d4af7375cd792e95225402799",
+  "nota": "A inspeção visual e o ensaio de navegador são registrados separadamente no README. Não executa regressões do SO.",
+  "datapath_completo_blocos": 42,
+  "datapath_completo_segmentos": 125,
+  "navegador_local": "Título único, sem h2/h3/cards, zoom, ajuste, arraste, 390px e downloads aprovados.",
+  "revisao_setas": {
+    "data": "2026-12-14",
+    "conexoes_preservadas": 125,
+    "chegadas_verificadas": 125,
+    "pontas_tamanho_fixo": true,
+    "contato_mux_inclinado": true,
+    "retornos_180_graus": 0,
+    "inspecao_visual": "Recorte ampliado em PDF e SVG no navegador; zoom sem erro JS."
+  },
+  "revisao_visual": "PDF de 26 páginas: paginação, figuras, sessão da shell e conclusão conferidas; sem legenda isolada.",
+  "revisao_redacao": {
+    "apendice_a_removido": true,
+    "componentes_apresentados_por_responsabilidade": true,
+    "comentarios_de_revisao_retirados": true,
+    "declaracao_ia_preservada_byte_a_byte": true,
+    "declaracao_ia_sha256": "efb49a9cd61156652aa607a14f89c5aa6cb0ff5af880def05b68b02477786a72"
+  }
+}

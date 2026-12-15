@@ -1,0 +1,91 @@
+\chapter{Resultados obtidos e discussão}
+\section{Avaliação do sistema}
+Os testes acompanharam a integração do software com o processador e os periféricos. Primeiro, os programas compilados foram executados em um modelo de instruções. Depois, a descrição do processador em Verilog foi simulada no ModelSim, e os resultados foram comparados com os valores esperados para cada programa. A compilação no Quartus permitiu verificar se o circuito cabia na FPGA e atendia às restrições de temporização. Por fim, os ensaios nas placas mostraram o funcionamento da comunicação e da interface de comandos.
+
+Na etapa registrada em 3 de novembro de 2026, foram aprovados 60 testes de software, 45 cenários de execução da CPU e 55 verificações de controle do circuito. Também passaram os testes de análise do compilador, do montador e da integração com o núcleo. As próximas seções apresentam os principais resultados dessas verificações e dos ensaios físicos.
+
+\section{Execução de programas e preempção}
+A Tabela~\ref{tab:programas} reúne os programas e seus resultados esperados. Nas versões automáticas, os valores de entrada já estão definidos no código C-minus, permitindo repetir o lote sem digitação. Os dez programas produzem dezesseis números ao todo, pois a ordenação e a multiplicação de matrizes apresentam mais de um resultado.
+
+\begin{table}[H]\centering\small
+\caption{Programas do catálogo e resultados de referência}\label{tab:programas}
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}p{2.5cm}p{2.5cm}X@{}}\toprule
+Programa & Automático & Entrada de teste & Saída esperada \\\midrule
+\comando{soma} & \comando{asoma} & 10 & 55 \\
+\comando{fat} & \comando{afat} & 5 & 120 \\
+\comando{fib} & \comando{afib} & 10 & 55 \\
+\comando{primo} & \comando{aprimo} & 29 & 1 \\
+\comando{maior} & \comando{amaior} & Sem entrada & 25 \\
+\comando{busca} & \comando{abusca} & 15 & 4 \\
+\comando{bubble} & \comando{abubble} & Sem entrada & 1, 2, 3, 7, 8, 9 \\
+\comando{mdc} & \comando{amdc} & 48 e 18 & 6 \\
+\comando{matriz} & \comando{amatriz} & Sem entrada & 100 e 30 \\
+\comando{carga} & \comando{acarga} & Sem entrada & 4992 \\\bottomrule
+\end{tabularx}
+\fonteautor
+\end{table}
+
+No modelo, o lote automático começou por \comando{acarga}, com PID 1. Embora tenha sido o primeiro a executar, esse processo sofreu 14 interrupções de quantum e terminou depois dos outros nove. O resultado mostra o efeito da preempção: os programas menores conseguiram concluir seu trabalho enquanto a tarefa de carga ainda fazia seus cálculos.
+
+Os lotes interativo e automático produziram os valores esperados tanto no modelo quanto na simulação do circuito. Nos dois casos, os dez processos terminaram com código zero. No ambiente simulado, o lote automático levou aproximadamente 425 ms e o interativo, 532 ms. Esses valores descrevem o teste de simulação; o tempo de resposta da montagem real ainda precisa ser medido.
+
+O teste de \comando{fork} no modelo confirmou os retornos diferentes no pai e no filho, a identificação do processo pai e a independência dos dados. Alterar uma variável global ou um vetor local em uma cópia preservou os valores da outra. A cópia de contexto e a tradução de endereços também foram verificadas no circuito simulado. Falta executar esse programa de teste nas placas.
+
+\section{Funcionamento nas placas}
+No primeiro lote preemptivo interativo, realizado em 2 de novembro de 2026, as dezesseis saídas da Tabela~\ref{tab:programas} chegaram ao terminal com os valores esperados. Foi utilizada a versão anterior à inclusão dos programas automáticos, na qual \comando{soma} recebia PID 1 e \comando{carga}, PID 10.
+
+Durante os cálculos, foi possível usar \comando{ls} e \comando{cat demo} e enviar entradas aos processos pela shell. A consulta \comando{ps} ocorreu antes das últimas saídas, quando algumas tarefas ainda aguardavam a retomada após E/S. Para completar esse ensaio, falta consultar seus estados depois do último resultado. As Listagens~\ref{lst:bancada} e \ref{lst:spi} mostram trechos da sessão.
+
+\begin{lstlisting}[caption={Últimas saídas do lote físico na ordem antiga de PIDs},label={lst:bancada}]
+/$ OUTPUT pid=7 token=6 value=9
+OUTPUT pid=8 token=1 value=6
+OUTPUT pid=10 token=1 value=4992
+\end{lstlisting}
+\legend{Fonte: registros do terminal no ensaio de 2 de novembro de 2026.}
+
+No início da sessão, a comunicação registrou quadros inválidos e depois se recuperou. Também apareceram resultados numéricos no meio de mensagens da shell, porque as duas saídas compartilham o terminal. Os cálculos permaneceram corretos, mas a leitura ficou prejudicada. Organizar o envio de linhas completas é uma melhoria importante para a interface.
+
+\begin{lstlisting}[caption={Diagnóstico SPI observado no início do ensaio},label={lst:spi}]
+WARN SPI_BAD bad=113 rx=165,90
+microOS C- preempt v3
+$> PID 0: comando 0 concluido com sucesso
+/$ INFO SPI_RECOVERED
+\end{lstlisting}
+\legend{Fonte: registros do terminal no mesmo ensaio.}
+
+Na versão cooperativa, a shell permitiu ler, editar, salvar e copiar arquivos nas placas. Um dos testes gravou o texto \comando{ola}, com quatro bytes ao incluir a quebra de linha, e mostrou o mesmo conteúdo na cópia. Em uma demonstração anterior, o caractere A, de código 65, foi recuperado após reinício. O próximo passo para avaliar a persistência é repetir as operações após um desligamento completo.
+
+O lote automático e a nova ordem de criação já foram avaliados em simulação e ainda aguardam execução nas placas. Também resta registrar uma sessão física completa de execução individual e dos comandos de renomear e remover arquivos.
+
+\section{Arquivos, memória e tratamento de falhas}
+No modelo, os testes de arquivos abrangeram edição, cópia, cancelamento, renomeação, remoção e leitura após reinício, mantendo os blocos armazenados entre as execuções. As operações também funcionaram enquanto o programa \comando{carga} avançava, exercitando o atendimento simultâneo da shell e dos usuários.
+
+O firmware de E/S foi testado em C++ com modelos dos dispositivos SPI, UART e EEPROM. Esses testes acompanharam o envio de palavras de 32 bits, as filas e a recuperação dos bancos quando uma gravação era interrompida. Na montagem real, ainda precisam ser avaliados o corte de alimentação durante a escrita e o desgaste do armazenamento com o uso.
+
+O carregador recusou programas com tamanho negativo no cabeçalho ou erro na soma de verificação. Nos testes de proteção, o acesso de um usuário a um dispositivo privilegiado ou ao endereço zero encerrou o processo com erro -14, e a shell continuou disponível. A simulação do circuito também verificou contexto, indicadores de condição, divisão, temporizador e limites de código e dados.
+
+\section{Síntese, ocupação e temporização}
+A compilação para o EP4CE10 foi concluída com sucesso. A Tabela~\ref{tab:recursos} reúne os recursos utilizados, a partir do relatório de ajuste do Quartus de 25 de novembro de 2026, da imagem do núcleo e da compilação do firmware. A memória é o principal limite da montagem: todos os 46 blocos M9K estão ocupados, embora a lógica utilize uma parcela menor da FPGA.
+
+\begin{table}[H]\centering\small
+\caption{Ocupação registrada do perfil preemptivo}\label{tab:recursos}
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}\toprule
+Recurso & Utilizado & Disponível \\\midrule
+Elementos lógicos & 3765 & 10320 \\
+Registradores & 1997 & -- \\
+Bits lógicos de memória & 376832 & 423936 \\
+Blocos M9K & 46 & 46 \\
+ROM do núcleo, palavras & 8192 & 8192 \\
+Imagem de dados estáticos, palavras & 1489 & 1536 \\
+Flash do firmware UNO, bytes & 20820 & 32256 \\
+SRAM estática do firmware UNO, bytes & 1351 & 2048 \\\bottomrule
+\end{tabularx}
+\legend{Fonte: relatórios do Quartus e de compilação do núcleo e do firmware. A SRAM indicada corresponde à alocação estática.}
+\end{table}
+
+Na análise de temporização, o TimeQuest apresentou margens de \emph{setup} de 2,292 ns em CLOCK\_50 e 4,082 ns em CPU, na condição lenta a 85~$^{\circ}$C. Os trinta resumos avaliados tiveram margens não negativas, com \emph{hold} mínimo de 0,165 ns. Esses resultados atendem às restrições internas do circuito. A comunicação SPI externa ainda depende da avaliação dos cabos e da conversão de níveis na bancada.
+
+A compilação terminou sem erros e com doze avisos, relacionados a lógica removida ou constante, à implementação da ROM e a atribuições elétricas incompletas. Os ajustes elétricos e a estabilidade da comunicação permanecem entre os pontos a verificar nas placas.
+
+\section{Limitações e melhorias}
+O espaço de instruções do núcleo e os blocos de memória da FPGA estão no limite. Aumentar capacidade de arquivos, pilhas ou aplicações exige rever alocação, código e síntese. O cache único introduz recargas entre imagens; um quantum em instruções não fornece garantia de prazo em tempo real. O núcleo privilegiado também não tem preempção própria.

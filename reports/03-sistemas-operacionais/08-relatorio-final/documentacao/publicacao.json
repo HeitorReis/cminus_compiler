@@ -1,0 +1,32 @@
+{
+  "verificado_em": "2026-12-14",
+  "site": "https://heitorreis.github.io/microos-datapath/",
+  "repositorio": "https://github.com/HeitorReis/microos-datapath",
+  "commit_conteudo_site": "69fe7c8aba7f77b9541cf2d3fc4702675869b5d2",
+  "commit_readme_publicacao": "4bcd907f3b40e86b641e3e8b1f839edb59f5d486",
+  "workflow_inicial": 49418253085,
+  "origem": "main / (root)",
+  "https": true,
+  "arquivos_http200_equivalentes_apos_normalizar_fim_de_linha": [
+    "index.html",
+    "app.js",
+    "style.css",
+    "fontes.json",
+    "datapath.svg"
+  ],
+  "interacao_navegador": "Percurso Voltar ao kernel selecionado e retornado à visão completa; site mantido aberto.",
+  "commit_atual": "63b8fe834e4028aa5aa36c2612ecf29da998962f",
+  "titulo_atual": "datapath microos Heitor Reis",
+  "arquivos_versao_completa_http200": [
+    "index.html",
+    "app.js",
+    "style.css",
+    "datapath-completo.svg",
+    "datapath-redes.json",
+    "datapath-completo.pdf"
+  ],
+  "zoom_publico_conferido": true,
+  "commit_anterior_setas": "53628f0bf2cdcb2d5ca13820b51a362208530276",
+  "setas_corrigidas_em": "2026-12-14",
+  "setas_svg_pdf_redes_http200_conferidos": true
+}

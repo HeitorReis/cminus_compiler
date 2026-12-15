@@ -1,0 +1,196 @@
+\chapter{Desenvolvimento}
+\section{Arquitetura e evolução do sistema}
+A organização do microOS acompanha as tarefas que o sistema precisa realizar. O núcleo coordena os serviços e os arquivos; o gerenciador de processos escolhe quem executa; o carregador prepara o programa escolhido; e a shell e o editor atendem os comandos do usuário. Esses componentes são escritos em C-minus e executados pela CPU da FPGA \cite{repositorio}.
+
+O processador fornece as operações de cálculo e acesso à memória. Suas extensões permitem salvar o contexto, interromper um programa e retomar outro. Já a interface SPI e o firmware de E/S do Arduino transportam os pedidos e atendem o terminal, a EEPROM e o catálogo de programas. A Figura~\ref{fig:responsabilidades} mostra como essas responsabilidades se distribuem entre os equipamentos.
+
+\begin{figure}[H]\centering
+\caption{Responsabilidades durante a operação do microOS}\label{fig:responsabilidades}
+\includegraphics[width=\textwidth]{figuras/responsabilidades.pdf}
+\fonteautor
+\end{figure}
+
+Na primeira versão, as tarefas já faziam parte do programa do núcleo e a execução era cooperativa. Essa etapa permitiu desenvolver a troca de contexto e a espera por E/S. Em seguida vieram o catálogo, o carregador, a memória de cada processo e a preempção. A versão atual oferece dez programas interativos e dez versões automáticas, com espaço para até dez processos de usuário ao mesmo tempo.
+
+Ao longo do desenvolvimento, uma tentativa de concentrar decisões no hardware e no PC deu lugar ao núcleo em C-minus. Com essa mudança, o processador do projeto passou a executar o gerenciamento do SO. A versão cooperativa foi preservada, com sua própria configuração, como etapa anterior à preemptiva.
+
+\section{Alterações de hardware e inicialização}
+\subsection{Caminho de dados e mecanismos do SO}
+A Figura~\ref{fig:datapath} apresenta uma visão resumida do caminho de dados. A CPU busca as instruções na ROM do núcleo ou no cache de usuário, identifica a operação e utiliza os registradores, a ULA e a memória para executá-la. As extensões acrescentadas ao processador cuidam da interrupção e da troca de contexto, enquanto o gerenciador de processos escolhe a próxima tarefa. O desenho completo pode ser consultado on-line \cite{datapath}.
+
+
+
+O contexto contém 35 palavras: os registradores r0 a r31, o PC de continuação, o registrador de ligação e os indicadores de condição. Preservar somente o PC perderia valores intermediários e o estado de comparações. O mecanismo de troca suspende a execução, grava o contexto de origem e carrega o destino em uma sequência controlada.
+
+As extensões do perfil preemptivo estão resumidas na Tabela~\ref{tab:primitivas}. O núcleo usa também as operações compartilhadas de troca de contexto e consulta/envio de palavras. Leituras e escritas auxiliares de RAM são traduzidas para instruções comuns de memória.
+
+\begin{table}[H]\centering\small
+\caption{Primitivas adicionais do perfil preemptivo}\label{tab:primitivas}
+\begin{tabularx}{\textwidth}{@{}p{2cm}X@{}}\toprule
+Primitiva & Função \\\midrule
+\comando{arm} & Define o destino do contexto interrompido e o contexto do núcleo. \\
+\comando{map} & Seleciona a base física de dados do processo. \\
+\comando{install} & Escreve uma palavra no cache de instruções de usuário. \\
+\comando{trap} & Solicita serviço ao núcleo, com operação em r1 e argumento em r2. \\
+\comando{cause} & Informa retorno por quantum (0), chamada de sistema (1) ou falha (2). \\
+\comando{lit} & Carrega literal da RAM física; uso compacto restrito ao núcleo. \\\bottomrule
+\end{tabularx}
+\fonteautor
+\end{table}
+
+Cada turno de usuário dura, por padrão, 1000 instruções concluídas. O contador acompanha a execução, de modo que o tempo gasto esperando uma divisão terminar não consome o quantum. As instruções condicionais também contam, mesmo quando sua condição é falsa. Ao receber uma chamada de sistema, o núcleo guarda a continuação em PC+1; na interrupção por quantum ou falha, guarda a próxima instrução ainda não executada. Durante o atendimento, o próprio núcleo permanece no controle da CPU.
+
+A leitura de instruções e a atualização do PC foram ajustadas para trabalhar de forma coordenada com o clock de 50 MHz. Um registro adicional estabiliza a instrução antes de sua execução. No divisor, a troca de contexto aguarda o fim do cálculo. Esses cuidados permitiram corrigir os problemas de temporização encontrados na integração.
+
+\subsection{Inicialização}
+Antes do uso, o compilador gera as imagens do núcleo e dos programas, e o Quartus prepara a configuração da FPGA. Após o reset, o núcleo inicializa os estados dos processos e a comunicação, prepara a shell e começa a atender os serviços. A shell consulta o console e tenta montar o volume de arquivos. Se a montagem falhar, apresenta o erro ao usuário e conserva o conteúdo armazenado.
+
+O núcleo já está na memória da FPGA quando a execução começa. Por isso, a inicialização é feita por suas próprias rotinas, sem uma BIOS separada para buscá-lo em disco. O carregador entra em ação depois, quando o usuário escolhe um programa do catálogo.
+
+A montagem utiliza o Cyclone IV EP4CE10E22C8 e um Arduino UNO, ligados por SPI. O terminal se comunica com o UNO por USB serial a 115200 baud. A conexão entre as placas inclui conversão de níveis de tensão, necessária para compatibilizar seus sinais.
+
+\section{Integração com o compilador}
+O compilador reúne o núcleo, o gerenciador de processos e a shell em um único programa, junto com as mensagens do sistema. A tradução passa pela representação intermediária, pelo assembly e pelo código de máquina, até produzir o conteúdo das memórias. Os programas do catálogo são compilados separadamente, para que o carregador possa prepará-los quando forem escolhidos.
+
+Funções de apoio permitem que o núcleo acione os mecanismos especiais do processador a partir do C-minus. Para as aplicações, pequenas funções de chamada de sistema oferecem entrada, saída e término por \comando{trap}. Assim, o núcleo pode acessar a memória física e os dispositivos, enquanto cada aplicação trabalha em seu próprio espaço de dados.
+
+A integração exigiu correções na geração de código para conservar os valores usados depois de chamadas e desvios. Também foi necessário reduzir o espaço ocupado por constantes grandes. A carga compacta de literais ajudou o núcleo a caber na ROM de 8192 instruções.
+
+Cada programa compilado leva um cabeçalho com nome, identificação do formato, tamanho, ponto inicial de execução e quantidade de dados. Uma soma de verificação ajuda a identificar erros na transferência. Antes de executar, o carregador confere essas informações e recusa imagens que ultrapassem os limites previstos.
+
+\section{Gerenciamento de processos}
+\subsection{Identificação, estados e contexto}
+O PID 0 identifica a shell; PIDs 1 a 10 são de usuário. O identificador 11 é reservado aos pedidos do carregador e não representa uma tarefa escalonável. A estrutura de controle usa vetores C-minus para estado, pai, imagem, entrada, tamanho, verificação, chamada pendente e código de saída, além de um banco de 350 palavras para os dez contextos de usuário.
+
+Os estados e suas transições estão na Tabela~\ref{tab:estados}. Durante a criação de um lote, o estado preparado mantém os programas reservados até que todos possam ser liberados. Depois do término e da conclusão dos pedidos pendentes, a posição e seu PID ficam disponíveis para uma nova execução.
+
+\begin{table}[H]\centering\small
+\caption{Estados mantidos pelo núcleo}\label{tab:estados}
+\begin{tabularx}{\textwidth}{@{}p{2.8cm}X@{}}\toprule
+Estado & Transições relevantes \\\midrule
+Livre (0) & A criação reserva uma posição disponível. \\
+Pronto (1) & O escalonador pode despachar; uma conclusão de E/S pode torná-lo pronto. \\
+Executando (2) & Quantum devolve a pronto; syscall pode bloquear ou encerrar. \\
+Bloqueado (3) & Aguarda entrada ou conclusão de uma operação. \\
+Encerrado (4) & Conserva resultado de término; a posição pode ser reutilizada. \\
+Preparado (5) & Estado transitório de montagem de um lote, antes de liberar seus processos. \\\bottomrule
+\end{tabularx}
+\fonteautor
+\end{table}
+
+O escalonador percorre a shell e os usuários prontos em ordem circular, continuando de onde parou. Quando escolhe um processo, verifica se seu código está no cache, recupera o contexto e configura a região de memória correspondente. A CPU então retoma o programa. Quando o controle volta ao núcleo, o gerenciador identifica o motivo e atualiza seu estado.
+
+Como existe uma única CPU, os programas avançam em turnos. A shell também participa dessa alternância, mas devolve o controle ao bloquear ou ceder a execução. O quantum interrompe os programas de usuário.
+
+\subsection{Chamadas de sistema e bloqueio}
+A interface de usuário oferece entrada (operação 1), saída (2), término (3), \comando{fork} (4) e cessão voluntária (5). Os argumentos entram por r1/r2 e o retorno é entregue em r0. Uma operação desconhecida recebe erro -38. Uma falha de proteção encerra o usuário com -14, permitindo que o núcleo continue atendendo a shell.
+
+Quando um programa chama \comando{input()}, fica bloqueado até receber um valor. O usuário o fornece pela shell com \comando{send PID VALOR}, e o núcleo prepara sua retomada. Enquanto isso, a CPU pode atender outros processos. Em \comando{output()}, o programa aguarda a confirmação da saída antes de continuar; por isso, ainda pode aparecer como pronto no \comando{ps} depois de imprimir seu último resultado, até executar o término.
+
+\subsection{Criação, carga e fork}
+Ao receber \comando{run NOME}, o carregador procura o programa no catálogo, confere seu cabeçalho e prepara 64 palavras de dados e 32 de pilha. O contexto começa com SP e FP em 159 e o PC no ponto inicial do código de usuário. A shell informa o PID criado, pelo qual sua execução pode ser acompanhada.
+
+O carregador recebe código em blocos de 32 palavras e escreve o cache com \comando{install}. Seu progresso é distribuído entre iterações do laço de serviço, com buffers separados dos da shell. Depois da carga, compara a soma calculada com a do cabeçalho e só então permite executar a imagem. Como há um único cache, trocar para uma imagem diferente pode exigir nova transferência SPI. Processos da mesma imagem podem reutilizar o código residente, mantendo seus dados privados.
+
+Com \comando{fork()}, um processo cria uma cópia de sua execução. O núcleo copia as 96 palavras de dados e pilha e as 35 palavras do contexto para uma posição livre. O pai recebe o PID do filho, e o filho recebe zero; ambos continuam a partir do mesmo ponto, com dados independentes. Os ponteiros conservam seus endereços virtuais e passam a acessar a partição correspondente a cada processo. Essa implementação oferece a criação da cópia, sem os serviços \comando{wait} e \comando{exec} de Unix. Seu teste utiliza um programa próprio, separado dos dez programas do catálogo.
+
+\section{Gerenciamento de memória}
+A ROM do núcleo possui 8192 palavras e o cache de instruções possui 512, mapeadas no PC de 8192 a 8703. A RAM física contém 3072 palavras de 32 bits. A Figura~\ref{fig:memoria} mostra as regiões; todos os endereços de RAM do diagrama são índices de palavras, não bytes.
+
+\begin{figure}[H]\centering
+\caption{Organização da RAM física e tradução de dados de usuário}\label{fig:memoria}
+\includegraphics[width=\textwidth]{figuras/memoria.pdf}
+\fonteautor
+\end{figure}
+
+As posições de usuário têm 96 palavras cada: 64 para globais/literais e 32 para pilha. O endereço virtual permitido é de 64 a 159; a tradução é
+\begin{equation}
+ A_{\mathrm{fisico}}=1536+96(\mathrm{PID}-1)+(A_{\mathrm{virtual}}-64).
+\end{equation}
+Assim, o endereço virtual 64 do PID 1 corresponde à posição física 1536; o mesmo endereço do PID 2 corresponde a 1632. O processo continua utilizando o mesmo ponteiro após uma cópia por \comando{fork}.
+
+O hardware verifica se os acessos permanecem na região do processo e reserva as operações privilegiadas ao núcleo. Dentro de cada partição, porém, dados e pilha compartilham o mesmo espaço: uma pilha maior que a área prevista pode sobrescrever os dados da própria aplicação. Nos testes realizados, os programas utilizaram até 20 palavras de dados e 14 de pilha, abaixo dos limites de 64 e 32.
+
+A faixa 0--63 fica reservada, e os dados estáticos começam no endereço 64, antes das partições de usuário. A imagem estática do núcleo ocupa 1489 palavras. Shell e núcleo têm pilhas próprias, de 288 palavras cada, e toda essa organização é definida antes da execução, sem alocação dinâmica de \emph{heap}.
+
+\section{Gerenciamento de arquivos}
+\subsection{Volume lógico e metadados}
+O módulo de arquivos C-minus controla nomes, abertura, tamanho e operações. O dispositivo oferece sete blocos lógicos de 64 bytes. O bloco 0 contém metadados; os blocos 1 a 4 guardam o conteúdo dos quatro arquivos, um bloco fixo por entrada. Os dois blocos restantes não ampliam o limite de quatro arquivos no formato implementado.
+
+Cada entrada guarda o nome, o tamanho e uma indicação de uso em dez bytes. O nome pode ter até sete caracteres e o conteúdo, até 64 bytes. Todos os arquivos ficam em um único diretório, representado por \comando{/}. Durante o processamento em C-minus, os bytes são guardados como inteiros na RAM e convertidos novamente para bytes ao serem armazenados na EEPROM.
+
+Na montagem do volume, o módulo de arquivos lê os metadados e confere nomes, tamanhos e entradas repetidas. Durante o uso, acompanha os arquivos abertos e organiza o acesso aos buffers compartilhados. A leitura começa no primeiro byte, e a escrita substitui o conteúdo inteiro. Essa organização dispensa cursores de leitura e escrita e mantém o gerenciamento pequeno o suficiente para a plataforma.
+
+Criar uma entrada procura uma posição livre e persiste metadados. Escrever persiste o bloco de dados e, em seguida, o tamanho nos metadados. Renomear modifica o nome e recusa destino existente. Remover libera a entrada, sem oferecer recuperação por lixeira. O procedimento de formatação inicializa o dispositivo e os metadados mediante confirmação explícita na shell.
+
+\subsection{EEPROM e recuperação de gravações}
+A EEPROM de 1024 bytes do UNO é organizada em dois bancos de 512. Cada banco utiliza oito bytes de cabeçalho e 448 de carga útil, correspondentes aos sete blocos. O cabeçalho inclui marcador de validade, assinatura, versão, sequência e CRC-16.
+
+Para atualizar um bloco, o firmware de E/S prepara uma nova cópia no outro banco, grava o conteúdo e o verifica antes de marcá-lo como válido. Na montagem, as sequências e os códigos de verificação permitem escolher a cópia a utilizar. A Figura~\ref{fig:eeprom} mostra as etapas dessa gravação.
+
+\begin{figure}[H]\centering
+\caption{Bancos EEPROM e sequência de publicação de uma imagem}\label{fig:eeprom}
+\includegraphics[width=\textwidth]{figuras/eeprom.pdf}
+\fonteautor
+\end{figure}
+
+O uso de dois bancos protege a atualização feita pelo dispositivo. Uma escrita de arquivo, porém, ainda pode exigir duas etapas: alterar o conteúdo e depois seu tamanho. Uma interrupção entre elas pode deixar a operação incompleta. A recuperação de conteúdo após reinício já foi observada nas placas; ainda faltam os testes com corte completo de alimentação e a avaliação do desgaste da EEPROM.
+
+\subsection{Arquivos e catálogo de executáveis}
+Os arquivos de texto ficam no volume EEPROM, enquanto as vinte imagens compiladas ficam em \comando{PROGMEM}, na flash do UNO. A shell \comando{nano} cria texto, não traduz C-minus em código nativo. \comando{mv} e \comando{rm} alteram arquivos, sem modificar o catálogo. Adicionar, excluir ou renomear um executável exige reconstruir/programar o catálogo fora da operação normal.
+
+Essa separação aproveita a flash para os programas e reserva a EEPROM aos arquivos editáveis. Em contrapartida, o usuário não consegue transformar um texto criado na shell em um novo executável durante a operação.
+
+\section{Gerenciamento de E/S e comunicação}
+\subsection{Transporte SPI e pedidos de serviço}
+O enlace utiliza SPI modo 0 a 125 kHz. Cada quadro tem 64 bits: assinatura de dois bytes, sinalizadores, uma palavra de 32 bits e CRC-8. O transporte utiliza confirmação e alternância de sequência para controlar o envio. Sinais externos são sincronizados no domínio de 50 MHz; a liberação elétrica de MISO acompanha a seleção física do dispositivo.
+
+Acima desse enlace, os pedidos seguem o cabeçalho \comando{C0/op/PID/token}. As respostas usam \comando{D0/op/PID/token}, status e eventual carga útil. Há operações de entrada/saída, leitura e escrita de bloco, formatação, texto/linha, versão do console e consulta de cabeçalho, código e dados do catálogo. Cargas de código/dados nativos mantêm palavras de 32 bits, enquanto os blocos de arquivo validam valores de byte.
+
+O núcleo acompanha os pedidos pendentes e utiliza os tokens para reconhecer suas respostas. A consulta à comunicação recebe uma quantidade limitada de palavras por vez, para que os outros serviços também avancem. A shell e o carregador possuem buffers separados, de 64 e 32 palavras. Se ocorrer uma falha no transporte, os pedidos em espera recebem um erro de E/S.
+
+O firmware de E/S organiza as filas, a comunicação serial e o acesso ao armazenamento. O núcleo continua responsável por escolher os processos e interpretar os arquivos. Para testar essa integração, os dispositivos podem ser representados por modelos de SPI, UART e EEPROM.
+
+\section{Shell e utilização}
+A shell lê uma linha ASCII de até 63 caracteres, separa comando e argumentos, valida a sintaxe e chama as rotinas em C-minus. Os comandos são minúsculos e não há encadeamento, redirecionamento ou expansão de padrões. A Tabela~\ref{tab:comandos} organiza os dezoito comandos. Em \comando{cd}, somente \comando{/}, \comando{.} e \comando{..} são aceitos, todos permanecendo na raiz.
+
+\begin{table}[H]\centering\small
+\caption{Interface de comandos do perfil atual}\label{tab:comandos}
+\begin{tabularx}{\textwidth}{@{}p{4.7cm}X@{}}\toprule
+Comandos & Finalidade \\\midrule
+\comando{help}, \comando{pwd}, \comando{cd} & Ajuda e navegação na raiz única. \\
+\comando{ls}, \comando{cat}, \comando{nano} & Listar, ler e editar/criar arquivos de texto. \\
+\comando{cp}, \comando{mv}, \comando{rm} & Copiar, renomear e remover arquivos. \\
+\comando{mount}, \comando{format} & Montar e formatar o volume. \\
+\comando{progs}, \comando{run}, \comando{send}, \comando{ps} & Consultar catálogo, criar processos, fornecer entrada e ver estados. \\
+\comando{regs}, \comando{mem}, \comando{exit} & Inspecionar contexto da shell, buffer de metadados e encerrar a shell. \\\bottomrule
+\end{tabularx}
+\fonteautor
+\end{table}
+
+No editor \comando{nano}, cada linha digitada é acrescentada ao texto, incluindo a quebra de linha no limite de 64 bytes. O comando \comando{.c} limpa o texto, \comando{.w} salva e sai e \comando{.q} descarta as mudanças. A cópia sobre um arquivo existente e a formatação pedem confirmação; a remoção é imediata.
+
+Para executar um lote, \comando{run all} prepara as dez imagens interativas, enquanto \comando{run auto} usa as dez versões com entradas definidas no próprio programa. Após a inicialização, \comando{carga/acarga} recebe PID 1 e as demais vêm a seguir. Nas versões interativas, \comando{send PID VALOR} fornece a entrada ao processo que estiver aguardando.
+
+A Listagem~\ref{lst:uso} mostra a criação e o uso de um arquivo, seguidos da execução de um programa. Nesse exemplo, o volume já está montado e \comando{soma} é o primeiro processo criado. Em outras sessões, deve-se usar o PID informado pela shell.
+\begin{lstlisting}[captionpos=t,caption={Exemplo de uso da shell para arquivo e processo individual},label={lst:uso}]
+help
+nano nota
+ola
+.w
+cat nota
+mv nota nova
+rm nova
+run soma
+ps
+send 1 10
+ps
+\end{lstlisting}
+
+\begin{landscape}
+\begin{figure}[p]\centering
+\caption{Visão funcional do datapath com extensões para o SO}\label{fig:datapath}
+\includegraphics[width=20.7cm]{figuras/datapath.pdf}
+\legend{Fonte: O autor. Visão resumida dos caminhos de execução, dados e troca de contexto.}
+\end{figure}
+\end{landscape}

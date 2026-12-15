@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" role="img" aria-labelledby="titulo desc">
+<title id="titulo">memoria: microOS</title>
+<desc id="desc">Diagrama funcional da implementação. Os blocos do datapath levam às respectivas descrições na página.</desc>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#516a7c"/></marker></defs>
+<rect width="1040" height="440" fill="white"/>
+<text x="25" y="28" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#17334d">RAM física: endereços em palavras</text>
+<a href="#m0" class="bloco" data-node="m0" aria-label="0 a 63"><rect x="25" y="50" width="490" height="59" rx="9" fill="#eaf2fa" stroke="#516a7c" stroke-width="1.3"/>
+<text x="270.0" y="77" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17334d">0 a 63</text>
+</a>
+<text x="270" y="91" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#17334d">faixa baixa / reservada</text>
+<a href="#m1" class="bloco" data-node="m1" aria-label="64 a 1535"><rect x="25" y="116" width="490" height="59" rx="9" fill="#eaf2fa" stroke="#516a7c" stroke-width="1.3"/>
+<text x="270.0" y="143" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17334d">64 a 1535</text>
+</a>
+<text x="270" y="157" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#17334d">estáticos, mensagens e contextos</text>
+<a href="#m2" class="bloco" data-node="m2" aria-label="1536 a 2495"><rect x="25" y="182" width="490" height="59" rx="9" fill="#e8f4ed" stroke="#516a7c" stroke-width="1.3"/>
+<text x="270.0" y="209" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17334d">1536 a 2495</text>
+</a>
+<text x="270" y="223" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#17334d">10 posições de usuário x 96</text>
+<a href="#m3" class="bloco" data-node="m3" aria-label="2496 a 2783"><rect x="25" y="248" width="490" height="59" rx="9" fill="#fff2d8" stroke="#516a7c" stroke-width="1.3"/>
+<text x="270.0" y="275" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17334d">2496 a 2783</text>
+</a>
+<text x="270" y="289" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#17334d">pilha da shell: 288 palavras</text>
+<a href="#m4" class="bloco" data-node="m4" aria-label="2784 a 3071"><rect x="25" y="314" width="490" height="59" rx="9" fill="#fff2d8" stroke="#516a7c" stroke-width="1.3"/>
+<text x="270.0" y="341" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17334d">2784 a 3071</text>
+</a>
+<text x="270" y="355" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#17334d">pilha do núcleo: 288 palavras</text>
+<text x="655" y="68" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#17334d">Dados virtuais por usuário</text>
+<a href="#globais" class="bloco" data-node="globais" aria-label="64 a 127"><rect x="655" y="95" width="350" height="90" rx="9" fill="#e8f4ed" stroke="#516a7c" stroke-width="1.3"/>
+<text x="830.0" y="122" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17334d">64 a 127</text>
+<text x="830.0" y="146" font-family="Arial, sans-serif" font-size="15.5" font-weight="400" text-anchor="middle" fill="#17334d">globais / literais: 64 palavras</text>
+</a>
+<a href="#pilha" class="bloco" data-node="pilha" aria-label="128 a 159"><rect x="655" y="200" width="350" height="90" rx="9" fill="#fff2d8" stroke="#516a7c" stroke-width="1.3"/>
+<text x="830.0" y="227" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17334d">128 a 159</text>
+<text x="830.0" y="251" font-family="Arial, sans-serif" font-size="15.5" font-weight="400" text-anchor="middle" fill="#17334d">pilha: 32 palavras; SP/FP = 159</text>
+</a>
+<path d="M655 328 L570 328 L570 212 L515 212" fill="none" stroke="#516a7c" stroke-width="1.8" marker-end="url(#ponta)"/>
+<text x="650" y="324" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#17334d">base = 1536 + 96 x (PID - 1)</text>
+<text x="650" y="352" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#17334d">físico = base + (virtual - 64)</text>
+<text x="25" y="422" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#17334d">Regiões desenhadas sem proporção de tamanho. Código: ROM 0..8191; cache 8192..8703.</text>
+</svg>

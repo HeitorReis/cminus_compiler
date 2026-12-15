@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "consultado_em": "2026-12-14",
+  "git_head": "4e1d83cd1c41288bf3b00d1645adfec8595a88ae",
+  "worktree_modificado": true,
+  "nota": "Hashes do estado local consultado; HEAD sozinho não identifica esse estado. Resultados históricos não foram reexecutados na redação.",
+  "fontes": [
+    {
+      "path": "operating_system/preempt/kernel.cm",
+      "bytes": 14177,
+      "sha256": "c9011dc94b18a8fd1e3bdcc09dc18b4ce2eb160e41b0b76f165bdee116bfb810"
+    },
+    {
+      "path": "operating_system/preempt/process.cm",
+      "bytes": 7980,
+      "sha256": "1b05262956101660a1e3cb1843c55272d5d2ba416d0c80db53a559f330aa0401"
+    },
+    {
+      "path": "operating_system/preempt/shell.cm",
+      "bytes": 16413,
+      "sha256": "d3af044b500fcb97f8ffe9fa9434bcc807ca2b4701977b4b242c34a7e3b8ea72"
+    },
+    {
+      "path": "operating_system/preempt/build.py",
+      "bytes": 2791,
+      "sha256": "77d917e0117f0afc91912e717e82c1b070f96ae8e8be05c99952921364731484"
+    },
+    {
+      "path": "operating_system/preempt/programs.py",
+      "bytes": 10788,
+      "sha256": "bb46c74e380a95e79bbb8adc18657eb4c6f3fb9da3c8a044cef5269721d16058"
+    },
+    {
+      "path": "operating_system/preempt/README.md",
+      "bytes": 16128,
+      "sha256": "44c5d4689129fc6dd92b9ed67e76184f0879fcd2777c76711acfac87427be449"
+    },
+    {
+      "path": "operating_system/preempt/CONTRACT.md",
+      "bytes": 7217,
+      "sha256": "7f8eb63dc17804f916d94bba8208b6ab09a0aa7e7fccfc5c045c73dd7432723b"
+    },
+    {
+      "path": "operating_system/preempt/COMMANDS.md",
+      "bytes": 19893,
+      "sha256": "b5091ca3e8ca3487d98b42ed68dda5309881fe4437ed19f9c7c844cb2af551b6"
+    },
+    {
+      "path": "operating_system/preempt/VALIDATION.md",
+      "bytes": 15259,
+      "sha256": "5006eccbb6e6ba0a803b6e8339f22d5bf33f717aed63ba8cc11657041f9ef25e"
+    },
+    {
+      "path": "operating_system/preempt/test_kernel.py",
+      "bytes": 11690,
+      "sha256": "c575df594ea896665e4f2bdf84c0beef20aef999cdf755ae9d999de6d471e849"
+    },
+    {
+      "path": "operating_system/preempt/build/manifest.json",
+      "bytes": 174742,
+      "sha256": "d5a363f96ef791407d160feb51f33969131f89bce3ffe7ad2565c065b30afffd"
+    },
+    {
+      "path": "operating_system/io_module/preempt_os_io/preempt_os_io.ino",
+      "bytes": 19508,
+      "sha256": "6d007844cae7283f6619bae1d696096b9e2d0b784e580bb43dcff35bd6428b8d"
+    },
+    {
+      "path": "operating_system/io_module/preempt_os_io/manifest.json",
+      "bytes": 128723,
+      "sha256": "ce069ebdc62a303ac68f363106a3fd906899fede457c317bc3b1ab4f9025cf38"
+    },
+    {
+      "path": "compiler/codegen/codegen.py",
+      "bytes": 56381,
+      "sha256": "ee4a0044fe38b914a01f5b5ec38fed92a5529baf5f1f21f8e732231932053ad5"
+    },
+    {
+      "path": "processor/Processor_home_testing/PreemptOS.v",
+      "bytes": 2558,
+      "sha256": "cd45ab3b1ccf85981edb6f691311348aa03f02f7d671b5ff8f311d0089f90c0e"
+    },
+    {
+      "path": "processor/Processor_home_testing/integrated.v",
+      "bytes": 12499,
+      "sha256": "a2fdde3032fa73b78037bf50ed939f52b88de74ef347ab2e77adfcc8270acf58"
+    },
+    {
+      "path": "processor/Processor_home_testing/mux_write_in_reg.v",
+      "bytes": 247,
+      "sha256": "b72169e0ed860d16ba3003aeb143d3178d48d29a723fefc79d481348210f2a53"
+    },
+    {
+      "path": "processor/Processor_home_testing/PreemptOS_EP4CE10.qsf",
+      "bytes": 5039,
+      "sha256": "59cb239bd1c17a366fd5d6103352d6c40029775b950999332a5b31aa10f40845"
+    },
+    {
+      "path": "processor/Processor_home_testing/SoftwareOS.sdc",
+      "bytes": 629,
+      "sha256": "0d7bebdee239b136971f650d5badd2a314df4bc0c2fae12417bd55ef1cd86971"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/PC_main.v",
+      "bytes": 2998,
+      "sha256": "207f7418d91fdd9deb9523b57a2b375eaa8dea92cf6db4ed4cee011b8b6f7c91"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/InstructionMemory.v",
+      "bytes": 2161,
+      "sha256": "b979f8a43f347b837437e5b50f9f1b69dc5549ad8739b38c9f52d7ed7eba960b"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/registerBank.v",
+      "bytes": 2742,
+      "sha256": "60a0f5867a4564c934b97159cb1cb29b43b786f83600b2bd7c0c6c4571f93d3c"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/ControlUnit.v",
+      "bytes": 2593,
+      "sha256": "a93b799c73adb09b3622515ec70488387c5ef88e4e3fd87b2d3a3a402200c05a"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/CPSR_module.v",
+      "bytes": 1121,
+      "sha256": "e98a20794bc689b302ce93b80697c72298b7b7ca78ba0c92d601d1c502f8838e"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/FlagVerifier.v",
+      "bytes": 1413,
+      "sha256": "3ed04468ced1fb6588d609123fe8504756ec8e5431bf2925c9e41901f187f8c6"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/alu.v",
+      "bytes": 2066,
+      "sha256": "3b84bdfe029318001269a6944370bb5ff689c32f95c82729351d95263099e4ad"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/DataMemory.v",
+      "bytes": 1561,
+      "sha256": "e98baa3eb7b7e5652bc16ced11f359c2d489c617116f970b92fd041ceedd6572"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/software_os_divider.v",
+      "bytes": 1444,
+      "sha256": "eb78586a278b24a09b3bc89e5bffab68e8545aee27f410feaf7233042bcb7cf9"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/software_os_extensions.v",
+      "bytes": 13239,
+      "sha256": "35e8b8a65a7782c31fb0e68fc033278bc6973d98b4a773a78291fc6e07c63b76"
+    },
+    {
+      "path": "processor/Processor_home_testing/modules/software_os_spi.v",
+      "bytes": 4940,
+      "sha256": "1e842fe2bc2e208388dbe1c480a0f4ff5ad2140c96a6887171e954b1d4d0990b"
+    },
+    {
+      "path": "processor/Processor_home_testing/preempt_os_ep4ce10_output/PreemptOS_EP4CE10.fit.summary",
+      "bytes": 638,
+      "sha256": "582dc44af91b99c1787d667bfe1761d2f6313c11c2c12a50c368bf265d5b360e"
+    },
+    {
+      "path": "processor/Processor_home_testing/preempt_os_ep4ce10_output/PreemptOS_EP4CE10.sta.summary",
+      "bytes": 2646,
+      "sha256": "83d47e4513e4191c699b36b4e2e2f40c1f57308e26472fd35115e1379ef48658"
+    },
+    {
+      "path": "tools/run_preempt_kernel.py",
+      "bytes": 5511,
+      "sha256": "4e5088891217651c887280cf9bf3fa6e0a49204ac5f07a39c7736f4559108321"
+    },
+    {
+      "path": "reports/03-sistemas-operacionais/02-evolucao-cminus/evidencias/2026-11-02-preemptiva-fisica-primeiro-lote.md",
+      "bytes": 4574,
+      "sha256": "b3d169fbae42f1802000265d54b40cf8929959bdf10f973440daddcc93db72ad"
+    },
+    {
+      "path": "reports/03-sistemas-operacionais/02-evolucao-cminus/evidencias/2026-11-02-persistencia-fisica.md",
+      "bytes": 2033,
+      "sha256": "5fa9a74ef3893728126267e466ff69fe55e9bd65f2b9c7efd49ecbaf44b627a3"
+    },
+    {
+      "path": "reports/03-sistemas-operacionais/02-evolucao-cminus/evidencias/2026-11-02-shell-fisica-leitura.md",
+      "bytes": 1873,
+      "sha256": "a918a6f80d709729fa0dbe9c8ca3135ba9c0e98e9a765ec3d66812eb36e34050"
+    },
+    {
+      "path": "reports/03-sistemas-operacionais/02-evolucao-cminus/evidencias/2026-11-02-shell-fisica-edicao-copia.md",
+      "bytes": 1484,
+      "sha256": "811cd84918e55ec69e33dc7216dc702ac2762f8c46c75ca4a2cf61e84227fd67"
+    }
+  ],
+  "insumos_fornecidos": [
+    {
+      "path": "relatorio_Thiago_Hideki_Sato.pdf",
+      "bytes": 950479,
+      "sha256": "f8f4db1af8e5b0b50af23481a90b44cdb5d85863d912578b9995269a1d2b8d45"
+    },
+    {
+      "path": "relatorio_Victor_Reno_Poglioni.pdf",
+      "bytes": 2338178,
+      "sha256": "4ec469659d585664b87b8fac12185cd67114504aa710159bab7104f7e7d51a2e"
+    },
+    {
+      "path": "relatorio_Igor_Luppi_de_Oliveira.pdf",
+      "bytes": 2420890,
+      "sha256": "6e90535acbd369c18cff5805c59e775274a8d2bcd064f224d77004f5e196d3b5"
+    },
+    {
+      "path": "ficha_avaliacao_relatorio_PC4 (1).pdf",
+      "bytes": 3120818,
+      "sha256": "785e8e8668d213d07f73e67b1969e7a901741a2edad36f3472e5213e4b0c85cf"
+    },
+    {
+      "path": "Latex (1).zip",
+      "bytes": 421374,
+      "sha256": "a1e10843ef61b6794e6bfcabd5465dbd0dfc5f503dcacf8d30895dee9b96ac0a"
+    },
+    {
+      "path": "referencias (1).bib",
+      "bytes": 862,
+      "sha256": "9a39d2a0eccc52a3ec5b8a5385efdd243b3d4dc25c87238fb8676b00ec3cc0af"
+    },
+    {
+      "path": "modelo-relatorio-LabAOC.tex",
+      "bytes": 11448,
+      "sha256": "120b9c2b4b633fa8cbac746ee71ac41faf52fac0f70680372db577a02ad17ee3"
+    }
+  ]
+}

@@ -1,0 +1,745 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4400 3060" role="img" aria-labelledby="title desc">
+<title id="title">datapath microos Heitor Reis</title>
+<desc id="desc">Datapath detalhado do perfil preemptivo. CPU, memórias, multiplexadores, flags, divisor, contexto, timer, proteção, SPI e sinais de controle.</desc>
+<style>.net{cursor:crosshair}.net polyline{transition:opacity .1s}.net:hover polyline,.net.selected polyline{stroke:#e74b17!important;stroke-width:5!important}.net.dimmed polyline{opacity:.12}text{user-select:none}</style>
+<defs>
+<marker id="data" markerWidth="8" markerHeight="6" refX="8" refY="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#263547"/></marker>
+<marker id="control" markerWidth="8" markerHeight="6" refX="8" refY="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#137c9b"/></marker>
+<marker id="context" markerWidth="8" markerHeight="6" refX="8" refY="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#b13d70"/></marker>
+<marker id="field" markerWidth="8" markerHeight="6" refX="8" refY="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#946700"/></marker>
+<marker id="clock" markerWidth="8" markerHeight="6" refX="8" refY="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#788694"/></marker>
+</defs>
+<rect width="4400" height="3060" fill="white"/>
+<rect x="40" y="70" width="490" height="440" rx="12" fill="#f6f9fb" stroke="#a7b8c6" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="58" y="100" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#172938" text-anchor="start">PreemptOS.v</text>
+<rect x="65" y="125" width="440" height="315" rx="4" fill="#f5f7fa" stroke="#526678" stroke-width="1.6"/>
+<text x="285.0" y="159" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Clock / reset</text>
+<text x="285.0" y="190" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">CLOCK_50 = 50 MHz</text>
+<text x="285.0" y="217" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">CPU_HALF_PERIOD = 2500</text>
+<text x="285.0" y="244" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">cpu_clock = 10 kHz (default)</text>
+<text x="285.0" y="271" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">RESET_N -&gt; reset_sync[1:0]</text>
+<text x="285.0" y="298" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">reset = reset_sync[1]</text>
+<circle cx="140" cy="440" r="2.8" fill="#788694"><title>clock.fast_clock [1]</title></circle>
+<circle cx="300" cy="440" r="2.8" fill="#788694"><title>clock.clock [1]</title></circle>
+<circle cx="440" cy="440" r="2.8" fill="#788694"><title>clock.reset [1]</title></circle>
+<rect x="1450" y="20" width="190" height="62" rx="0" fill="#fff8e7" stroke="#bda774" stroke-width="1.6"/>
+<text x="1545.0" y="46" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#172938" text-anchor="middle">Cond</text>
+<text x="1545.0" y="70" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#172938" text-anchor="middle">31:28</text>
+<rect x="1640" y="20" width="100" height="62" rx="0" fill="#fff8e7" stroke="#bda774" stroke-width="1.6"/>
+<text x="1690.0" y="46" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#172938" text-anchor="middle">Type</text>
+<text x="1690.0" y="70" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#172938" text-anchor="middle">27:26</text>
+<rect x="1740" y="20" width="100" height="62" rx="0" fill="#fff8e7" stroke="#bda774" stroke-width="1.6"/>
+<text x="1790.0" y="46" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#172938" text-anchor="middle">I</text>
+<text x="1790.0" y="70" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#172938" text-anchor="middle">25</text>
+<rect x="1840" y="20" width="100" height="62" rx="0" fill="#fff8e7" stroke="#bda774" stroke-width="1.6"/>
+<text x="1890.0" y="46" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#172938" text-anchor="middle">S</text>
+<text x="1890.0" y="70" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#172938" text-anchor="middle">24</text>
+<rect x="1940" y="20" width="190" height="62" rx="0" fill="#fff8e7" stroke="#bda774" stroke-width="1.6"/>
+<text x="2035.0" y="46" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#172938" text-anchor="middle">Funct</text>
+<text x="2035.0" y="70" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#172938" text-anchor="middle">23:20</text>
+<rect x="2130" y="20" width="210" height="62" rx="0" fill="#fff8e7" stroke="#bda774" stroke-width="1.6"/>
+<text x="2235.0" y="46" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#172938" text-anchor="middle">Rd</text>
+<text x="2235.0" y="70" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#172938" text-anchor="middle">19:15</text>
+<rect x="2340" y="20" width="210" height="62" rx="0" fill="#fff8e7" stroke="#bda774" stroke-width="1.6"/>
+<text x="2445.0" y="46" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#172938" text-anchor="middle">Rh</text>
+<text x="2445.0" y="70" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#172938" text-anchor="middle">14:10</text>
+<rect x="2550" y="20" width="350" height="62" rx="0" fill="#fff8e7" stroke="#bda774" stroke-width="1.6"/>
+<text x="2725.0" y="46" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#172938" text-anchor="middle">Operand2 / Ro</text>
+<text x="2725.0" y="70" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#172938" text-anchor="middle">9:0 / 9:5</text>
+<rect x="40" y="560" width="520" height="710" rx="12" fill="#f6f9fb" stroke="#a7b8c6" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="58" y="590" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#172938" text-anchor="start">PC_main</text>
+<rect x="70" y="610" width="170" height="110" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="155.0" y="644" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">PC + 1</text>
+<circle cx="70" cy="680" r="2.8" fill="#263547"><title>pcadd.PC [32]</title></circle>
+<circle cx="240" cy="680" r="2.8" fill="#263547"><title>pcadd.PC+1 [32]</title></circle>
+<rect x="295" y="610" width="235" height="110" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="412.5" y="644" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">PC + offset</text>
+<circle cx="360" cy="610" r="2.8" fill="#263547"><title>reladd.PC [32]</title></circle>
+<circle cx="480" cy="610" r="2.8" fill="#263547"><title>reladd.imm [32]</title></circle>
+<circle cx="530" cy="690" r="2.8" fill="#263547"><title>reladd.PC+imm [32]</title></circle>
+<polygon points="295,770 530,794 530,896 295,920" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="412.5" y="804" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Branch target</text>
+<text x="412.5" y="835" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">I ? PC+imm : Ro</text>
+<text x="412.5" y="862" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">to_link ? link : target</text>
+<circle cx="360" cy="776.6382978723404" r="2.8" fill="#263547"><title>bt.relative [32]</title></circle>
+<circle cx="295" cy="870" r="2.8" fill="#263547"><title>bt.Ro [32]</title></circle>
+<circle cx="530" cy="870" r="2.8" fill="#263547"><title>bt.target [32]</title></circle>
+<circle cx="380" cy="911.3191489361702" r="2.8" fill="#263547"><title>bt.link [32]</title></circle>
+<circle cx="480" cy="901.1063829787234" r="2.8" fill="#137c9b"><title>bt.branch_to_link [1]</title></circle>
+<polygon points="70,970 335,994 335,1126 70,1150" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="202.5" y="1004" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Next PC</text>
+<text x="202.5" y="1035" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">resume &gt; branch &gt; PC+1</text>
+<text x="202.5" y="1062" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">hold: conserva PC</text>
+<circle cx="70" cy="1060" r="2.8" fill="#263547"><title>pcsel.PC+1 [32]</title></circle>
+<circle cx="335" cy="1040" r="2.8" fill="#263547"><title>pcsel.branch target [32]</title></circle>
+<circle cx="335" cy="1110" r="2.8" fill="#263547"><title>pcsel.os_pc [32]</title></circle>
+<circle cx="140" cy="976.3396226415094" r="2.8" fill="#b13d70"><title>pcsel.os_resume [1]</title></circle>
+<circle cx="260" cy="987.2075471698113" r="2.8" fill="#137c9b"><title>pcsel.hold / enable [1]</title></circle>
+<circle cx="200" cy="1138.2264150943397" r="2.8" fill="#263547"><title>pcsel.next [32]</title></circle>
+<circle cx="70" cy="1120" r="2.8" fill="#137c9b"><title>pcsel.branch_enable [2]</title></circle>
+<rect x="365" y="1020" width="165" height="125" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="447.5" y="1054" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">PC register</text>
+<text x="447.5" y="1085" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">32 bits</text>
+<circle cx="365" cy="1100" r="2.8" fill="#263547"><title>pc.next [32]</title></circle>
+<circle cx="530" cy="1100" r="2.8" fill="#263547"><title>pc.PC [32]</title></circle>
+<circle cx="440" cy="1145" r="2.8" fill="#788694"><title>pc.clock [2]</title></circle>
+<text x="68" y="1202" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#425567" text-anchor="start">commit: CPU falling edge em CLOCK_50</text>
+<text x="68" y="1227" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#425567" text-anchor="start">hold = halt_temporarily | os_hold | div_hold</text>
+<rect x="670" y="570" width="630" height="660" rx="12" fill="#f6f9fb" stroke="#a7b8c6" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="688" y="1214" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#172938" text-anchor="start">InstructionMemory</text>
+<rect x="700" y="620" width="250" height="180" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="825.0" y="654" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Kernel ROM</text>
+<text x="825.0" y="685" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">8192 x 32</text>
+<text x="825.0" y="712" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">addr = PC[12:0]</text>
+<circle cx="700" cy="730" r="2.8" fill="#263547"><title>rom.addr [13]</title></circle>
+<circle cx="820" cy="800" r="2.8" fill="#263547"><title>rom.kernel_instruction [32]</title></circle>
+<rect x="1000" y="620" width="270" height="180" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="1135.0" y="654" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">User code cache</text>
+<text x="1135.0" y="685" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">512 x 32</text>
+<text x="1135.0" y="712" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">index = PC[8:0]</text>
+<circle cx="1080" cy="620" r="2.8" fill="#b13d70"><title>cache.cache_write [1]</title></circle>
+<circle cx="1210" cy="620" r="2.8" fill="#b13d70"><title>cache.addr [9]</title></circle>
+<circle cx="1270" cy="730" r="2.8" fill="#b13d70"><title>cache.data [32]</title></circle>
+<circle cx="1000" cy="730" r="2.8" fill="#263547"><title>cache.PC[8:0] [9]</title></circle>
+<circle cx="1140" cy="800" r="2.8" fill="#263547"><title>cache.user_instruction [32]</title></circle>
+<polygon points="880,860 1120,884 1120,986 880,1010" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="1000.0" y="894" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Bank select</text>
+<text x="1000.0" y="925" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">8192 &lt;= PC &lt;= 8703</text>
+<text x="1000.0" y="952" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">PC &gt; 8703: instruction=0</text>
+<circle cx="880" cy="940" r="2.8" fill="#263547"><title>imsel.kernel [32]</title></circle>
+<circle cx="1120" cy="940" r="2.8" fill="#263547"><title>imsel.user [32]</title></circle>
+<circle cx="1000" cy="998.0" r="2.8" fill="#263547"><title>imsel.selected [32]</title></circle>
+<circle cx="1000" cy="872.0" r="2.8" fill="#263547"><title>imsel.full_pc [32]</title></circle>
+<rect x="850" y="1060" width="300" height="110" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="1000.0" y="1094" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Instruction register</text>
+<text x="1000.0" y="1125" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">posedge CLOCK_50</text>
+<circle cx="1000" cy="1060" r="2.8" fill="#263547"><title>ireg.instruction [32]</title></circle>
+<circle cx="1150" cy="1140" r="2.8" fill="#263547"><title>ireg.I[31:0] [32]</title></circle>
+<rect x="700" y="105" width="600" height="410" rx="4" fill="#f0f8fc" stroke="#526678" stroke-width="1.6"/>
+<text x="1000.0" y="139" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">ControlUnit</text>
+<text x="1000.0" y="170" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">TypeCode = I[27:26]     Load = I[20]</text>
+<text x="1000.0" y="197" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">should_store_link = I[27]&amp;I[26]&amp;I[23]</text>
+<text x="1000.0" y="224" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">Rd = I[19:15]   Rh = I[14:10]   Ro = I[9:5]</text>
+<text x="1000.0" y="251" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">extended_immediate = sign_extend(I[9:0])</text>
+<text x="1000.0" y="278" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">is_immediate = I[25]   OpCode = I[23:20]</text>
+<text x="1000.0" y="305" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">CondField = I[31:28]   set_cond_bit = I[24]</text>
+<text x="1000.0" y="332" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">should_branch = I[27]&amp;I[26]</text>
+<text x="1000.0" y="359" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">branch_to_link = should_branch &amp; I[22]</text>
+<text x="1000.0" y="386" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">IN legado: latch halt / peripheral_signal</text>
+<circle cx="700" cy="160" r="2.8" fill="#263547"><title>uc.instruction [32]</title></circle>
+<circle cx="1300" cy="180" r="2.8" fill="#946700"><title>uc.addresses [15]</title></circle>
+<circle cx="1300" cy="190" r="2.8" fill="#946700"><title>uc.Rd [5]</title></circle>
+<circle cx="1300" cy="200" r="2.8" fill="#946700"><title>uc.Rh [5]</title></circle>
+<circle cx="1300" cy="220" r="2.8" fill="#946700"><title>uc.Ro [5]</title></circle>
+<circle cx="1300" cy="240" r="2.8" fill="#137c9b"><title>uc.alu_codes [6]</title></circle>
+<circle cx="1300" cy="300" r="2.8" fill="#946700"><title>uc.extended_immediate [32]</title></circle>
+<circle cx="1300" cy="360" r="2.8" fill="#137c9b"><title>uc.is_immediate [1]</title></circle>
+<circle cx="1300" cy="420" r="2.8" fill="#137c9b"><title>uc.flags [5]</title></circle>
+<circle cx="800" cy="515" r="2.8" fill="#137c9b"><title>uc.writes [4]</title></circle>
+<circle cx="1040" cy="515" r="2.8" fill="#137c9b"><title>uc.branch [3]</title></circle>
+<rect x="700" y="530" width="600" height="65" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="1000.0" y="564" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">User IN decode guard</text>
+<text x="1000.0" y="584" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">user IN: OpCode 9 -&gt; 8 somente na entrada da UC</text>
+<circle cx="700" cy="580" r="2.8" fill="#263547"><title>inmask.raw I [32]</title></circle>
+<circle cx="1300" cy="580" r="2.8" fill="#263547"><title>inmask.masked I [32]</title></circle>
+<circle cx="1000" cy="530" r="2.8" fill="#b13d70"><title>inmask.user_mode [1]</title></circle>
+<rect x="1490" y="130" width="620" height="355" rx="4" fill="#f0f8fc" stroke="#526678" stroke-width="1.6"/>
+<text x="1800.0" y="164" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Write / stall control</text>
+<text x="1800.0" y="195" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">os_block = os_busy | preempt_block</text>
+<text x="1800.0" y="222" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">reg_we = WC &amp; (Type00 | Type01&amp;Load)</text>
+<text x="1800.0" y="249" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">         &amp; !os_block &amp; div_write</text>
+<text x="1800.0" y="276" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">link_we = WC &amp; should_store_link &amp; !os_block</text>
+<text x="1800.0" y="303" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">store_we = WC &amp; !Load &amp; Type01 &amp; !os_block</text>
+<text x="1800.0" y="330" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">flags_hold = os_block | Type10 | div_hold</text>
+<text x="1800.0" y="357" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">out_we = Type00 &amp; Op10 &amp; WC &amp; !os_block</text>
+<text x="1800.0" y="384" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">complete = !div_hold &amp; !halt</text>
+<text x="1800.0" y="411" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">PC hold = halt | os_hold | div_hold</text>
+<circle cx="1490" cy="200" r="2.8" fill="#137c9b"><title>gates.decode [4]</title></circle>
+<circle cx="2110" cy="200" r="2.8" fill="#137c9b"><title>gates.WC [1]</title></circle>
+<circle cx="1580" cy="485" r="2.8" fill="#137c9b"><title>gates.reg_we [1]</title></circle>
+<circle cx="1720" cy="485" r="2.8" fill="#137c9b"><title>gates.link_we [1]</title></circle>
+<circle cx="1860" cy="485" r="2.8" fill="#137c9b"><title>gates.store_we [1]</title></circle>
+<circle cx="2020" cy="485" r="2.8" fill="#137c9b"><title>gates.flags_hold [1]</title></circle>
+<circle cx="2110" cy="420" r="2.8" fill="#137c9b"><title>gates.out_we [1]</title></circle>
+<circle cx="1490" cy="420" r="2.8" fill="#b13d70"><title>gates.holds [4]</title></circle>
+<circle cx="1490" cy="450" r="2.8" fill="#137c9b"><title>gates.div [3]</title></circle>
+<circle cx="1940" cy="485" r="2.8" fill="#137c9b"><title>gates.complete [1]</title></circle>
+<circle cx="1490" cy="480" r="2.8" fill="#137c9b"><title>gates.pc_hold [1]</title></circle>
+<circle cx="2110" cy="450" r="2.8" fill="#137c9b"><title>gates.pc_branch [2]</title></circle>
+<rect x="1490" y="570" width="620" height="810" rx="12" fill="#f6f9fb" stroke="#a7b8c6" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="1508" y="600" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#172938" text-anchor="start">registerBank</text>
+<polygon points="1520,620 1750,644 1750,736 1520,760" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="1635.0" y="654" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Read address</text>
+<text x="1635.0" y="685" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">context_active ?</text>
+<text x="1635.0" y="712" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">os_read_addr : Rh</text>
+<circle cx="1580" cy="626.2608695652174" r="2.8" fill="#946700"><title>rhmux.Rh [5]</title></circle>
+<circle cx="1520" cy="710" r="2.8" fill="#b13d70"><title>rhmux.os_read_addr [5]</title></circle>
+<circle cx="1620" cy="749.5652173913044" r="2.8" fill="#263547"><title>rhmux.read_addr [5]</title></circle>
+<circle cx="1710" cy="639.8260869565217" r="2.8" fill="#b13d70"><title>rhmux.select [1]</title></circle>
+<rect x="1520" y="840" width="560" height="220" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="1800.0" y="874" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">32 x 32 registers</text>
+<text x="1800.0" y="905" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">RhValue = regBank[read_addr]</text>
+<text x="1800.0" y="932" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">RoValue = regBank[RoAddress]</text>
+<text x="1800.0" y="959" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">SP = r29    FP = r31</text>
+<circle cx="1620" cy="840" r="2.8" fill="#263547"><title>regs.Rh read [5]</title></circle>
+<circle cx="1920" cy="840" r="2.8" fill="#946700"><title>regs.RoAddress [5]</title></circle>
+<circle cx="2080" cy="920" r="2.8" fill="#263547"><title>regs.RhValue [32]</title></circle>
+<circle cx="2080" cy="1000" r="2.8" fill="#263547"><title>regs.RoValue [32]</title></circle>
+<circle cx="1520" cy="990" r="2.8" fill="#263547"><title>regs.write address / data [37]</title></circle>
+<circle cx="1650" cy="1060" r="2.8" fill="#b13d70"><title>regs.context_read_data [32]</title></circle>
+<polygon points="1520,1140 1820,1164 1820,1301 1520,1325" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="1670.0" y="1174" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Write port</text>
+<text x="1670.0" y="1205" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">context_write tem prioridade</text>
+<text x="1670.0" y="1232" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">addr = os_write_addr : Rd</text>
+<text x="1670.0" y="1259" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">data = os_write_data : WriteData</text>
+<circle cx="1520" cy="1220" r="2.8" fill="#263547"><title>regmux.WriteData [32]</title></circle>
+<circle cx="1610" cy="1147.2" r="2.8" fill="#946700"><title>regmux.Rd [5]</title></circle>
+<circle cx="1820" cy="1280" r="2.8" fill="#b13d70"><title>regmux.ctx_write [37]</title></circle>
+<circle cx="1670" cy="1313.0" r="2.8" fill="#137c9b"><title>regmux.reg_we [1]</title></circle>
+<circle cx="1760" cy="1159.2" r="2.8" fill="#263547"><title>regmux.selected addr/data [37]</title></circle>
+<circle cx="1770" cy="1305.0" r="2.8" fill="#b13d70"><title>regmux.ctx_enable [1]</title></circle>
+<rect x="1870" y="1140" width="210" height="185" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="1975.0" y="1174" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Link register</text>
+<text x="1975.0" y="1205" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">context_link_write &gt; link_we</text>
+<text x="1975.0" y="1232" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">ctx ? ram_output : PC+1</text>
+<circle cx="1960" cy="1140" r="2.8" fill="#263547"><title>link.PC+1 [32]</title></circle>
+<circle cx="2080" cy="1220" r="2.8" fill="#b13d70"><title>link.ram_output [32]</title></circle>
+<circle cx="1930" cy="1325" r="2.8" fill="#137c9b"><title>link.link_we [1]</title></circle>
+<circle cx="1870" cy="1280" r="2.8" fill="#263547"><title>link.link [32]</title></circle>
+<circle cx="2020" cy="1325" r="2.8" fill="#b13d70"><title>link.ctx_enable [1]</title></circle>
+<rect x="2240" y="130" width="1040" height="355" rx="12" fill="#f6f9fb" stroke="#a7b8c6" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="2258" y="160" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#172938" text-anchor="start">CPSR_module</text>
+<rect x="2260" y="225" width="270" height="180" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="2395.0" y="259" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">FlagVerifier</text>
+<text x="2395.0" y="290" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">CondField: always, eq, neq,</text>
+<text x="2395.0" y="317" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">gt, gteq, lt, lteq; outro=0</text>
+<circle cx="2260" cy="310" r="2.8" fill="#137c9b"><title>verify.CondField [4]</title></circle>
+<circle cx="2530" cy="310" r="2.8" fill="#263547"><title>verify.flags [4]</title></circle>
+<circle cx="2420" cy="405" r="2.8" fill="#137c9b"><title>verify.write_condition [1]</title></circle>
+<rect x="2590" y="225" width="270" height="180" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="2725.0" y="259" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">CPSRegister</text>
+<text x="2725.0" y="290" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">reset &gt; restore &gt; update</text>
+<text x="2725.0" y="317" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">update: S &amp; WC &amp; !hold</text>
+<circle cx="2590" cy="310" r="2.8" fill="#263547"><title>cpsr.current_flags [4]</title></circle>
+<circle cx="2860" cy="310" r="2.8" fill="#263547"><title>cpsr.new_states [4]</title></circle>
+<circle cx="2670" cy="405" r="2.8" fill="#b13d70"><title>cpsr.os_flags [4]</title></circle>
+<circle cx="2740" cy="225" r="2.8" fill="#137c9b"><title>cpsr.enable [3]</title></circle>
+<circle cx="2660" cy="225" r="2.8" fill="#137c9b"><title>cpsr.S [1]</title></circle>
+<circle cx="2770" cy="225" r="2.8" fill="#137c9b"><title>cpsr.hold [1]</title></circle>
+<circle cx="2830" cy="225" r="2.8" fill="#b13d70"><title>cpsr.restore [1]</title></circle>
+<circle cx="2740" cy="405" r="2.8" fill="#137c9b"><title>cpsr.WC [1]</title></circle>
+<rect x="2920" y="225" width="330" height="180" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="3085.0" y="259" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">FlagDecoder</text>
+<text x="3085.0" y="290" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">new_states = {0,0,N,Z}</text>
+<text x="3085.0" y="317" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">Z = result==0    N = result&lt;0</text>
+<circle cx="2920" cy="310" r="2.8" fill="#263547"><title>fdecode.new_states [4]</title></circle>
+<circle cx="3250" cy="310" r="2.8" fill="#263547"><title>fdecode.ALUresult [32]</title></circle>
+<circle cx="2810" cy="405" r="2.8" fill="#b13d70"><title>cpsr.flags snapshot [4]</title></circle>
+<rect x="2340" y="570" width="620" height="610" rx="12" fill="#f6f9fb" stroke="#a7b8c6" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="2358" y="600" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#172938" text-anchor="start">ALUControl</text>
+<polygon points="2370,635 2580,659 2580,781 2370,805" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="2475.0" y="669" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Operand2</text>
+<text x="2475.0" y="700" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">I=0: Ro</text>
+<text x="2475.0" y="727" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">I=1: immediate</text>
+<circle cx="2370" cy="700" r="2.8" fill="#263547"><title>opmux.Ro [32]</title></circle>
+<circle cx="2370" cy="770" r="2.8" fill="#946700"><title>opmux.imm [32]</title></circle>
+<circle cx="2470" cy="646.4285714285714" r="2.8" fill="#137c9b"><title>opmux.I [1]</title></circle>
+<circle cx="2580" cy="740" r="2.8" fill="#263547"><title>opmux.B [32]</title></circle>
+<rect x="2670" y="850" width="260" height="230" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="2800.0" y="884" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">alu</text>
+<text x="2800.0" y="915" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">add sub mul div</text>
+<text x="2800.0" y="942" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">and or xor -A mov</text>
+<text x="2800.0" y="969" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">Type01: A; Type11: B</text>
+<text x="2800.0" y="996" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">IN / OUT legados</text>
+<circle cx="2670" cy="920" r="2.8" fill="#263547"><title>alu.A = Rh [32]</title></circle>
+<circle cx="2670" cy="1010" r="2.8" fill="#263547"><title>alu.B [32]</title></circle>
+<circle cx="2800" cy="850" r="2.8" fill="#137c9b"><title>alu.Type / Op [6]</title></circle>
+<circle cx="2930" cy="960" r="2.8" fill="#263547"><title>alu.result [32]</title></circle>
+<circle cx="2750" cy="1080" r="2.8" fill="#263547"><title>alu.div_result [32]</title></circle>
+<circle cx="2870" cy="1080" r="2.8" fill="#263547"><title>alu.peripheral=0 [32]</title></circle>
+<rect x="2340" y="1270" width="620" height="215" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="2650.0" y="1304" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">software_os_divider</text>
+<text x="2650.0" y="1335" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">IDLE -&gt; WAIT_RESULT -&gt; READY -&gt; COMMIT</text>
+<text x="2650.0" y="1362" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">start = CPU rise &amp; div &amp; WC &amp; !preempt_block</text>
+<text x="2650.0" y="1389" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">busy: phase != IDLE; quantum aguarda done</text>
+<circle cx="2340" cy="1360" r="2.8" fill="#263547"><title>div.dividend Rh [32]</title></circle>
+<circle cx="2340" cy="1420" r="2.8" fill="#263547"><title>div.divisor B [32]</title></circle>
+<circle cx="2730" cy="1270" r="2.8" fill="#263547"><title>div.quotient [32]</title></circle>
+<circle cx="2800" cy="1485" r="2.8" fill="#137c9b"><title>div.status [3]</title></circle>
+<rect x="3020" y="1210" width="310" height="170" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="3175.0" y="1244" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Data address</text>
+<text x="3175.0" y="1275" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">user &amp; 64&lt;=Ro&lt;=159:</text>
+<text x="3175.0" y="1302" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">mapped_base + Ro - 64</text>
+<text x="3175.0" y="1329" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">kernel: Ro</text>
+<circle cx="3020" cy="1300" r="2.8" fill="#263547"><title>map.Ro [32]</title></circle>
+<circle cx="3160" cy="1380" r="2.8" fill="#b13d70"><title>map.mapped_base [32]</title></circle>
+<circle cx="3330" cy="1320" r="2.8" fill="#263547"><title>map.address [32]</title></circle>
+<circle cx="3120" cy="1210" r="2.8" fill="#b13d70"><title>map.user_mode [1]</title></circle>
+<rect x="3380" y="1160" width="750" height="690" rx="12" fill="#f6f9fb" stroke="#a7b8c6" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="3398" y="1190" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#172938" text-anchor="start">DataMemory 3072 x 32</text>
+<polygon points="3400,1270 3580,1294 3580,1416 3400,1440" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="3490.0" y="1304" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Address</text>
+<text x="3490.0" y="1335" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">ctx_active ?</text>
+<text x="3490.0" y="1362" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">ctx_addr : addr[11:0]</text>
+<circle cx="3400" cy="1340" r="2.8" fill="#263547"><title>amux.normal addr [12]</title></circle>
+<circle cx="3400" cy="1400" r="2.8" fill="#b13d70"><title>amux.os_memory_addr [12]</title></circle>
+<circle cx="3490" cy="1428.0" r="2.8" fill="#263547"><title>amux.addr [12]</title></circle>
+<circle cx="3490" cy="1282.0" r="2.8" fill="#b13d70"><title>amux.select [1]</title></circle>
+<polygon points="3630,1270 3850,1294 3850,1416 3630,1440" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="3740.0" y="1304" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Write data</text>
+<text x="3740.0" y="1335" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">ctx_active ?</text>
+<text x="3740.0" y="1362" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">ctx_data : Rh</text>
+<circle cx="3690" cy="1276.5454545454545" r="2.8" fill="#263547"><title>dmux.Rh [32]</title></circle>
+<circle cx="3630" cy="1400" r="2.8" fill="#b13d70"><title>dmux.os_memory_data [32]</title></circle>
+<circle cx="3730" cy="1429.090909090909" r="2.8" fill="#263547"><title>dmux.data [32]</title></circle>
+<circle cx="3790" cy="1287.4545454545455" r="2.8" fill="#b13d70"><title>dmux.select [1]</title></circle>
+<polygon points="3900,1270 4105,1294 4105,1416 3900,1440" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="4002.5" y="1304" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Write enable</text>
+<text x="4002.5" y="1335" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">ctx_active ?</text>
+<text x="4002.5" y="1362" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">ctx_write : store_we</text>
+<circle cx="4000" cy="1281.7073170731708" r="2.8" fill="#137c9b"><title>wemux.store_we [1]</title></circle>
+<circle cx="3900" cy="1400" r="2.8" fill="#b13d70"><title>wemux.os_memory_write [1]</title></circle>
+<circle cx="4000" cy="1428.2926829268292" r="2.8" fill="#137c9b"><title>wemux.we [1]</title></circle>
+<circle cx="4070" cy="1289.9024390243903" r="2.8" fill="#b13d70"><title>wemux.select [1]</title></circle>
+<rect x="3540" y="1570" width="480" height="190" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="3780.0" y="1604" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">RAM array</text>
+<text x="3780.0" y="1635" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">read: posedge CLOCK_50</text>
+<text x="3780.0" y="1662" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">write: ctx ou CPU rise &amp; we</text>
+<circle cx="3600" cy="1570" r="2.8" fill="#263547"><title>ram.addr [12]</title></circle>
+<circle cx="3780" cy="1570" r="2.8" fill="#263547"><title>ram.data [32]</title></circle>
+<circle cx="3940" cy="1570" r="2.8" fill="#137c9b"><title>ram.we [1]</title></circle>
+<circle cx="4020" cy="1680" r="2.8" fill="#263547"><title>ram.ram_output [32]</title></circle>
+<text x="3410" y="1815" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#425567" text-anchor="start">context_active seleciona addr / data / we em conjunto</text>
+<polygon points="3580,630 3820,654 3820,841 3580,865" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="3700.0" y="664" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Writeback</text>
+<text x="3700.0" y="695" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">0: alu_result</text>
+<text x="3700.0" y="722" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">1: ram_output</text>
+<text x="3700.0" y="749" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">sel = Type01 &amp; Load</text>
+<circle cx="3580" cy="720" r="2.8" fill="#263547"><title>wb.ALU [32]</title></circle>
+<circle cx="3580" cy="800" r="2.8" fill="#263547"><title>wb.RAM [32]</title></circle>
+<circle cx="3700" cy="853.0" r="2.8" fill="#137c9b"><title>wb.is_load_instruction [1]</title></circle>
+<circle cx="3820" cy="760" r="2.8" fill="#263547"><title>wb.WriteData [32]</title></circle>
+<rect x="3470" y="955" width="590" height="145" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="3765.0" y="989" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">output_manager</text>
+<text x="3765.0" y="1020" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">out_we: captura alu_result em output_reg</text>
+<text x="3765.0" y="1047" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">output_value acompanha em fast_clock</text>
+<circle cx="3470" cy="1040" r="2.8" fill="#263547"><title>out.alu_result [32]</title></circle>
+<circle cx="3760" cy="955" r="2.8" fill="#137c9b"><title>out.out_we [1]</title></circle>
+<circle cx="4060" cy="1040" r="2.8" fill="#263547"><title>out.output_value [32]</title></circle>
+<rect x="3470" y="2130" width="590" height="155" rx="4" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="3765.0" y="2164" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">software_os_hex_display</text>
+<text x="3765.0" y="2195" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">number = output_value[15:0]</text>
+<text x="3765.0" y="2222" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">DIG[3:0] / SEG[7:0]</text>
+<circle cx="3760" cy="2130" r="2.8" fill="#263547"><title>display.number [16]</title></circle>
+<circle cx="4060" cy="2220" r="2.8" fill="#263547"><title>display.DIG / SEG [12]</title></circle>
+<rect x="3020" y="1570" width="310" height="350" rx="4" fill="#fff4eb" stroke="#526678" stroke-width="1.6"/>
+<text x="3175.0" y="1604" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">User protection</text>
+<text x="3175.0" y="1635" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">memory_fault: Type01 &amp;</text>
+<text x="3175.0" y="1662" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">!(64&lt;=Ro&lt;=159)</text>
+<text x="3175.0" y="1689" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">pc_fault: PC fora 8192..8703</text>
+<text x="3175.0" y="1716" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">division_zero: div &amp; B==0</text>
+<text x="3175.0" y="1743" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">forbidden: Type10 != trap</text>
+<text x="3175.0" y="1770" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">ou IN/OUT em modo usuario</text>
+<text x="3175.0" y="1797" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">mem/div/forbidden: WC</text>
+<text x="3175.0" y="1824" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">PC / mapa invalido: fault</text>
+<circle cx="3100" cy="1570" r="2.8" fill="#263547"><title>fault.Ro / PC / B / I [128]</title></circle>
+<circle cx="3170" cy="1920" r="2.8" fill="#b13d70"><title>fault.fault inputs [3]</title></circle>
+<circle cx="3020" cy="1640" r="2.8" fill="#263547"><title>fault.Ro [32]</title></circle>
+<circle cx="3020" cy="1710" r="2.8" fill="#263547"><title>fault.PC [32]</title></circle>
+<circle cx="3020" cy="1780" r="2.8" fill="#263547"><title>fault.B [32]</title></circle>
+<circle cx="3020" cy="1840" r="2.8" fill="#263547"><title>fault.instruction [32]</title></circle>
+<circle cx="3330" cy="1640" r="2.8" fill="#b13d70"><title>fault.user_mode [1]</title></circle>
+<circle cx="3330" cy="1710" r="2.8" fill="#137c9b"><title>fault.WC [1]</title></circle>
+<circle cx="3330" cy="1780" r="2.8" fill="#b13d70"><title>fault.mapped_valid [1]</title></circle>
+<rect x="680" y="2070" width="2670" height="900" rx="12" fill="#fff9fc" stroke="#a7b8c6" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="698" y="2100" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#172938" text-anchor="start">software_os_extensions</text>
+<rect x="710" y="2160" width="480" height="340" rx="4" fill="#fff0f6" stroke="#526678" stroke-width="1.6"/>
+<text x="950.0" y="2194" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Type10 decoder</text>
+<text x="950.0" y="2225" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">type = I[27:26]==10; I[25:24]==00</text>
+<text x="950.0" y="2252" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">funct1 CTX     funct2 RX</text>
+<text x="950.0" y="2279" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">funct3 TX      funct4 AVAIL</text>
+<text x="950.0" y="2306" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">funct5 ARM     funct6 MAP</text>
+<text x="950.0" y="2333" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">funct7 INSTALL funct8 TRAP</text>
+<text x="950.0" y="2360" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">funct9 CAUSE   funct10 LIT</text>
+<text x="950.0" y="2387" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">campos reservados validados</text>
+<circle cx="810" cy="2160" r="2.8" fill="#263547"><title>osdecode.raw I [32]</title></circle>
+<circle cx="1190" cy="2280" r="2.8" fill="#b13d70"><title>osdecode.decoded [10]</title></circle>
+<rect x="710" y="2600" width="480" height="260" rx="4" fill="#fff0f6" stroke="#526678" stroke-width="1.6"/>
+<text x="950.0" y="2634" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Quantum counter</text>
+<text x="950.0" y="2665" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">user_boundaries &gt;= 1000</text>
+<text x="950.0" y="2692" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">increment: CPU fall &amp; user &amp; complete</text>
+<text x="950.0" y="2719" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">complete = !div_hold &amp; !halt</text>
+<text x="950.0" y="2746" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">DIV stall nao conta; cond. falsa conta</text>
+<text x="950.0" y="2773" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">reset do contador ao trocar contexto</text>
+<circle cx="1190" cy="2690" r="2.8" fill="#b13d70"><title>timer.expired [1]</title></circle>
+<circle cx="810" cy="2600" r="2.8" fill="#137c9b"><title>timer.instruction_complete [1]</title></circle>
+<circle cx="1010" cy="2860" r="2.8" fill="#b13d70"><title>timer.user_mode [1]</title></circle>
+<rect x="1280" y="2160" width="450" height="340" rx="4" fill="#fff0f6" stroke="#526678" stroke-width="1.6"/>
+<text x="1505.0" y="2194" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Exception / cause</text>
+<text x="1505.0" y="2225" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">user &amp; !division_busy &amp;</text>
+<text x="1505.0" y="2252" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">(fault | syscall | expired)</text>
+<text x="1505.0" y="2279" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">prioridade: fault &gt; syscall &gt; quantum</text>
+<text x="1505.0" y="2306" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">cause: 2 / 1 / 0</text>
+<text x="1505.0" y="2333" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">syscall: saved_pc=PC+1</text>
+<text x="1505.0" y="2360" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">fault/quantum: saved_pc=PC</text>
+<text x="1505.0" y="2387" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">TRAP: r1=op; r2=arg; r0=ret</text>
+<circle cx="1280" cy="2280" r="2.8" fill="#b13d70"><title>exception.decoded [10]</title></circle>
+<circle cx="1280" cy="2400" r="2.8" fill="#b13d70"><title>exception.expired [1]</title></circle>
+<circle cx="1380" cy="2160" r="2.8" fill="#b13d70"><title>exception.faults [4]</title></circle>
+<circle cx="1730" cy="2320" r="2.8" fill="#b13d70"><title>exception.automatic_context [1]</title></circle>
+<circle cx="1570" cy="2160" r="2.8" fill="#137c9b"><title>exception.div [1]</title></circle>
+<rect x="1840" y="2160" width="620" height="680" rx="4" fill="#fff0f6" stroke="#526678" stroke-width="1.6"/>
+<text x="2150.0" y="2194" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Context / IO FSM</text>
+<text x="2150.0" y="2225" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">IDLE -&gt; SAVE [index 0..34]</text>
+<text x="2150.0" y="2252" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">-&gt; LOAD_ISSUE -&gt; LOAD_WAIT</text>
+<text x="2150.0" y="2279" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">-&gt; LOAD_APPLY [index 0..34] -&gt; DONE</text>
+<text x="2150.0" y="2306" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle"></text>
+<text x="2150.0" y="2333" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">IO -&gt; IO_WRITE -&gt; DONE</text>
+<text x="2150.0" y="2360" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">LIT_ISSUE -&gt; LIT_WAIT -&gt; LIT_APPLY</text>
+<text x="2150.0" y="2387" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle"></text>
+<text x="2150.0" y="2414" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">ARM: armed_save / armed_kernel</text>
+<text x="2150.0" y="2441" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">CTX: Rh=save_base; Ro=load_base</text>
+<text x="2150.0" y="2468" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">save/load: bases e faixas validadas</text>
+<text x="2150.0" y="2495" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">RAM addr = base + index</text>
+<text x="2150.0" y="2522" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">LIT addr = I[14:0] (&lt;3072)</text>
+<text x="2150.0" y="2549" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle"></text>
+<text x="2150.0" y="2576" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">DONE consumido na CPU fall</text>
+<text x="2150.0" y="2603" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">contexto automatico -&gt; kernel</text>
+<text x="2150.0" y="2630" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">resume_pc&gt;=8192 -&gt; user_mode</text>
+<circle cx="1840" cy="2300" r="2.8" fill="#b13d70"><title>fsm.exception [1]</title></circle>
+<circle cx="1940" cy="2160" r="2.8" fill="#b13d70"><title>fsm.snapshot [68]</title></circle>
+<circle cx="2170" cy="2160" r="2.8" fill="#b13d70"><title>fsm.ram_output [32]</title></circle>
+<circle cx="2360" cy="2160" r="2.8" fill="#b13d70"><title>fsm.reg_read_data [32]</title></circle>
+<circle cx="1840" cy="2380" r="2.8" fill="#b13d70"><title>fsm.pc [32]</title></circle>
+<circle cx="1840" cy="2450" r="2.8" fill="#b13d70"><title>fsm.link [32]</title></circle>
+<circle cx="1840" cy="2520" r="2.8" fill="#b13d70"><title>fsm.flags [4]</title></circle>
+<circle cx="2460" cy="2270" r="2.8" fill="#b13d70"><title>fsm.regs [44]</title></circle>
+<circle cx="2460" cy="2380" r="2.8" fill="#b13d70"><title>fsm.memory [46]</title></circle>
+<circle cx="2460" cy="2510" r="2.8" fill="#b13d70"><title>fsm.resume [40]</title></circle>
+<circle cx="2460" cy="2590" r="2.8" fill="#b13d70"><title>fsm.mem_active [1]</title></circle>
+<circle cx="2460" cy="2640" r="2.8" fill="#b13d70"><title>fsm.reg_enable [1]</title></circle>
+<circle cx="2460" cy="2690" r="2.8" fill="#b13d70"><title>fsm.link_enable [1]</title></circle>
+<circle cx="2460" cy="2740" r="2.8" fill="#b13d70"><title>fsm.flags_enable [1]</title></circle>
+<circle cx="2000" cy="2840" r="2.8" fill="#b13d70"><title>fsm.user_mode [1]</title></circle>
+<circle cx="2270" cy="2840" r="2.8" fill="#b13d70"><title>fsm.holds [3]</title></circle>
+<circle cx="1840" cy="2230" r="2.8" fill="#b13d70"><title>fsm.decoded [10]</title></circle>
+<circle cx="1840" cy="2780" r="2.8" fill="#263547"><title>fsm.Rh [32]</title></circle>
+<circle cx="1840" cy="2810" r="2.8" fill="#263547"><title>fsm.Ro [32]</title></circle>
+<circle cx="2460" cy="2800" r="2.8" fill="#b13d70"><title>fsm.io_result [37]</title></circle>
+<polygon points="1280,2600 1730,2624 1730,2836 1280,2860" fill="#ffffff" stroke="#526678" stroke-width="1.6"/>
+<text x="1505.0" y="2634" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Snapshot word</text>
+<text x="1505.0" y="2665" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">index 0..31: register_read_data</text>
+<text x="1505.0" y="2692" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">index 32: saved_pc</text>
+<text x="1505.0" y="2719" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">index 33: saved_link</text>
+<text x="1505.0" y="2746" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">index 34: {28b0, saved_flags}</text>
+<text x="1505.0" y="2773" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">35 palavras x 32 bits</text>
+<circle cx="1730" cy="2720" r="2.8" fill="#b13d70"><title>savemux.os_memory_data [32]</title></circle>
+<circle cx="1330" cy="2602.6666666666665" r="2.8" fill="#b13d70"><title>savemux.saved_pc [32]</title></circle>
+<circle cx="1440" cy="2608.5333333333333" r="2.8" fill="#b13d70"><title>savemux.saved_link [32]</title></circle>
+<circle cx="1550" cy="2614.4" r="2.8" fill="#b13d70"><title>savemux.saved_flags [4]</title></circle>
+<circle cx="1670" cy="2620.8" r="2.8" fill="#b13d70"><title>savemux.register_read_data [32]</title></circle>
+<circle cx="1840" cy="2600" r="2.8" fill="#b13d70"><title>fsm.saved_pc [32]</title></circle>
+<circle cx="1840" cy="2660" r="2.8" fill="#b13d70"><title>fsm.saved_link [32]</title></circle>
+<circle cx="1840" cy="2720" r="2.8" fill="#b13d70"><title>fsm.saved_flags [4]</title></circle>
+<rect x="2540" y="2160" width="760" height="230" rx="4" fill="#fff0f6" stroke="#526678" stroke-width="1.6"/>
+<text x="2920.0" y="2194" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">RX / TX / status</text>
+<text x="2920.0" y="2225" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">RX: valid ? rx_data : -1; AVAIL: valid ? 1 : 0</text>
+<text x="2920.0" y="2252" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">TX: tx_ready ? 1 : 0; tx_data = Rh</text>
+<text x="2920.0" y="2279" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">IO_WRITE / LIT_APPLY -&gt; register_write_data</text>
+<circle cx="2540" cy="2270" r="2.8" fill="#b13d70"><title>osio.fifo [68]</title></circle>
+<circle cx="3040" cy="2390" r="2.8" fill="#b13d70"><title>osio.result [37]</title></circle>
+<circle cx="2740" cy="2160" r="2.8" fill="#263547"><title>osio.Rh [32]</title></circle>
+<circle cx="2940" cy="2160" r="2.8" fill="#b13d70"><title>osio.decoded [15]</title></circle>
+<rect x="2540" y="2490" width="760" height="350" rx="4" fill="#fff0f6" stroke="#526678" stroke-width="1.6"/>
+<text x="2920.0" y="2524" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">MAP / INSTALL / privilege</text>
+<text x="2920.0" y="2555" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">MAP: base = 1536 + 96*k, k=0..9</text>
+<text x="2920.0" y="2582" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">INSTALL: Rh&lt;=511; offset=Rh[8:0]; word=Ro</text>
+<text x="2920.0" y="2609" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">cache_write: kernel &amp; IDLE &amp; CPU rise &amp; WC</text>
+<text x="2920.0" y="2636" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">ARM/CTX: RAM bases &lt;= RAM_WORDS-35; sem overlap</text>
+<text x="2920.0" y="2663" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">LIT: somente kernel; address15 &lt; RAM_WORDS</text>
+<text x="2920.0" y="2690" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">user: so TRAP; sem map/ctx/rx/tx/cause/lit</text>
+<text x="2920.0" y="2717" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">bad encoding / bad range -&gt; r0=-22 / -14</text>
+<circle cx="2710" cy="2490" r="2.8" fill="#263547"><title>mapreg.Rh / Ro [64]</title></circle>
+<circle cx="3300" cy="2590" r="2.8" fill="#b13d70"><title>mapreg.mapped_base [32]</title></circle>
+<circle cx="3300" cy="2710" r="2.8" fill="#b13d70"><title>mapreg.install [42]</title></circle>
+<circle cx="3300" cy="2770" r="2.8" fill="#b13d70"><title>mapreg.mapped_valid [1]</title></circle>
+<circle cx="2540" cy="2590" r="2.8" fill="#263547"><title>mapreg.Rh [32]</title></circle>
+<circle cx="2540" cy="2660" r="2.8" fill="#263547"><title>mapreg.Ro [32]</title></circle>
+<circle cx="2940" cy="2490" r="2.8" fill="#b13d70"><title>mapreg.decoded [10]</title></circle>
+<circle cx="2920" cy="2840" r="2.8" fill="#b13d70"><title>mapreg.user_mode [1]</title></circle>
+<rect x="40" y="2070" width="530" height="520" rx="12" fill="#f6f9fb" stroke="#a7b8c6" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="58" y="2100" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#172938" text-anchor="start">software_os_spi / PreemptOS</text>
+<rect x="65" y="2160" width="480" height="300" rx="4" fill="#f4f8fc" stroke="#526678" stroke-width="1.6"/>
+<text x="305.0" y="2194" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">SPI bridge</text>
+<text x="305.0" y="2225" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">mode0; 125 kHz; MSB first</text>
+<text x="305.0" y="2252" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">A5 5A | flags | word32 | CRC8</text>
+<text x="305.0" y="2279" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">word bytes: low -&gt; high</text>
+<text x="305.0" y="2306" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">flags: own_seq / rx_ack / valid</text>
+<text x="305.0" y="2333" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">stop-and-wait; FIFO 1 palavra</text>
+<text x="305.0" y="2360" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">SCK/MOSI/CS: synchronizers</text>
+<text x="305.0" y="2387" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">MISO output_enable = !SPI_CS_N</text>
+<circle cx="545" cy="2250" r="2.8" fill="#b13d70"><title>spi.rx [34]</title></circle>
+<circle cx="545" cy="2370" r="2.8" fill="#b13d70"><title>spi.tx [34]</title></circle>
+<circle cx="300" cy="2460" r="2.8" fill="#263547"><title>spi.SCK / MOSI / CS_N / MISO [4]</title></circle>
+<circle cx="160" cy="2460" r="2.8" fill="#263547"><title>spi.SCK [1]</title></circle>
+<circle cx="240" cy="2460" r="2.8" fill="#263547"><title>spi.MOSI [1]</title></circle>
+<circle cx="320" cy="2460" r="2.8" fill="#263547"><title>spi.CS_N [1]</title></circle>
+<circle cx="400" cy="2460" r="2.8" fill="#263547"><title>spi.MISO [1]</title></circle>
+<rect x="65" y="2680" width="480" height="235" rx="4" fill="#f7f8fa" stroke="#526678" stroke-width="1.6"/>
+<text x="305.0" y="2714" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Arduino UNO</text>
+<text x="305.0" y="2745" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">USB serial 115200 -&gt; terminal</text>
+<text x="305.0" y="2772" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">EEPROM: 2 bancos de 512 bytes</text>
+<text x="305.0" y="2799" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">Flash: 20 imagens nativas</text>
+<circle cx="300" cy="2680" r="2.8" fill="#263547"><title>uno.SPI [4]</title></circle>
+<circle cx="160" cy="2680" r="2.8" fill="#263547"><title>uno.SCK [1]</title></circle>
+<circle cx="240" cy="2680" r="2.8" fill="#263547"><title>uno.MOSI [1]</title></circle>
+<circle cx="320" cy="2680" r="2.8" fill="#263547"><title>uno.CS_N [1]</title></circle>
+<circle cx="400" cy="2680" r="2.8" fill="#263547"><title>uno.MISO [1]</title></circle>
+<rect x="3470" y="2490" width="590" height="350" rx="4" fill="#f7f8fa" stroke="#526678" stroke-width="1.6"/>
+<text x="3765.0" y="2524" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172938" text-anchor="middle">Outputs / probes</text>
+<text x="3765.0" y="2555" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">output0 = r31_value</text>
+<text x="3765.0" y="2582" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">output1 = peripheral_value (=0 no wrapper)</text>
+<text x="3765.0" y="2609" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">output2 = output_value</text>
+<text x="3765.0" y="2636" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">output3 / pc = current_instr_addr</text>
+<text x="3765.0" y="2663" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">test0 = WriteData</text>
+<text x="3765.0" y="2690" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">test1 = alu_result</text>
+<text x="3765.0" y="2717" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">test2 = ram_output</text>
+<text x="3765.0" y="2744" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">test3 = {32{is_load_instruction}}</text>
+<text x="3765.0" y="2771" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#172938" text-anchor="middle">LED = ~write_condition</text>
+<g class="net" data-net="PC"><title>PC [32]</title><polyline points="530,1100 560,1100 560,730 40,730 40,680 70,680" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="PC"><title>PC [32]</title><polyline points="530,1100 570,1100 570,580 360,580 360,610" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="PC"><title>PC [13]</title><polyline points="530,1100 670,1100 670,730 700,730" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="PC"><title>PC [9]</title><polyline points="530,1100 560,1100 560,1090 840,1090 840,810 970,810 970,730 1000,730" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="PC+1"><title>PC+1 [32]</title><polyline points="240,680 270,680 270,960 40,960 40,1060 70,1060" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="PC+1"><title>PC+1 [32]</title><polyline points="240,680 290,680 290,980 870,980 870,1050 1510,1050 1510,1110 1960,1110 1960,1140" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="branch relative"><title>branch relative [32]</title><polyline points="530,690 560,690 560,720 540,720 540,750 360,750 360,776.6382978723404" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="branch target"><title>branch target [32]</title><polyline points="530,870 560,870 560,880 540,880 540,1010 350,1010 350,1040 335,1040" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="next PC"><title>next PC [32]</title><polyline points="200,1138.2264150943397 200,1170 350,1170 350,1100 365,1100" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="kernel_instruction"><title>kernel_instruction [32]</title><polyline points="820,800 820,940 880,940" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="user_instruction"><title>user_instruction [32]</title><polyline points="1140,800 1140,930 1150,930 1150,940 1120,940" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="selected instruction"><title>selected instruction [32]</title><polyline points="1000,998.0 1000,1060" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="current_instr_code"><title>current_instr_code [32]</title><polyline points="1150,1140 1180,1140 1180,820 680,820 680,590 670,590 670,580 700,580" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="masked decoder instruction"><title>masked decoder instruction [32]</title><polyline points="1300,580 1330,580 1330,520 670,520 670,160 700,160" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="RhAddress"><title>RhAddress [5]</title><polyline points="1300,200 1480,200 1480,610 1580,610 1580,626.2608695652174" fill="none" stroke="#946700" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#field)"/></g>
+<g class="net" data-net="RoAddress"><title>RoAddress [5]</title><polyline points="1300,220 1470,220 1470,810 1920,810 1920,840" fill="none" stroke="#946700" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#field)"/></g>
+<g class="net" data-net="RdAddress"><title>RdAddress [5]</title><polyline points="1300,190 1460,190 1460,1120 1610,1120 1610,1147.2" fill="none" stroke="#946700" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#field)"/></g>
+<g class="net" data-net="Rh read address"><title>Rh read address [32]</title><polyline points="1620,749.5652173913044 1620,840" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="selected register write"><title>selected register write [37]</title><polyline points="1760,1159.2 1760,1070 1490,1070 1490,990 1520,990" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="RhValue"><title>RhValue [32]</title><polyline points="2080,920 2670,920" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="RoValue"><title>RoValue [32]</title><polyline points="2080,1000 2340,1000 2340,700 2370,700" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="extended_immediate"><title>extended_immediate [32]</title><polyline points="1300,300 1450,300 1450,770 2370,770" fill="none" stroke="#946700" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#field)"/></g>
+<g class="net" data-net="extended_immediate"><title>extended_immediate [32]</title><polyline points="1300,300 1330,300 1330,510 1310,510 1310,600 490,600 490,580 480,580 480,610" fill="none" stroke="#946700" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#field)"/></g>
+<g class="net" data-net="is_immediate"><title>is_immediate [1]</title><polyline points="1300,360 1440,360 1440,570 2340,570 2340,620 2470,620 2470,646.4285714285714" fill="none" stroke="#137c9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="ALU B"><title>ALU B [32]</title><polyline points="2580,740 2640,740 2640,1010 2670,1010" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="TypeCode/OpCode"><title>TypeCode/OpCode [6]</title><polyline points="1300,240 1430,240 1430,820 2800,820 2800,850" fill="none" stroke="#137c9b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="RoValue"><title>RoValue [32]</title><polyline points="2080,1000 2110,1000 2110,1080 1160,1080 1160,1020 550,1020 550,930 260,930 260,870 295,870" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="link"><title>link [32]</title><polyline points="1870,1280 1830,1280 1830,1090 1170,1090 1170,1030 580,1030 580,940 380,940 380,911.3191489361702" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="UC branch controls"><title>UC branch controls [3]</title><polyline points="1040,515 1040,520 690,520 690,920 490,920 490,930 480,930 480,901.1063829787234" fill="none" stroke="#137c9b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="UC write controls"><title>UC write controls [4]</title><polyline points="800,515 800,520 690,520 690,100 1460,100 1460,200 1490,200" fill="none" stroke="#137c9b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="write_condition"><title>write_condition [1]</title><polyline points="2420,405 2420,430 2140,430 2140,200 2110,200" fill="none" stroke="#137c9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="CondField/S"><title>CondField/S [4]</title><polyline points="1300,420 1420,420 1420,490 2230,490 2230,310 2260,310" fill="none" stroke="#137c9b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="current_flags"><title>current_flags [4]</title><polyline points="2590,310 2530,310" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="new_states"><title>new_states [4]</title><polyline points="2920,310 2860,310" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="flags_hold"><title>flags_hold [1]</title><polyline points="2020,485 2020,510 2580,510 2580,200 2770,200 2770,225" fill="none" stroke="#137c9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="set_cond_bit"><title>set_cond_bit [1]</title><polyline points="1300,420 1340,420 1340,120 2660,120 2660,225" fill="none" stroke="#137c9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="alu_result"><title>alu_result [32]</title><polyline points="2930,960 3460,960 3460,720 3580,720" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="alu_result"><title>alu_result [32]</title><polyline points="2930,960 2960,960 2960,410 3280,410 3280,310 3250,310" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="alu_result"><title>alu_result [32]</title><polyline points="2930,960 2960,960 2960,1040 3470,1040" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="is_load_instruction"><title>is_load_instruction [1]</title><polyline points="800,515 800,520 680,520 680,610 1480,610 1480,830 3570,830 3570,880 3700,880 3700,853.0" fill="none" stroke="#137c9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="WriteData"><title>WriteData [32]</title><polyline points="3820,760 3850,760 3850,950 2940,950 2940,1130 1490,1130 1490,1220 1520,1220" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="reg_we"><title>reg_we [1]</title><polyline points="1580,485 1580,560 1490,560 1490,990 1500,990 1500,1340 1670,1340 1670,1313.0" fill="none" stroke="#137c9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="link_we"><title>link_we [1]</title><polyline points="1720,485 1720,630 2090,630 2090,1350 1930,1350 1930,1325" fill="none" stroke="#137c9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="RoValue"><title>RoValue [32]</title><polyline points="2080,1000 2120,1000 2120,1260 2990,1260 2990,1300 3020,1300" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="data_address"><title>data_address [12]</title><polyline points="3330,1320 3370,1320 3370,1340 3400,1340" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="RhValue"><title>RhValue [32]</title><polyline points="2080,920 2110,920 2110,990 2660,990 2660,1200 3690,1200 3690,1276.5454545454545" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="store_we"><title>store_we [1]</title><polyline points="1860,485 1860,610 3380,610 3380,1250 4000,1250 4000,1281.7073170731708" fill="none" stroke="#137c9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="RAM addr"><title>RAM addr [12]</title><polyline points="3490,1428.0 3490,1540 3600,1540 3600,1570" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="RAM write data"><title>RAM write data [32]</title><polyline points="3730,1429.090909090909 3730,1540 3780,1540 3780,1570" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="RAM write enable"><title>RAM write enable [1]</title><polyline points="4000,1428.2926829268292 4000,1540 3940,1540 3940,1570" fill="none" stroke="#137c9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="ram_output"><title>ram_output [32]</title><polyline points="4020,1680 4110,1680 4110,870 3550,870 3550,800 3580,800" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="ram_output"><title>ram_output [32]</title><polyline points="4020,1680 4050,1680 4050,1490 2110,1490 2110,1220 2080,1220" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="RhValue"><title>RhValue [32]</title><polyline points="2080,920 2120,920 2120,980 2310,980 2310,1360 2340,1360" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="ALU B"><title>ALU B [32]</title><polyline points="2580,740 2610,740 2610,1250 2320,1250 2320,1410 2310,1410 2310,1420 2340,1420" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="div_result"><title>div_result [32]</title><polyline points="2730,1270 2730,1110 2750,1110 2750,1080" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="division status"><title>division status [3]</title><polyline points="2800,1485 2800,1510 2100,1510 2100,500 1460,500 1460,450 1490,450" fill="none" stroke="#137c9b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="out_we"><title>out_we [1]</title><polyline points="2110,420 3560,420 3560,930 3760,930 3760,955" fill="none" stroke="#137c9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="output_value"><title>output_value [16]</title><polyline points="4060,1040 4120,1040 4120,2100 3760,2100 3760,2130" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="current_instr_code"><title>current_instr_code [32]</title><polyline points="1150,1140 1180,1140 1180,2130 810,2130 810,2160" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="os decoded"><title>os decoded [10]</title><polyline points="1190,2280 1280,2280" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="expired"><title>expired [1]</title><polyline points="1190,2690 1250,2690 1250,2400 1280,2400" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="automatic_context"><title>automatic_context [1]</title><polyline points="1730,2320 1810,2320 1810,2300 1840,2300" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="PC snapshot"><title>PC snapshot [32]</title><polyline points="530,1100 560,1100 560,2150 1800,2150 1800,2380 1840,2380" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="link"><title>link [32]</title><polyline points="1870,1280 1840,1280 1840,2150 1820,2150 1820,2440 1810,2440 1810,2450 1840,2450" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="current_flags"><title>current_flags [4]</title><polyline points="2810,405 2810,840 2130,840 2130,2140 1830,2140 1830,2510 1810,2510 1810,2520 1840,2520" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="reg_read_data"><title>reg_read_data [32]</title><polyline points="1650,1060 1650,1120 2330,1120 2330,2130 2360,2130 2360,2160" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="ram_output"><title>ram_output [32]</title><polyline points="4020,1680 4050,1680 4050,2120 2170,2120 2170,2160" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="saved_pc"><title>saved_pc [32]</title><polyline points="1840,2600 1360,2600 1360,2580 1330,2580 1330,2602.6666666666665" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="saved_link"><title>saved_link [32]</title><polyline points="1840,2660 1740,2660 1740,2580 1440,2580 1440,2608.5333333333333" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="saved_flags"><title>saved_flags [4]</title><polyline points="1840,2720 1750,2720 1750,2590 1550,2590 1550,2614.4" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="reg_read_data"><title>reg_read_data [32]</title><polyline points="1650,1060 1650,1100 1850,1100 1850,2130 1740,2130 1740,2570 1670,2570 1670,2620.8" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os_memory_data"><title>os_memory_data [32]</title><polyline points="1730,2720 1760,2720 1760,1500 3600,1500 3600,1400 3630,1400" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os_memory controls"><title>os_memory controls [12]</title><polyline points="2460,2380 2530,2380 2530,1520 3370,1520 3370,1400 3400,1400" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os_memory controls"><title>os_memory controls [1]</title><polyline points="2460,2380 2490,2380 2490,1530 3870,1530 3870,1400 3900,1400" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os register controls"><title>os register controls [5]</title><polyline points="2460,2270 2500,2270 2500,1520 2140,1520 2140,780 1500,780 1500,720 1490,720 1490,710 1520,710" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os register controls"><title>os register controls [37]</title><polyline points="2460,2270 2490,2270 2490,2260 2470,2260 2470,1530 1860,1530 1860,1280 1820,1280" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os resume"><title>os resume [32]</title><polyline points="2460,2510 2490,2510 2490,2380 2480,2380 2480,1540 360,1540 360,1110 335,1110" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os resume"><title>os resume [1]</title><polyline points="2460,2510 2510,2510 2510,1550 340,1550 340,950 140,950 140,976.3396226415094" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os_flags"><title>os_flags [4]</title><polyline points="2460,2510 2500,2510 2500,2270 2520,2270 2520,1560 2300,1560 2300,440 2670,440 2670,405" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os hold/block"><title>os hold/block [4]</title><polyline points="2460,2510 2490,2510 2490,2500 2470,2500 2470,2150 2150,2150 2150,520 1410,520 1410,420 1490,420" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="faults"><title>faults [3]</title><polyline points="3170,1920 3170,2110 1380,2110 1380,2160" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="fault operands"><title>fault operands [32]</title><polyline points="2080,1000 2110,1000 2110,1010 2290,1010 2290,1640 3020,1640" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="mapped_base"><title>mapped_base [32]</title><polyline points="3300,2590 3340,2590 3340,1410 3160,1410 3160,1380" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="INSTALL"><title>INSTALL [1]</title><polyline points="3300,2710 3330,2710 3330,1930 1190,1930 1190,810 990,810 990,610 1080,610 1080,620" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="INSTALL"><title>INSTALL [9]</title><polyline points="3300,2710 3330,2710 3330,2700 3310,2700 3310,1940 1280,1940 1280,610 1210,610 1210,620" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="INSTALL"><title>INSTALL [32]</title><polyline points="3300,2710 3340,2710 3340,2600 3320,2600 3320,1950 1300,1950 1300,730 1270,730" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="RX FIFO"><title>RX FIFO [34]</title><polyline points="545,2250 700,2250 700,2120 2160,2120 2160,2140 2510,2140 2510,2270 2540,2270" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="TX FIFO"><title>TX FIFO [34]</title><polyline points="2540,2270 2500,2270 2500,2150 2460,2150 2460,2100 990,2100 990,2140 570,2140 570,2370 545,2370" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="SCK"><title>SCK [1]</title><polyline points="160,2680 160,2460" fill="none" stroke="#263547" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="MOSI"><title>MOSI [1]</title><polyline points="240,2680 240,2460" fill="none" stroke="#263547" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="CS_N"><title>CS_N [1]</title><polyline points="320,2680 320,2460" fill="none" stroke="#263547" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="MISO"><title>MISO [1]</title><polyline points="400,2460 400,2680" fill="none" stroke="#263547" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="os_memory_active"><title>os_memory_active [1]</title><polyline points="2460,2590 2520,2590 2520,2130 2360,2130 2360,1570 2160,1570 2160,620 1730,620 1730,610 1710,610 1710,639.8260869565217" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os_memory_active"><title>os_memory_active [1]</title><polyline points="2460,2590 2490,2590 2490,2520 2530,2520 2530,2400 3390,2400 3390,1240 3490,1240 3490,1282.0" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os_memory_active"><title>os_memory_active [1]</title><polyline points="2460,2590 2490,2590 2490,2580 2480,2580 2480,2410 3380,2410 3380,1260 3790,1260 3790,1287.4545454545455" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os_memory_active"><title>os_memory_active [1]</title><polyline points="2460,2590 2500,2590 2500,2480 3460,2480 3460,1450 3890,1450 3890,1260 4070,1260 4070,1289.9024390243903" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os_reg_write"><title>os_reg_write [1]</title><polyline points="2460,2640 2490,2640 2490,2850 1770,2850 1770,1305.0" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os_link_write"><title>os_link_write [1]</title><polyline points="2460,2690 2510,2690 2510,2470 2540,2470 2540,2400 2530,2400 2530,2150 2540,2150 2540,1580 2020,1580 2020,1325" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os_restore_flags"><title>os_restore_flags [1]</title><polyline points="2460,2740 2490,2740 2490,2730 2470,2730 2470,2410 2480,2410 2480,2160 2530,2160 2530,2140 2970,2140 2970,430 2870,430 2870,200 2830,200 2830,225" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="user_mode"><title>user_mode [1]</title><polyline points="2000,2840 2000,2870 1790,2870 1790,1590 3010,1590 3010,1180 3120,1180 3120,1210" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="user_mode"><title>user_mode [1]</title><polyline points="2000,2840 2000,2890 1010,2890 1010,2860" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="user_mode"><title>user_mode [1]</title><polyline points="2000,2840 2000,2870 3360,2870 3360,1640 3330,1640" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="mapped_valid"><title>mapped_valid [1]</title><polyline points="3300,2770 3370,2770 3370,1780 3330,1780" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="PC"><title>PC [32]</title><polyline points="530,1100 560,1100 560,1110 670,1110 670,1710 3020,1710" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="ALU B"><title>ALU B [32]</title><polyline points="2580,740 2620,740 2620,1250 2980,1250 2980,1780 3020,1780" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="current_instr_code"><title>current_instr_code [32]</title><polyline points="1150,1140 1510,1140 1510,1840 3020,1840" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="write_condition"><title>write_condition [1]</title><polyline points="2420,405 2420,570 3350,570 3350,1700 3360,1700 3360,1710 3330,1710" fill="none" stroke="#137c9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="division_busy"><title>division_busy [1]</title><polyline points="2800,1485 2800,2090 1570,2090 1570,2160" fill="none" stroke="#137c9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="instruction_complete"><title>instruction_complete [1]</title><polyline points="1940,485 1940,800 1290,800 1290,2140 1200,2140 1200,2570 810,2570 810,2600" fill="none" stroke="#137c9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="PC hold"><title>PC hold [1]</title><polyline points="1490,480 1320,480 1320,850 590,850 590,960 260,960 260,987.2075471698113" fill="none" stroke="#137c9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="branch enable"><title>branch enable [2]</title><polyline points="2110,450 2140,450 2140,550 1340,550 1340,840 550,840 550,910 440,910 440,920 340,920 340,940 50,940 50,1110 40,1110 40,1120 70,1120" fill="none" stroke="#137c9b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="clock"><title>clock [1]</title><polyline points="300,440 300,600 280,600 280,970 360,970 360,1150 430,1150 430,1170 440,1170 440,1145" fill="none" stroke="#788694" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#clock)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="PC"><title>PC [32]</title><polyline points="530,1100 580,1100 580,1040 860,1040 860,830 1000,830 1000,872.0" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="user_mode"><title>user_mode [1]</title><polyline points="2000,2840 2000,2870 1990,2870 1990,2860 1780,2860 1780,1330 1350,1330 1350,530 1310,530 1310,520 1000,520 1000,530" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="user_mode"><title>user_mode [1]</title><polyline points="2000,2840 2000,2880 2920,2880 2920,2840" fill="none" stroke="#b13d70" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="write_condition"><title>write_condition [1]</title><polyline points="2420,405 2420,430 2740,430 2740,405" fill="none" stroke="#137c9b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#control)" stroke-dasharray="7 4"/></g>
+<g class="net" data-net="RhValue"><title>RhValue [32]</title><polyline points="2080,920 2110,920 2110,930 2280,930 2280,2080 2450,2080 2450,2150 2490,2150 2490,2420 2550,2420 2550,2470 2540,2470 2540,2480 2530,2480 2530,2580 2510,2580 2510,2590 2540,2590" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="RoValue"><title>RoValue [32]</title><polyline points="2080,1000 2110,1000 2110,1020 2270,1020 2270,2070 2440,2070 2440,2140 2470,2140 2470,2400 2480,2400 2480,2660 2540,2660" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="RhValue"><title>RhValue [32]</title><polyline points="2080,920 2110,920 2110,910 2170,910 2170,2080 1810,2080 1810,2780 1840,2780" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="RoValue"><title>RoValue [32]</title><polyline points="2080,1000 2110,1000 2110,1010 2090,1010 2090,1070 1840,1070 1840,1290 1830,1290 1830,2140 1750,2140 1750,2590 1800,2590 1800,2810 1840,2810" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="RhValue"><title>RhValue [32]</title><polyline points="2080,920 2110,920 2110,940 2260,940 2260,2060 2740,2060 2740,2160" fill="none" stroke="#263547" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#data)"/></g>
+<g class="net" data-net="os decoded"><title>os decoded [10]</title><polyline points="1190,2280 1220,2280 1220,2130 1730,2130 1730,2140 1750,2140 1750,2230 1840,2230" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os decoded"><title>os decoded [10]</title><polyline points="1190,2280 1220,2280 1220,2880 2010,2880 2010,2860 2520,2860 2520,2460 2940,2460 2940,2490" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="os decoded"><title>os decoded [10]</title><polyline points="1190,2280 1230,2280 1230,2050 2940,2050 2940,2160" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<g class="net" data-net="IO result"><title>IO result [37]</title><polyline points="3040,2390 3040,2450 2490,2450 2490,2580 2500,2580 2500,2800 2460,2800" fill="none" stroke="#b13d70" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#context)"/></g>
+<rect x="1813.32" y="1686" width="63.3599999999999" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1818.32" y="1703" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#263547" text-anchor="start">PC [32]</text>
+<rect x="1149.2" y="1026" width="81.59999999999991" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1154.2" y="1043" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#263547" text-anchor="start">PC+1 [32]</text>
+<rect x="376.968" y="726" width="146.06400000000002" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="381.968" y="743" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#263547" text-anchor="start">branch relative [32]</text>
+<rect x="377.296" y="986" width="135.40799999999996" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="382.296" y="1003" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#263547" text-anchor="start">branch target [32]</text>
+<rect x="2178.184" y="1816" width="173.63200000000006" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2183.184" y="1833" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#263547" text-anchor="start">current_instr_code [32]</text>
+<rect x="1334.312" y="176" width="111.37599999999998" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1339.312" y="193" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#946700" text-anchor="start">RhAddress [5]</text>
+<rect x="1639.312" y="786" width="111.37599999999998" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1644.312" y="803" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#946700" text-anchor="start">RoAddress [5]</text>
+<rect x="1479.312" y="1096" width="111.37599999999998" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1484.312" y="1113" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#946700" text-anchor="start">RdAddress [5]</text>
+<rect x="3123.752" y="1176" width="102.4960000000001" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="3128.752" y="1193" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#263547" text-anchor="start">RhValue [32]</text>
+<rect x="2503.752" y="1236" width="102.4960000000001" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2508.752" y="1253" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#263547" text-anchor="start">RoValue [32]</text>
+<rect x="1815.176" y="746" width="189.6479999999999" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1820.176" y="763" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#946700" text-anchor="start">extended_immediate [32]</text>
+<rect x="1837.88" y="546" width="104.24000000000001" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1842.88" y="563" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#137c9b" text-anchor="start">is_immediate</text>
+<rect x="2756.312" y="1226" width="87.3760000000002" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2761.312" y="1243" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#263547" text-anchor="start">ALU B [32]</text>
+<rect x="2029.96" y="796" width="170.07999999999993" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2034.96" y="813" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#137c9b" text-anchor="start">TypeCode/OpCode [6]</text>
+<rect x="1467.432" y="1066" width="65.13599999999997" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1472.432" y="1083" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#263547" text-anchor="start">link [32]</text>
+<rect x="997.9839999999999" y="76" width="154.03199999999993" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1002.9839999999999" y="93" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#137c9b" text-anchor="start">UC write controls [4]</text>
+<rect x="2826.648" y="546" width="116.70400000000018" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2831.648" y="563" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#137c9b" text-anchor="start">write_condition</text>
+<rect x="2407.64" y="816" width="124.7199999999998" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2412.64" y="833" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#263547" text-anchor="start">current_flags [4]</text>
+<rect x="2258.536" y="486" width="82.92799999999988" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2263.536" y="503" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#137c9b" text-anchor="start">flags_hold</text>
+<rect x="1949.6399999999999" y="96" width="100.7199999999998" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1954.6399999999999" y="113" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#137c9b" text-anchor="start">set_cond_bit</text>
+<rect x="3139.752" y="936" width="110.4960000000001" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="3144.752" y="953" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#263547" text-anchor="start">alu_result [32]</text>
+<rect x="2158.872" y="1106" width="112.25599999999986" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2163.872" y="1123" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#263547" text-anchor="start">WriteData [32]</text>
+<rect x="1503.768" y="536" width="62.46399999999994" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1508.768" y="553" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#137c9b" text-anchor="start">reg_we</text>
+<rect x="1873.328" y="606" width="63.34400000000005" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1878.328" y="623" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#137c9b" text-anchor="start">link_we</text>
+<rect x="2582.544" y="586" width="74.91199999999981" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2587.544" y="603" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#137c9b" text-anchor="start">store_we</text>
+<rect x="3018.968" y="1466" width="122.06399999999985" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="3023.968" y="1483" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#263547" text-anchor="start">ram_output [32]</text>
+<rect x="3629.208" y="906" width="61.58399999999983" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="3634.208" y="923" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#137c9b" text-anchor="start">out_we</text>
+<rect x="3873.624" y="2076" width="132.75199999999995" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="3878.624" y="2093" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#263547" text-anchor="start">output_value [16]</text>
+<rect x="2023.0720000000001" y="2026" width="123.85600000000022" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2028.0720000000001" y="2043" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">os decoded [10]</text>
+<rect x="1113.632" y="2126" width="132.7360000000001" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1118.632" y="2143" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">PC snapshot [32]</text>
+<rect x="1917.4" y="1096" width="145.19999999999982" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1922.4" y="1113" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">reg_read_data [32]</text>
+<rect x="1531.64" y="2556" width="116.72000000000003" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1536.64" y="2573" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">saved_link [32]</text>
+<rect x="3087.416" y="1506" width="185.16800000000012" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="3092.416" y="1523" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">os_memory controls [12]</text>
+<rect x="2081.304" y="1506" width="167.39199999999983" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2086.304" y="1523" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">os register controls [5]</text>
+<rect x="1367.088" y="1526" width="115.82400000000007" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1372.088" y="1543" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">os resume [32]</text>
+<rect x="2439.088" y="416" width="91.82400000000007" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2444.088" y="433" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">os_flags [4]</text>
+<rect x="1717.192" y="496" width="125.61599999999999" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1722.192" y="513" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">os hold/block [4]</text>
+<rect x="2239.76" y="2086" width="70.48000000000002" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2244.76" y="2103" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">faults [3]</text>
+<rect x="2583.736" y="1616" width="142.5279999999998" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2588.736" y="1633" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#263547" text-anchor="start">fault operands [32]</text>
+<rect x="3178.736" y="1386" width="142.5279999999998" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="3183.736" y="1403" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">mapped_base [32]</text>
+<rect x="2222.544" y="1906" width="74.91199999999981" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2227.544" y="1923" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">INSTALL</text>
+<rect x="1377.8719999999998" y="2096" width="104.25600000000009" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1382.8719999999998" y="2113" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">RX FIFO [34]</text>
+<rect x="1673.76" y="2076" width="102.48000000000002" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1678.76" y="2093" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">TX FIFO [34]</text>
+<rect x="2907.872" y="2456" width="144.25599999999986" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2912.872" y="2473" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">os_memory_active</text>
+<rect x="2228.768" y="1556" width="102.46399999999994" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2233.768" y="1573" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">os_link_write</text>
+<rect x="2685.864" y="2116" width="128.27199999999993" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2690.864" y="2133" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">os_restore_flags</text>
+<rect x="2634.984" y="2846" width="90.03200000000015" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2639.984" y="2863" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">user_mode</text>
+<rect x="2131.984" y="2066" width="106.03200000000015" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2136.984" y="2083" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#137c9b" text-anchor="start">division_busy</text>
+<rect x="926.64" y="2546" width="156.7199999999999" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="931.64" y="2563" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#137c9b" text-anchor="start">instruction_complete</text>
+<rect x="921.544" y="826" width="66.91200000000003" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="926.544" y="843" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#137c9b" text-anchor="start">PC hold</text>
+<rect x="1673.184" y="526" width="133.63200000000006" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="1678.184" y="543" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#137c9b" text-anchor="start">branch enable [2]</text>
+<rect x="2714.2" y="2426" width="101.59999999999991" height="21" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+<text x="2719.2" y="2443" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#b13d70" text-anchor="start">IO result [37]</text>
+<text x="70" y="2975" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#425567" text-anchor="start">CLOCK_50 -&gt; instruction/RAM/registerBank/context/SPI/divider; clock -&gt; CPU phase; reset -&gt; estados e registradores.</text>
+<text x="1470" y="2975" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#425567" text-anchor="start">Top-level PREEMPT_OS=1; SOFTWARE_OS=1; ROM_ADDR_WIDTH=13; RAM_ADDR_WIDTH=12; RAM_WORDS=3072.</text>
+<text x="70" y="3032" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#263547" text-anchor="start">Dados / endereços</text>
+<text x="870" y="3032" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#946700" text-anchor="start">Campos da instrução</text>
+<text x="1670" y="3032" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#137c9b" text-anchor="start">Controle</text>
+<text x="2470" y="3032" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#b13d70" text-anchor="start">Contexto / privilégio / E/S</text>
+<text x="3270" y="3032" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#788694" text-anchor="start">Clock / reset</text>
+</svg>

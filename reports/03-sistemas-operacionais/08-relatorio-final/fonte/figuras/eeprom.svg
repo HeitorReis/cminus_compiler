@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 345" role="img" aria-labelledby="titulo desc">
+<title id="titulo">eeprom: microOS</title>
+<desc id="desc">Diagrama funcional da implementação. Os blocos do datapath levam às respectivas descrições na página.</desc>
+<defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#516a7c"/></marker></defs>
+<rect width="1040" height="345" fill="white"/>
+<a href="#banco-a" class="bloco" data-node="banco-a" aria-label="Banco A: bytes 0 a 511"><rect x="20" y="35" width="480" height="105" rx="9" fill="#eaf2fa" stroke="#516a7c" stroke-width="1.3"/>
+<text x="260.0" y="62" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17334d">Banco A: bytes 0 a 511</text>
+<text x="260.0" y="86" font-family="Arial, sans-serif" font-size="15.5" font-weight="400" text-anchor="middle" fill="#17334d">8 bytes de cabeçalho + 448 de carga útil</text>
+<text x="260.0" y="108" font-family="Arial, sans-serif" font-size="15.5" font-weight="400" text-anchor="middle" fill="#17334d">marcador, assinatura, versão, sequência e CRC-16</text>
+</a>
+<a href="#banco-b" class="bloco" data-node="banco-b" aria-label="Banco B: bytes 512 a 1023"><rect x="540" y="35" width="480" height="105" rx="9" fill="#e8f4ed" stroke="#516a7c" stroke-width="1.3"/>
+<text x="780.0" y="62" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17334d">Banco B: bytes 512 a 1023</text>
+<text x="780.0" y="86" font-family="Arial, sans-serif" font-size="15.5" font-weight="400" text-anchor="middle" fill="#17334d">8 bytes de cabeçalho + 448 de carga útil</text>
+<text x="780.0" y="108" font-family="Arial, sans-serif" font-size="15.5" font-weight="400" text-anchor="middle" fill="#17334d">publicação alternada da imagem de blocos</text>
+</a>
+<text x="520" y="177" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#17334d">Carga útil: 7 blocos x 64 bytes; bloco 0 contém os metadados.</text>
+<path d="M200 249 L228 249" fill="none" stroke="#516a7c" stroke-width="1.8" marker-end="url(#ponta)"/>
+<a href="#fase0" class="bloco" data-node="fase0" aria-label="Preparar"><rect x="20" y="215" width="180" height="68" rx="9" fill="#fff2d8" stroke="#516a7c" stroke-width="1.3"/>
+<text x="110.0" y="242" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17334d">Preparar</text>
+</a>
+<path d="M408 249 L436 249" fill="none" stroke="#516a7c" stroke-width="1.8" marker-end="url(#ponta)"/>
+<a href="#fase1" class="bloco" data-node="fase1" aria-label="Invalidar"><rect x="228" y="215" width="180" height="68" rx="9" fill="#fff2d8" stroke="#516a7c" stroke-width="1.3"/>
+<text x="318.0" y="242" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17334d">Invalidar</text>
+</a>
+<path d="M616 249 L644 249" fill="none" stroke="#516a7c" stroke-width="1.8" marker-end="url(#ponta)"/>
+<a href="#fase2" class="bloco" data-node="fase2" aria-label="Gravar"><rect x="436" y="215" width="180" height="68" rx="9" fill="#fff2d8" stroke="#516a7c" stroke-width="1.3"/>
+<text x="526.0" y="242" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17334d">Gravar</text>
+</a>
+<path d="M824 249 L852 249" fill="none" stroke="#516a7c" stroke-width="1.8" marker-end="url(#ponta)"/>
+<a href="#fase3" class="bloco" data-node="fase3" aria-label="Verificar"><rect x="644" y="215" width="180" height="68" rx="9" fill="#fff2d8" stroke="#516a7c" stroke-width="1.3"/>
+<text x="734.0" y="242" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17334d">Verificar</text>
+</a>
+<a href="#fase4" class="bloco" data-node="fase4" aria-label="Publicar"><rect x="852" y="215" width="180" height="68" rx="9" fill="#fff2d8" stroke="#516a7c" stroke-width="1.3"/>
+<text x="942.0" y="242" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17334d">Publicar</text>
+</a>
+<text x="520" y="322" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17334d">Proteção da publicação no dispositivo; uma operação de arquivo pode exigir mais de uma atualização.</text>
+</svg>

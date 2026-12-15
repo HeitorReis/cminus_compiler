@@ -1,0 +1,29 @@
+\chapter{Fundamentação teórica}
+\section{Plataforma de hardware e compilador}
+O processador utiliza palavras e instruções de 32 bits, organização Harvard e banco de 32 registradores. Instruções e dados têm espaços separados. O contador de programa é endereçado em palavras: a progressão sequencial é PC+1. O conjunto é inspirado em ARM, mas constitui uma ISA didática própria; não há compatibilidade binária com processadores ARM comerciais. A unidade de controle, a ULA, o banco de registradores, os indicadores de condição e as memórias formam o caminho de execução.
+
+A linguagem C-minus oferece inteiros, vetores, funções e estruturas de controle suficientes para organizar o núcleo. O \emph{front-end}, escrito em C com Flex/Bison, realiza análise léxica, sintática e semântica e produz uma representação intermediária. O \emph{back-end} Python gera assembly; o montador codifica as palavras nativas e os dados iniciais. Essa separação acompanha a organização usual de compiladores entre análise e geração de código \cite{louden1997}. As imagens de inicialização são emitidas em formatos consumidos pelo simulador e pelo projeto Quartus.
+
+Para que uma função termine e o programa continue corretamente, o compilador precisa preservar variáveis e argumentos usados depois da chamada. Também organiza os dados globais e a pilha de cada execução. Essas escolhas se tornam ainda mais importantes no SO, pois um programa pode ser interrompido e retomado sem perder seus valores.
+
+\section{Processos, contexto e escalonamento}
+Um programa é uma imagem de instruções; um processo é uma execução com estado próprio. Para interromper e depois retomar essa execução, é necessário preservar registradores, contador de programa e demais informações arquiteturais. O descritor de processo reúne esse estado e as informações usadas pelo núcleo, como identificação e situação de execução \cite{ostep}.
+
+O escalonamento escolhe qual processo pronto utilizará a CPU. Na abordagem cooperativa, a devolução depende de uma operação do programa, de bloqueio ou de término. A preempção permite recuperar o controle ao final de um intervalo, mesmo quando a tarefa continua calculando. O \emph{round-robin} percorre os processos elegíveis e lhes concede turnos. Um quantum pequeno melhora a oportunidade de resposta, mas aumenta a frequência de trocas; um quantum maior reduz essa frequência e pode prolongar a espera \cite{ostep-sched}.
+
+O hardware e o núcleo dividem esse trabalho: o primeiro salva o estado da execução e devolve o controle ao SO; o segundo escolhe o processo que terá a próxima vez. Uma chamada de sistema também leva ao núcleo, mas parte de um pedido do próprio programa, como ler um valor ou mostrar um resultado \cite{ostep-mechanisms}. No microOS, o núcleo identifica se recebeu um pedido, uma interrupção de quantum ou uma falha e atende cada caso.
+
+\section{Gerenciamento de memória}
+O gerenciamento de memória precisa localizar os dados de cada processo e impedir acessos às regiões dos demais ou do núcleo. Uma tradução por base e limites permite que programas utilizem um intervalo lógico comum, convertido para posições físicas diferentes. O limite deve ser validado antes do acesso; deslocar um endereço sem verificar sua faixa não garante proteção \cite{ostep-memory}.
+
+No microOS, cada processo recebe uma partição de tamanho fixo. Essa organização facilita a tradução dos endereços e a separação dos dados, embora limite o espaço disponível para cada programa. O endereço usado pela aplicação é chamado virtual e, durante o acesso, é convertido em uma posição da RAM física. Toda a memória dos processos permanece na FPGA; não há paginação ou transferência de páginas para disco.
+
+\section{Sistemas de arquivos e persistência}
+Um sistema de arquivos relaciona nomes e metadados ao conteúdo armazenado. É preciso definir como encontrar uma entrada, identificar espaço ocupado, validar tamanhos e atualizar estruturas persistentes. Uma organização simples pode reservar posições fixas para metadados e dados, reduzindo a flexibilidade em troca de menor complexidade \cite{ostep-files}.
+
+Uma gravação pode envolver tanto o conteúdo quanto os metadados do arquivo. Se esses dados são atualizados em momentos diferentes, uma interrupção entre as etapas pode deixar a operação incompleta. Por isso, o microOS combina verificações de nomes e tamanhos no núcleo com um mecanismo de recuperação de gravações no dispositivo EEPROM.
+
+\section{Dispositivos de entrada e saída}
+Uma interface de dispositivo oferece operações e informa disponibilidade ou conclusão. A consulta periódica, ou \emph{polling}, verifica esse estado; o bloqueio de um processo permite que outra tarefa execute enquanto a operação não termina. A implementação deve associar a resposta à solicitação correta e controlar os buffers compartilhados \cite{ostep-io}.
+
+Neste projeto, cada pedido leva a identificação do processo e um número de controle, chamado token, para que a resposta chegue ao destinatário correto. Enquanto um programa espera a entrada do usuário, os demais podem continuar. A comunicação também verifica as palavras recebidas e solicita sua retransmissão quando necessário.

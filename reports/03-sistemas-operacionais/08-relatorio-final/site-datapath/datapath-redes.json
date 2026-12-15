@@ -1,0 +1,6818 @@
+{
+  "profile": "PREEMPT_OS=1",
+  "blocks": {
+    "clock": {
+      "title": "Clock / reset",
+      "x": 65,
+      "y": 125,
+      "width": 440,
+      "height": 315,
+      "shape": "box"
+    },
+    "pcadd": {
+      "title": "PC + 1",
+      "x": 70,
+      "y": 610,
+      "width": 170,
+      "height": 110,
+      "shape": "box"
+    },
+    "reladd": {
+      "title": "PC + offset",
+      "x": 295,
+      "y": 610,
+      "width": 235,
+      "height": 110,
+      "shape": "box"
+    },
+    "bt": {
+      "title": "Branch target",
+      "x": 295,
+      "y": 770,
+      "width": 235,
+      "height": 150,
+      "shape": "mux"
+    },
+    "pcsel": {
+      "title": "Next PC",
+      "x": 70,
+      "y": 970,
+      "width": 265,
+      "height": 180,
+      "shape": "mux"
+    },
+    "pc": {
+      "title": "PC register",
+      "x": 365,
+      "y": 1020,
+      "width": 165,
+      "height": 125,
+      "shape": "box"
+    },
+    "rom": {
+      "title": "Kernel ROM",
+      "x": 700,
+      "y": 620,
+      "width": 250,
+      "height": 180,
+      "shape": "box"
+    },
+    "cache": {
+      "title": "User code cache",
+      "x": 1000,
+      "y": 620,
+      "width": 270,
+      "height": 180,
+      "shape": "box"
+    },
+    "imsel": {
+      "title": "Bank select",
+      "x": 880,
+      "y": 860,
+      "width": 240,
+      "height": 150,
+      "shape": "mux"
+    },
+    "ireg": {
+      "title": "Instruction register",
+      "x": 850,
+      "y": 1060,
+      "width": 300,
+      "height": 110,
+      "shape": "box"
+    },
+    "uc": {
+      "title": "ControlUnit",
+      "x": 700,
+      "y": 105,
+      "width": 600,
+      "height": 410,
+      "shape": "box"
+    },
+    "inmask": {
+      "title": "User IN decode guard",
+      "x": 700,
+      "y": 530,
+      "width": 600,
+      "height": 65,
+      "shape": "box"
+    },
+    "gates": {
+      "title": "Write / stall control",
+      "x": 1490,
+      "y": 130,
+      "width": 620,
+      "height": 355,
+      "shape": "box"
+    },
+    "rhmux": {
+      "title": "Read address",
+      "x": 1520,
+      "y": 620,
+      "width": 230,
+      "height": 140,
+      "shape": "mux"
+    },
+    "regs": {
+      "title": "32 x 32 registers",
+      "x": 1520,
+      "y": 840,
+      "width": 560,
+      "height": 220,
+      "shape": "box"
+    },
+    "regmux": {
+      "title": "Write port",
+      "x": 1520,
+      "y": 1140,
+      "width": 300,
+      "height": 185,
+      "shape": "mux"
+    },
+    "link": {
+      "title": "Link register",
+      "x": 1870,
+      "y": 1140,
+      "width": 210,
+      "height": 185,
+      "shape": "box"
+    },
+    "verify": {
+      "title": "FlagVerifier",
+      "x": 2260,
+      "y": 225,
+      "width": 270,
+      "height": 180,
+      "shape": "box"
+    },
+    "cpsr": {
+      "title": "CPSRegister",
+      "x": 2590,
+      "y": 225,
+      "width": 270,
+      "height": 180,
+      "shape": "box"
+    },
+    "fdecode": {
+      "title": "FlagDecoder",
+      "x": 2920,
+      "y": 225,
+      "width": 330,
+      "height": 180,
+      "shape": "box"
+    },
+    "opmux": {
+      "title": "Operand2",
+      "x": 2370,
+      "y": 635,
+      "width": 210,
+      "height": 170,
+      "shape": "mux"
+    },
+    "alu": {
+      "title": "alu",
+      "x": 2670,
+      "y": 850,
+      "width": 260,
+      "height": 230,
+      "shape": "box"
+    },
+    "div": {
+      "title": "software_os_divider",
+      "x": 2340,
+      "y": 1270,
+      "width": 620,
+      "height": 215,
+      "shape": "box"
+    },
+    "map": {
+      "title": "Data address",
+      "x": 3020,
+      "y": 1210,
+      "width": 310,
+      "height": 170,
+      "shape": "box"
+    },
+    "amux": {
+      "title": "Address",
+      "x": 3400,
+      "y": 1270,
+      "width": 180,
+      "height": 170,
+      "shape": "mux"
+    },
+    "dmux": {
+      "title": "Write data",
+      "x": 3630,
+      "y": 1270,
+      "width": 220,
+      "height": 170,
+      "shape": "mux"
+    },
+    "wemux": {
+      "title": "Write enable",
+      "x": 3900,
+      "y": 1270,
+      "width": 205,
+      "height": 170,
+      "shape": "mux"
+    },
+    "ram": {
+      "title": "RAM array",
+      "x": 3540,
+      "y": 1570,
+      "width": 480,
+      "height": 190,
+      "shape": "box"
+    },
+    "wb": {
+      "title": "Writeback",
+      "x": 3580,
+      "y": 630,
+      "width": 240,
+      "height": 235,
+      "shape": "mux"
+    },
+    "out": {
+      "title": "output_manager",
+      "x": 3470,
+      "y": 955,
+      "width": 590,
+      "height": 145,
+      "shape": "box"
+    },
+    "display": {
+      "title": "software_os_hex_display",
+      "x": 3470,
+      "y": 2130,
+      "width": 590,
+      "height": 155,
+      "shape": "box"
+    },
+    "fault": {
+      "title": "User protection",
+      "x": 3020,
+      "y": 1570,
+      "width": 310,
+      "height": 350,
+      "shape": "box"
+    },
+    "osdecode": {
+      "title": "Type10 decoder",
+      "x": 710,
+      "y": 2160,
+      "width": 480,
+      "height": 340,
+      "shape": "box"
+    },
+    "timer": {
+      "title": "Quantum counter",
+      "x": 710,
+      "y": 2600,
+      "width": 480,
+      "height": 260,
+      "shape": "box"
+    },
+    "exception": {
+      "title": "Exception / cause",
+      "x": 1280,
+      "y": 2160,
+      "width": 450,
+      "height": 340,
+      "shape": "box"
+    },
+    "fsm": {
+      "title": "Context / IO FSM",
+      "x": 1840,
+      "y": 2160,
+      "width": 620,
+      "height": 680,
+      "shape": "box"
+    },
+    "savemux": {
+      "title": "Snapshot word",
+      "x": 1280,
+      "y": 2600,
+      "width": 450,
+      "height": 260,
+      "shape": "mux"
+    },
+    "osio": {
+      "title": "RX / TX / status",
+      "x": 2540,
+      "y": 2160,
+      "width": 760,
+      "height": 230,
+      "shape": "box"
+    },
+    "mapreg": {
+      "title": "MAP / INSTALL / privilege",
+      "x": 2540,
+      "y": 2490,
+      "width": 760,
+      "height": 350,
+      "shape": "box"
+    },
+    "spi": {
+      "title": "SPI bridge",
+      "x": 65,
+      "y": 2160,
+      "width": 480,
+      "height": 300,
+      "shape": "box"
+    },
+    "uno": {
+      "title": "Arduino UNO",
+      "x": 65,
+      "y": 2680,
+      "width": 480,
+      "height": 235,
+      "shape": "box"
+    },
+    "probe": {
+      "title": "Outputs / probes",
+      "x": 3470,
+      "y": 2490,
+      "width": 590,
+      "height": 350,
+      "shape": "box"
+    }
+  },
+  "ports": {
+    "clock.fast_clock": {
+      "point": [
+        140,
+        440
+      ],
+      "label": "fast_clock",
+      "width": 1,
+      "kind": "clock",
+      "side": "b"
+    },
+    "clock.clock": {
+      "point": [
+        300,
+        440
+      ],
+      "label": "clock",
+      "width": 1,
+      "kind": "clock",
+      "side": "b"
+    },
+    "clock.reset": {
+      "point": [
+        440,
+        440
+      ],
+      "label": "reset",
+      "width": 1,
+      "kind": "clock",
+      "side": "b"
+    },
+    "pcadd.PC": {
+      "point": [
+        70,
+        680
+      ],
+      "label": "PC",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "pcadd.PC+1": {
+      "point": [
+        240,
+        680
+      ],
+      "label": "PC+1",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "reladd.PC": {
+      "point": [
+        360,
+        610
+      ],
+      "label": "PC",
+      "width": 32,
+      "kind": "data",
+      "side": "t"
+    },
+    "reladd.imm": {
+      "point": [
+        480,
+        610
+      ],
+      "label": "imm",
+      "width": 32,
+      "kind": "data",
+      "side": "t"
+    },
+    "reladd.PC+imm": {
+      "point": [
+        530,
+        690
+      ],
+      "label": "PC+imm",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "bt.relative": {
+      "point": [
+        360,
+        776.6382978723404
+      ],
+      "label": "relative",
+      "width": 32,
+      "kind": "data",
+      "side": "t"
+    },
+    "bt.Ro": {
+      "point": [
+        295,
+        870
+      ],
+      "label": "Ro",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "bt.target": {
+      "point": [
+        530,
+        870
+      ],
+      "label": "target",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "bt.link": {
+      "point": [
+        380,
+        911.3191489361702
+      ],
+      "label": "link",
+      "width": 32,
+      "kind": "data",
+      "side": "b"
+    },
+    "bt.branch_to_link": {
+      "point": [
+        480,
+        901.1063829787234
+      ],
+      "label": "branch_to_link",
+      "width": 1,
+      "kind": "control",
+      "side": "b"
+    },
+    "pcsel.PC+1": {
+      "point": [
+        70,
+        1060
+      ],
+      "label": "PC+1",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "pcsel.branch target": {
+      "point": [
+        335,
+        1040
+      ],
+      "label": "branch target",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "pcsel.os_pc": {
+      "point": [
+        335,
+        1110
+      ],
+      "label": "os_pc",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "pcsel.os_resume": {
+      "point": [
+        140,
+        976.3396226415094
+      ],
+      "label": "os_resume",
+      "width": 1,
+      "kind": "context",
+      "side": "t"
+    },
+    "pcsel.hold / enable": {
+      "point": [
+        260,
+        987.2075471698113
+      ],
+      "label": "hold / enable",
+      "width": 1,
+      "kind": "control",
+      "side": "t"
+    },
+    "pcsel.next": {
+      "point": [
+        200,
+        1138.2264150943397
+      ],
+      "label": "next",
+      "width": 32,
+      "kind": "data",
+      "side": "b"
+    },
+    "pcsel.branch_enable": {
+      "point": [
+        70,
+        1120
+      ],
+      "label": "WC / should_branch",
+      "width": 2,
+      "kind": "control",
+      "side": "l"
+    },
+    "pc.next": {
+      "point": [
+        365,
+        1100
+      ],
+      "label": "next",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "pc.PC": {
+      "point": [
+        530,
+        1100
+      ],
+      "label": "PC",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "pc.clock": {
+      "point": [
+        440,
+        1145
+      ],
+      "label": "clock / reset",
+      "width": 2,
+      "kind": "clock",
+      "side": "b"
+    },
+    "rom.addr": {
+      "point": [
+        700,
+        730
+      ],
+      "label": "addr",
+      "width": 13,
+      "kind": "data",
+      "side": "l"
+    },
+    "rom.kernel_instruction": {
+      "point": [
+        820,
+        800
+      ],
+      "label": "kernel_instruction",
+      "width": 32,
+      "kind": "data",
+      "side": "b"
+    },
+    "cache.cache_write": {
+      "point": [
+        1080,
+        620
+      ],
+      "label": "cache_write",
+      "width": 1,
+      "kind": "context",
+      "side": "t"
+    },
+    "cache.addr": {
+      "point": [
+        1210,
+        620
+      ],
+      "label": "addr",
+      "width": 9,
+      "kind": "context",
+      "side": "t"
+    },
+    "cache.data": {
+      "point": [
+        1270,
+        730
+      ],
+      "label": "data",
+      "width": 32,
+      "kind": "context",
+      "side": "r"
+    },
+    "cache.PC[8:0]": {
+      "point": [
+        1000,
+        730
+      ],
+      "label": "PC[8:0]",
+      "width": 9,
+      "kind": "data",
+      "side": "l"
+    },
+    "cache.user_instruction": {
+      "point": [
+        1140,
+        800
+      ],
+      "label": "user_instruction",
+      "width": 32,
+      "kind": "data",
+      "side": "b"
+    },
+    "imsel.kernel": {
+      "point": [
+        880,
+        940
+      ],
+      "label": "kernel",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "imsel.user": {
+      "point": [
+        1120,
+        940
+      ],
+      "label": "user",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "imsel.selected": {
+      "point": [
+        1000,
+        998.0
+      ],
+      "label": "selected",
+      "width": 32,
+      "kind": "data",
+      "side": "b"
+    },
+    "imsel.full_pc": {
+      "point": [
+        1000,
+        872.0
+      ],
+      "label": "full_pc",
+      "width": 32,
+      "kind": "data",
+      "side": "t"
+    },
+    "ireg.instruction": {
+      "point": [
+        1000,
+        1060
+      ],
+      "label": "instruction",
+      "width": 32,
+      "kind": "data",
+      "side": "t"
+    },
+    "ireg.I[31:0]": {
+      "point": [
+        1150,
+        1140
+      ],
+      "label": "I[31:0]",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "uc.instruction": {
+      "point": [
+        700,
+        160
+      ],
+      "label": "instruction",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "uc.addresses": {
+      "point": [
+        1300,
+        180
+      ],
+      "label": "Rd / Rh / Ro",
+      "width": 15,
+      "kind": "field",
+      "side": "r"
+    },
+    "uc.Rd": {
+      "point": [
+        1300,
+        190
+      ],
+      "label": "Rd",
+      "width": 5,
+      "kind": "field",
+      "side": "r"
+    },
+    "uc.Rh": {
+      "point": [
+        1300,
+        200
+      ],
+      "label": "Rh",
+      "width": 5,
+      "kind": "field",
+      "side": "r"
+    },
+    "uc.Ro": {
+      "point": [
+        1300,
+        220
+      ],
+      "label": "Ro",
+      "width": 5,
+      "kind": "field",
+      "side": "r"
+    },
+    "uc.alu_codes": {
+      "point": [
+        1300,
+        240
+      ],
+      "label": "TypeCode / OpCode",
+      "width": 6,
+      "kind": "control",
+      "side": "r"
+    },
+    "uc.extended_immediate": {
+      "point": [
+        1300,
+        300
+      ],
+      "label": "extended_immediate",
+      "width": 32,
+      "kind": "field",
+      "side": "r"
+    },
+    "uc.is_immediate": {
+      "point": [
+        1300,
+        360
+      ],
+      "label": "is_immediate",
+      "width": 1,
+      "kind": "control",
+      "side": "r"
+    },
+    "uc.flags": {
+      "point": [
+        1300,
+        420
+      ],
+      "label": "CondField / S",
+      "width": 5,
+      "kind": "control",
+      "side": "r"
+    },
+    "uc.writes": {
+      "point": [
+        800,
+        515
+      ],
+      "label": "Load / Type / link",
+      "width": 4,
+      "kind": "control",
+      "side": "b"
+    },
+    "uc.branch": {
+      "point": [
+        1040,
+        515
+      ],
+      "label": "branch / to_link / I",
+      "width": 3,
+      "kind": "control",
+      "side": "b"
+    },
+    "inmask.raw I": {
+      "point": [
+        700,
+        580
+      ],
+      "label": "raw I",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "inmask.masked I": {
+      "point": [
+        1300,
+        580
+      ],
+      "label": "masked I",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "inmask.user_mode": {
+      "point": [
+        1000,
+        530
+      ],
+      "label": "user_mode",
+      "width": 1,
+      "kind": "context",
+      "side": "t"
+    },
+    "gates.decode": {
+      "point": [
+        1490,
+        200
+      ],
+      "label": "decode",
+      "width": 4,
+      "kind": "control",
+      "side": "l"
+    },
+    "gates.WC": {
+      "point": [
+        2110,
+        200
+      ],
+      "label": "WC",
+      "width": 1,
+      "kind": "control",
+      "side": "r"
+    },
+    "gates.reg_we": {
+      "point": [
+        1580,
+        485
+      ],
+      "label": "reg_we",
+      "width": 1,
+      "kind": "control",
+      "side": "b"
+    },
+    "gates.link_we": {
+      "point": [
+        1720,
+        485
+      ],
+      "label": "link_we",
+      "width": 1,
+      "kind": "control",
+      "side": "b"
+    },
+    "gates.store_we": {
+      "point": [
+        1860,
+        485
+      ],
+      "label": "store_we",
+      "width": 1,
+      "kind": "control",
+      "side": "b"
+    },
+    "gates.flags_hold": {
+      "point": [
+        2020,
+        485
+      ],
+      "label": "flags_hold",
+      "width": 1,
+      "kind": "control",
+      "side": "b"
+    },
+    "gates.out_we": {
+      "point": [
+        2110,
+        420
+      ],
+      "label": "out_we",
+      "width": 1,
+      "kind": "control",
+      "side": "r"
+    },
+    "gates.holds": {
+      "point": [
+        1490,
+        420
+      ],
+      "label": "os / div holds",
+      "width": 4,
+      "kind": "context",
+      "side": "l"
+    },
+    "gates.div": {
+      "point": [
+        1490,
+        450
+      ],
+      "label": "div status",
+      "width": 3,
+      "kind": "control",
+      "side": "l"
+    },
+    "gates.complete": {
+      "point": [
+        1940,
+        485
+      ],
+      "label": "instruction_complete",
+      "width": 1,
+      "kind": "control",
+      "side": "b"
+    },
+    "gates.pc_hold": {
+      "point": [
+        1490,
+        480
+      ],
+      "label": "PC hold",
+      "width": 1,
+      "kind": "control",
+      "side": "l"
+    },
+    "gates.pc_branch": {
+      "point": [
+        2110,
+        450
+      ],
+      "label": "WC / should_branch",
+      "width": 2,
+      "kind": "control",
+      "side": "r"
+    },
+    "rhmux.Rh": {
+      "point": [
+        1580,
+        626.2608695652174
+      ],
+      "label": "Rh",
+      "width": 5,
+      "kind": "field",
+      "side": "t"
+    },
+    "rhmux.os_read_addr": {
+      "point": [
+        1520,
+        710
+      ],
+      "label": "os_read_addr",
+      "width": 5,
+      "kind": "context",
+      "side": "l"
+    },
+    "rhmux.read_addr": {
+      "point": [
+        1620,
+        749.5652173913044
+      ],
+      "label": "read_addr",
+      "width": 5,
+      "kind": "data",
+      "side": "b"
+    },
+    "rhmux.select": {
+      "point": [
+        1710,
+        639.8260869565217
+      ],
+      "label": "os_memory_active",
+      "width": 1,
+      "kind": "context",
+      "side": "t"
+    },
+    "regs.Rh read": {
+      "point": [
+        1620,
+        840
+      ],
+      "label": "Rh read",
+      "width": 5,
+      "kind": "data",
+      "side": "t"
+    },
+    "regs.RoAddress": {
+      "point": [
+        1920,
+        840
+      ],
+      "label": "RoAddress",
+      "width": 5,
+      "kind": "field",
+      "side": "t"
+    },
+    "regs.RhValue": {
+      "point": [
+        2080,
+        920
+      ],
+      "label": "RhValue",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "regs.RoValue": {
+      "point": [
+        2080,
+        1000
+      ],
+      "label": "RoValue",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "regs.write address / data": {
+      "point": [
+        1520,
+        990
+      ],
+      "label": "write address / data",
+      "width": 37,
+      "kind": "data",
+      "side": "l"
+    },
+    "regs.context_read_data": {
+      "point": [
+        1650,
+        1060
+      ],
+      "label": "context_read_data",
+      "width": 32,
+      "kind": "context",
+      "side": "b"
+    },
+    "regmux.WriteData": {
+      "point": [
+        1520,
+        1220
+      ],
+      "label": "WriteData",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "regmux.Rd": {
+      "point": [
+        1610,
+        1147.2
+      ],
+      "label": "Rd",
+      "width": 5,
+      "kind": "field",
+      "side": "t"
+    },
+    "regmux.ctx_write": {
+      "point": [
+        1820,
+        1280
+      ],
+      "label": "os write addr/data",
+      "width": 37,
+      "kind": "context",
+      "side": "r"
+    },
+    "regmux.reg_we": {
+      "point": [
+        1670,
+        1313.0
+      ],
+      "label": "reg_we",
+      "width": 1,
+      "kind": "control",
+      "side": "b"
+    },
+    "regmux.selected addr/data": {
+      "point": [
+        1760,
+        1159.2
+      ],
+      "label": "selected addr/data",
+      "width": 37,
+      "kind": "data",
+      "side": "t"
+    },
+    "regmux.ctx_enable": {
+      "point": [
+        1770,
+        1305.0
+      ],
+      "label": "os_reg_write",
+      "width": 1,
+      "kind": "context",
+      "side": "b"
+    },
+    "link.PC+1": {
+      "point": [
+        1960,
+        1140
+      ],
+      "label": "PC+1",
+      "width": 32,
+      "kind": "data",
+      "side": "t"
+    },
+    "link.ram_output": {
+      "point": [
+        2080,
+        1220
+      ],
+      "label": "ram_output",
+      "width": 32,
+      "kind": "context",
+      "side": "r"
+    },
+    "link.link_we": {
+      "point": [
+        1930,
+        1325
+      ],
+      "label": "link_we",
+      "width": 1,
+      "kind": "control",
+      "side": "b"
+    },
+    "link.link": {
+      "point": [
+        1870,
+        1280
+      ],
+      "label": "link",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "link.ctx_enable": {
+      "point": [
+        2020,
+        1325
+      ],
+      "label": "os_link_write",
+      "width": 1,
+      "kind": "context",
+      "side": "b"
+    },
+    "verify.CondField": {
+      "point": [
+        2260,
+        310
+      ],
+      "label": "CondField",
+      "width": 4,
+      "kind": "control",
+      "side": "l"
+    },
+    "verify.flags": {
+      "point": [
+        2530,
+        310
+      ],
+      "label": "flags",
+      "width": 4,
+      "kind": "data",
+      "side": "r"
+    },
+    "verify.write_condition": {
+      "point": [
+        2420,
+        405
+      ],
+      "label": "write_condition",
+      "width": 1,
+      "kind": "control",
+      "side": "b"
+    },
+    "cpsr.current_flags": {
+      "point": [
+        2590,
+        310
+      ],
+      "label": "current_flags",
+      "width": 4,
+      "kind": "data",
+      "side": "l"
+    },
+    "cpsr.new_states": {
+      "point": [
+        2860,
+        310
+      ],
+      "label": "new_states",
+      "width": 4,
+      "kind": "data",
+      "side": "r"
+    },
+    "cpsr.os_flags": {
+      "point": [
+        2670,
+        405
+      ],
+      "label": "os_flags",
+      "width": 4,
+      "kind": "context",
+      "side": "b"
+    },
+    "cpsr.enable": {
+      "point": [
+        2740,
+        225
+      ],
+      "label": "hold / S / restore",
+      "width": 3,
+      "kind": "control",
+      "side": "t"
+    },
+    "cpsr.S": {
+      "point": [
+        2660,
+        225
+      ],
+      "label": "S",
+      "width": 1,
+      "kind": "control",
+      "side": "t"
+    },
+    "cpsr.hold": {
+      "point": [
+        2770,
+        225
+      ],
+      "label": "flags_hold",
+      "width": 1,
+      "kind": "control",
+      "side": "t"
+    },
+    "cpsr.restore": {
+      "point": [
+        2830,
+        225
+      ],
+      "label": "os_restore_flags",
+      "width": 1,
+      "kind": "context",
+      "side": "t"
+    },
+    "cpsr.WC": {
+      "point": [
+        2740,
+        405
+      ],
+      "label": "write_condition",
+      "width": 1,
+      "kind": "control",
+      "side": "b"
+    },
+    "fdecode.new_states": {
+      "point": [
+        2920,
+        310
+      ],
+      "label": "new_states",
+      "width": 4,
+      "kind": "data",
+      "side": "l"
+    },
+    "fdecode.ALUresult": {
+      "point": [
+        3250,
+        310
+      ],
+      "label": "ALUresult",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "cpsr.flags snapshot": {
+      "point": [
+        2810,
+        405
+      ],
+      "label": "flags snapshot",
+      "width": 4,
+      "kind": "context",
+      "side": "b"
+    },
+    "opmux.Ro": {
+      "point": [
+        2370,
+        700
+      ],
+      "label": "Ro",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "opmux.imm": {
+      "point": [
+        2370,
+        770
+      ],
+      "label": "imm",
+      "width": 32,
+      "kind": "field",
+      "side": "l"
+    },
+    "opmux.I": {
+      "point": [
+        2470,
+        646.4285714285714
+      ],
+      "label": "I",
+      "width": 1,
+      "kind": "control",
+      "side": "t"
+    },
+    "opmux.B": {
+      "point": [
+        2580,
+        740
+      ],
+      "label": "B",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "alu.A = Rh": {
+      "point": [
+        2670,
+        920
+      ],
+      "label": "A = Rh",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "alu.B": {
+      "point": [
+        2670,
+        1010
+      ],
+      "label": "B",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "alu.Type / Op": {
+      "point": [
+        2800,
+        850
+      ],
+      "label": "Type / Op",
+      "width": 6,
+      "kind": "control",
+      "side": "t"
+    },
+    "alu.result": {
+      "point": [
+        2930,
+        960
+      ],
+      "label": "result",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "alu.div_result": {
+      "point": [
+        2750,
+        1080
+      ],
+      "label": "div_result",
+      "width": 32,
+      "kind": "data",
+      "side": "b"
+    },
+    "alu.peripheral=0": {
+      "point": [
+        2870,
+        1080
+      ],
+      "label": "peripheral=0",
+      "width": 32,
+      "kind": "data",
+      "side": "b"
+    },
+    "div.dividend Rh": {
+      "point": [
+        2340,
+        1360
+      ],
+      "label": "dividend Rh",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "div.divisor B": {
+      "point": [
+        2340,
+        1420
+      ],
+      "label": "divisor B",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "div.quotient": {
+      "point": [
+        2730,
+        1270
+      ],
+      "label": "quotient",
+      "width": 32,
+      "kind": "data",
+      "side": "t"
+    },
+    "div.status": {
+      "point": [
+        2800,
+        1485
+      ],
+      "label": "div_hold / div_write / busy",
+      "width": 3,
+      "kind": "control",
+      "side": "b"
+    },
+    "map.Ro": {
+      "point": [
+        3020,
+        1300
+      ],
+      "label": "Ro",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "map.mapped_base": {
+      "point": [
+        3160,
+        1380
+      ],
+      "label": "mapped_base",
+      "width": 32,
+      "kind": "context",
+      "side": "b"
+    },
+    "map.address": {
+      "point": [
+        3330,
+        1320
+      ],
+      "label": "address",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "map.user_mode": {
+      "point": [
+        3120,
+        1210
+      ],
+      "label": "user_mode",
+      "width": 1,
+      "kind": "context",
+      "side": "t"
+    },
+    "amux.normal addr": {
+      "point": [
+        3400,
+        1340
+      ],
+      "label": "normal addr",
+      "width": 12,
+      "kind": "data",
+      "side": "l"
+    },
+    "amux.os_memory_addr": {
+      "point": [
+        3400,
+        1400
+      ],
+      "label": "os_memory_addr",
+      "width": 12,
+      "kind": "context",
+      "side": "l"
+    },
+    "amux.addr": {
+      "point": [
+        3490,
+        1428.0
+      ],
+      "label": "addr",
+      "width": 12,
+      "kind": "data",
+      "side": "b"
+    },
+    "amux.select": {
+      "point": [
+        3490,
+        1282.0
+      ],
+      "label": "os_memory_active",
+      "width": 1,
+      "kind": "context",
+      "side": "t"
+    },
+    "dmux.Rh": {
+      "point": [
+        3690,
+        1276.5454545454545
+      ],
+      "label": "Rh",
+      "width": 32,
+      "kind": "data",
+      "side": "t"
+    },
+    "dmux.os_memory_data": {
+      "point": [
+        3630,
+        1400
+      ],
+      "label": "os_memory_data",
+      "width": 32,
+      "kind": "context",
+      "side": "l"
+    },
+    "dmux.data": {
+      "point": [
+        3730,
+        1429.090909090909
+      ],
+      "label": "data",
+      "width": 32,
+      "kind": "data",
+      "side": "b"
+    },
+    "dmux.select": {
+      "point": [
+        3790,
+        1287.4545454545455
+      ],
+      "label": "os_memory_active",
+      "width": 1,
+      "kind": "context",
+      "side": "t"
+    },
+    "wemux.store_we": {
+      "point": [
+        4000,
+        1281.7073170731708
+      ],
+      "label": "store_we",
+      "width": 1,
+      "kind": "control",
+      "side": "t"
+    },
+    "wemux.os_memory_write": {
+      "point": [
+        3900,
+        1400
+      ],
+      "label": "os_memory_write",
+      "width": 1,
+      "kind": "context",
+      "side": "l"
+    },
+    "wemux.we": {
+      "point": [
+        4000,
+        1428.2926829268292
+      ],
+      "label": "we",
+      "width": 1,
+      "kind": "control",
+      "side": "b"
+    },
+    "wemux.select": {
+      "point": [
+        4070,
+        1289.9024390243903
+      ],
+      "label": "os_memory_active",
+      "width": 1,
+      "kind": "context",
+      "side": "t"
+    },
+    "ram.addr": {
+      "point": [
+        3600,
+        1570
+      ],
+      "label": "addr",
+      "width": 12,
+      "kind": "data",
+      "side": "t"
+    },
+    "ram.data": {
+      "point": [
+        3780,
+        1570
+      ],
+      "label": "data",
+      "width": 32,
+      "kind": "data",
+      "side": "t"
+    },
+    "ram.we": {
+      "point": [
+        3940,
+        1570
+      ],
+      "label": "we",
+      "width": 1,
+      "kind": "control",
+      "side": "t"
+    },
+    "ram.ram_output": {
+      "point": [
+        4020,
+        1680
+      ],
+      "label": "ram_output",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "wb.ALU": {
+      "point": [
+        3580,
+        720
+      ],
+      "label": "ALU",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "wb.RAM": {
+      "point": [
+        3580,
+        800
+      ],
+      "label": "RAM",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "wb.is_load_instruction": {
+      "point": [
+        3700,
+        853.0
+      ],
+      "label": "is_load_instruction",
+      "width": 1,
+      "kind": "control",
+      "side": "b"
+    },
+    "wb.WriteData": {
+      "point": [
+        3820,
+        760
+      ],
+      "label": "WriteData",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "out.alu_result": {
+      "point": [
+        3470,
+        1040
+      ],
+      "label": "alu_result",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "out.out_we": {
+      "point": [
+        3760,
+        955
+      ],
+      "label": "out_we",
+      "width": 1,
+      "kind": "control",
+      "side": "t"
+    },
+    "out.output_value": {
+      "point": [
+        4060,
+        1040
+      ],
+      "label": "output_value",
+      "width": 32,
+      "kind": "data",
+      "side": "r"
+    },
+    "display.number": {
+      "point": [
+        3760,
+        2130
+      ],
+      "label": "number",
+      "width": 16,
+      "kind": "data",
+      "side": "t"
+    },
+    "display.DIG / SEG": {
+      "point": [
+        4060,
+        2220
+      ],
+      "label": "DIG / SEG",
+      "width": 12,
+      "kind": "data",
+      "side": "r"
+    },
+    "fault.Ro / PC / B / I": {
+      "point": [
+        3100,
+        1570
+      ],
+      "label": "Ro / PC / B / I",
+      "width": 128,
+      "kind": "data",
+      "side": "t"
+    },
+    "fault.fault inputs": {
+      "point": [
+        3170,
+        1920
+      ],
+      "label": "fault inputs",
+      "width": 3,
+      "kind": "context",
+      "side": "b"
+    },
+    "fault.Ro": {
+      "point": [
+        3020,
+        1640
+      ],
+      "label": "Ro",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "fault.PC": {
+      "point": [
+        3020,
+        1710
+      ],
+      "label": "PC",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "fault.B": {
+      "point": [
+        3020,
+        1780
+      ],
+      "label": "B",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "fault.instruction": {
+      "point": [
+        3020,
+        1840
+      ],
+      "label": "instruction",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "fault.user_mode": {
+      "point": [
+        3330,
+        1640
+      ],
+      "label": "user_mode",
+      "width": 1,
+      "kind": "context",
+      "side": "r"
+    },
+    "fault.WC": {
+      "point": [
+        3330,
+        1710
+      ],
+      "label": "WC",
+      "width": 1,
+      "kind": "control",
+      "side": "r"
+    },
+    "fault.mapped_valid": {
+      "point": [
+        3330,
+        1780
+      ],
+      "label": "mapped_valid",
+      "width": 1,
+      "kind": "context",
+      "side": "r"
+    },
+    "osdecode.raw I": {
+      "point": [
+        810,
+        2160
+      ],
+      "label": "raw I",
+      "width": 32,
+      "kind": "data",
+      "side": "t"
+    },
+    "osdecode.decoded": {
+      "point": [
+        1190,
+        2280
+      ],
+      "label": "decoded / privilege",
+      "width": 10,
+      "kind": "context",
+      "side": "r"
+    },
+    "timer.expired": {
+      "point": [
+        1190,
+        2690
+      ],
+      "label": "expired",
+      "width": 1,
+      "kind": "context",
+      "side": "r"
+    },
+    "timer.instruction_complete": {
+      "point": [
+        810,
+        2600
+      ],
+      "label": "instruction_complete",
+      "width": 1,
+      "kind": "control",
+      "side": "t"
+    },
+    "timer.user_mode": {
+      "point": [
+        1010,
+        2860
+      ],
+      "label": "user_mode",
+      "width": 1,
+      "kind": "context",
+      "side": "b"
+    },
+    "exception.decoded": {
+      "point": [
+        1280,
+        2280
+      ],
+      "label": "decoded",
+      "width": 10,
+      "kind": "context",
+      "side": "l"
+    },
+    "exception.expired": {
+      "point": [
+        1280,
+        2400
+      ],
+      "label": "expired",
+      "width": 1,
+      "kind": "context",
+      "side": "l"
+    },
+    "exception.faults": {
+      "point": [
+        1380,
+        2160
+      ],
+      "label": "fault / div_busy",
+      "width": 4,
+      "kind": "context",
+      "side": "t"
+    },
+    "exception.automatic_context": {
+      "point": [
+        1730,
+        2320
+      ],
+      "label": "automatic_context",
+      "width": 1,
+      "kind": "context",
+      "side": "r"
+    },
+    "exception.div": {
+      "point": [
+        1570,
+        2160
+      ],
+      "label": "division_busy",
+      "width": 1,
+      "kind": "control",
+      "side": "t"
+    },
+    "fsm.exception": {
+      "point": [
+        1840,
+        2300
+      ],
+      "label": "exception",
+      "width": 1,
+      "kind": "context",
+      "side": "l"
+    },
+    "fsm.snapshot": {
+      "point": [
+        1940,
+        2160
+      ],
+      "label": "pc / link / flags",
+      "width": 68,
+      "kind": "context",
+      "side": "t"
+    },
+    "fsm.ram_output": {
+      "point": [
+        2170,
+        2160
+      ],
+      "label": "ram_output",
+      "width": 32,
+      "kind": "context",
+      "side": "t"
+    },
+    "fsm.reg_read_data": {
+      "point": [
+        2360,
+        2160
+      ],
+      "label": "reg_read_data",
+      "width": 32,
+      "kind": "context",
+      "side": "t"
+    },
+    "fsm.pc": {
+      "point": [
+        1840,
+        2380
+      ],
+      "label": "PC",
+      "width": 32,
+      "kind": "context",
+      "side": "l"
+    },
+    "fsm.link": {
+      "point": [
+        1840,
+        2450
+      ],
+      "label": "link",
+      "width": 32,
+      "kind": "context",
+      "side": "l"
+    },
+    "fsm.flags": {
+      "point": [
+        1840,
+        2520
+      ],
+      "label": "flags",
+      "width": 4,
+      "kind": "context",
+      "side": "l"
+    },
+    "fsm.regs": {
+      "point": [
+        2460,
+        2270
+      ],
+      "label": "read addr / writes",
+      "width": 44,
+      "kind": "context",
+      "side": "r"
+    },
+    "fsm.memory": {
+      "point": [
+        2460,
+        2380
+      ],
+      "label": "RAM active / we / addr / data",
+      "width": 46,
+      "kind": "context",
+      "side": "r"
+    },
+    "fsm.resume": {
+      "point": [
+        2460,
+        2510
+      ],
+      "label": "resume_pc / flags / hold",
+      "width": 40,
+      "kind": "context",
+      "side": "r"
+    },
+    "fsm.mem_active": {
+      "point": [
+        2460,
+        2590
+      ],
+      "label": "os_memory_active",
+      "width": 1,
+      "kind": "context",
+      "side": "r"
+    },
+    "fsm.reg_enable": {
+      "point": [
+        2460,
+        2640
+      ],
+      "label": "os_reg_write",
+      "width": 1,
+      "kind": "context",
+      "side": "r"
+    },
+    "fsm.link_enable": {
+      "point": [
+        2460,
+        2690
+      ],
+      "label": "os_link_write",
+      "width": 1,
+      "kind": "context",
+      "side": "r"
+    },
+    "fsm.flags_enable": {
+      "point": [
+        2460,
+        2740
+      ],
+      "label": "os_restore_flags",
+      "width": 1,
+      "kind": "context",
+      "side": "r"
+    },
+    "fsm.user_mode": {
+      "point": [
+        2000,
+        2840
+      ],
+      "label": "user_mode",
+      "width": 1,
+      "kind": "context",
+      "side": "b"
+    },
+    "fsm.holds": {
+      "point": [
+        2270,
+        2840
+      ],
+      "label": "os_busy / preempt_block / os_hold",
+      "width": 3,
+      "kind": "context",
+      "side": "b"
+    },
+    "fsm.decoded": {
+      "point": [
+        1840,
+        2230
+      ],
+      "label": "decoded control",
+      "width": 10,
+      "kind": "context",
+      "side": "l"
+    },
+    "fsm.Rh": {
+      "point": [
+        1840,
+        2780
+      ],
+      "label": "Rh",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "fsm.Ro": {
+      "point": [
+        1840,
+        2810
+      ],
+      "label": "Ro",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "fsm.io_result": {
+      "point": [
+        2460,
+        2800
+      ],
+      "label": "IO register result",
+      "width": 37,
+      "kind": "context",
+      "side": "r"
+    },
+    "savemux.os_memory_data": {
+      "point": [
+        1730,
+        2720
+      ],
+      "label": "os_memory_data",
+      "width": 32,
+      "kind": "context",
+      "side": "r"
+    },
+    "savemux.saved_pc": {
+      "point": [
+        1330,
+        2602.6666666666665
+      ],
+      "label": "saved_pc",
+      "width": 32,
+      "kind": "context",
+      "side": "t"
+    },
+    "savemux.saved_link": {
+      "point": [
+        1440,
+        2608.5333333333333
+      ],
+      "label": "saved_link",
+      "width": 32,
+      "kind": "context",
+      "side": "t"
+    },
+    "savemux.saved_flags": {
+      "point": [
+        1550,
+        2614.4
+      ],
+      "label": "saved_flags",
+      "width": 4,
+      "kind": "context",
+      "side": "t"
+    },
+    "savemux.register_read_data": {
+      "point": [
+        1670,
+        2620.8
+      ],
+      "label": "register_read_data",
+      "width": 32,
+      "kind": "context",
+      "side": "t"
+    },
+    "fsm.saved_pc": {
+      "point": [
+        1840,
+        2600
+      ],
+      "label": "saved_pc",
+      "width": 32,
+      "kind": "context",
+      "side": "l"
+    },
+    "fsm.saved_link": {
+      "point": [
+        1840,
+        2660
+      ],
+      "label": "saved_link",
+      "width": 32,
+      "kind": "context",
+      "side": "l"
+    },
+    "fsm.saved_flags": {
+      "point": [
+        1840,
+        2720
+      ],
+      "label": "saved_flags",
+      "width": 4,
+      "kind": "context",
+      "side": "l"
+    },
+    "osio.fifo": {
+      "point": [
+        2540,
+        2270
+      ],
+      "label": "FIFO RX/TX handshake",
+      "width": 68,
+      "kind": "context",
+      "side": "l"
+    },
+    "osio.result": {
+      "point": [
+        3040,
+        2390
+      ],
+      "label": "result_value / result_register",
+      "width": 37,
+      "kind": "context",
+      "side": "b"
+    },
+    "osio.Rh": {
+      "point": [
+        2740,
+        2160
+      ],
+      "label": "Rh",
+      "width": 32,
+      "kind": "data",
+      "side": "t"
+    },
+    "osio.decoded": {
+      "point": [
+        2940,
+        2160
+      ],
+      "label": "decoded op / Rd",
+      "width": 15,
+      "kind": "context",
+      "side": "t"
+    },
+    "mapreg.Rh / Ro": {
+      "point": [
+        2710,
+        2490
+      ],
+      "label": "Rh / Ro",
+      "width": 64,
+      "kind": "data",
+      "side": "t"
+    },
+    "mapreg.mapped_base": {
+      "point": [
+        3300,
+        2590
+      ],
+      "label": "mapped_base",
+      "width": 32,
+      "kind": "context",
+      "side": "r"
+    },
+    "mapreg.install": {
+      "point": [
+        3300,
+        2710
+      ],
+      "label": "cache_we / addr / data",
+      "width": 42,
+      "kind": "context",
+      "side": "r"
+    },
+    "mapreg.mapped_valid": {
+      "point": [
+        3300,
+        2770
+      ],
+      "label": "mapped_valid",
+      "width": 1,
+      "kind": "context",
+      "side": "r"
+    },
+    "mapreg.Rh": {
+      "point": [
+        2540,
+        2590
+      ],
+      "label": "Rh",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "mapreg.Ro": {
+      "point": [
+        2540,
+        2660
+      ],
+      "label": "Ro",
+      "width": 32,
+      "kind": "data",
+      "side": "l"
+    },
+    "mapreg.decoded": {
+      "point": [
+        2940,
+        2490
+      ],
+      "label": "decoded op",
+      "width": 10,
+      "kind": "context",
+      "side": "t"
+    },
+    "mapreg.user_mode": {
+      "point": [
+        2920,
+        2840
+      ],
+      "label": "user_mode",
+      "width": 1,
+      "kind": "context",
+      "side": "b"
+    },
+    "spi.rx": {
+      "point": [
+        545,
+        2250
+      ],
+      "label": "rx_valid/data; rx_ready",
+      "width": 34,
+      "kind": "context",
+      "side": "r"
+    },
+    "spi.tx": {
+      "point": [
+        545,
+        2370
+      ],
+      "label": "tx_valid/data; tx_ready",
+      "width": 34,
+      "kind": "context",
+      "side": "r"
+    },
+    "spi.SCK / MOSI / CS_N / MISO": {
+      "point": [
+        300,
+        2460
+      ],
+      "label": "SCK / MOSI / CS_N / MISO",
+      "width": 4,
+      "kind": "data",
+      "side": "b"
+    },
+    "spi.SCK": {
+      "point": [
+        160,
+        2460
+      ],
+      "label": "SCK",
+      "width": 1,
+      "kind": "data",
+      "side": "b"
+    },
+    "spi.MOSI": {
+      "point": [
+        240,
+        2460
+      ],
+      "label": "MOSI",
+      "width": 1,
+      "kind": "data",
+      "side": "b"
+    },
+    "spi.CS_N": {
+      "point": [
+        320,
+        2460
+      ],
+      "label": "CS_N",
+      "width": 1,
+      "kind": "data",
+      "side": "b"
+    },
+    "spi.MISO": {
+      "point": [
+        400,
+        2460
+      ],
+      "label": "MISO",
+      "width": 1,
+      "kind": "data",
+      "side": "b"
+    },
+    "uno.SPI": {
+      "point": [
+        300,
+        2680
+      ],
+      "label": "SPI",
+      "width": 4,
+      "kind": "data",
+      "side": "t"
+    },
+    "uno.SCK": {
+      "point": [
+        160,
+        2680
+      ],
+      "label": "SCK",
+      "width": 1,
+      "kind": "data",
+      "side": "t"
+    },
+    "uno.MOSI": {
+      "point": [
+        240,
+        2680
+      ],
+      "label": "MOSI",
+      "width": 1,
+      "kind": "data",
+      "side": "t"
+    },
+    "uno.CS_N": {
+      "point": [
+        320,
+        2680
+      ],
+      "label": "CS_N",
+      "width": 1,
+      "kind": "data",
+      "side": "t"
+    },
+    "uno.MISO": {
+      "point": [
+        400,
+        2680
+      ],
+      "label": "MISO",
+      "width": 1,
+      "kind": "data",
+      "side": "t"
+    }
+  },
+  "nets": [
+    {
+      "net": "PC",
+      "from": "pc.PC",
+      "to": "pcadd.PC",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          530,
+          1100
+        ],
+        [
+          560,
+          1100
+        ],
+        [
+          560,
+          730
+        ],
+        [
+          40,
+          730
+        ],
+        [
+          40,
+          680
+        ],
+        [
+          70,
+          680
+        ]
+      ]
+    },
+    {
+      "net": "PC",
+      "from": "pc.PC",
+      "to": "reladd.PC",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          530,
+          1100
+        ],
+        [
+          570,
+          1100
+        ],
+        [
+          570,
+          580
+        ],
+        [
+          360,
+          580
+        ],
+        [
+          360,
+          610
+        ]
+      ]
+    },
+    {
+      "net": "PC",
+      "from": "pc.PC",
+      "to": "rom.addr",
+      "width": 13,
+      "kind": "data",
+      "points": [
+        [
+          530,
+          1100
+        ],
+        [
+          670,
+          1100
+        ],
+        [
+          670,
+          730
+        ],
+        [
+          700,
+          730
+        ]
+      ]
+    },
+    {
+      "net": "PC",
+      "from": "pc.PC",
+      "to": "cache.PC[8:0]",
+      "width": 9,
+      "kind": "data",
+      "points": [
+        [
+          530,
+          1100
+        ],
+        [
+          560,
+          1100
+        ],
+        [
+          560,
+          1090
+        ],
+        [
+          840,
+          1090
+        ],
+        [
+          840,
+          810
+        ],
+        [
+          970,
+          810
+        ],
+        [
+          970,
+          730
+        ],
+        [
+          1000,
+          730
+        ]
+      ]
+    },
+    {
+      "net": "PC+1",
+      "from": "pcadd.PC+1",
+      "to": "pcsel.PC+1",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          240,
+          680
+        ],
+        [
+          270,
+          680
+        ],
+        [
+          270,
+          960
+        ],
+        [
+          40,
+          960
+        ],
+        [
+          40,
+          1060
+        ],
+        [
+          70,
+          1060
+        ]
+      ]
+    },
+    {
+      "net": "PC+1",
+      "from": "pcadd.PC+1",
+      "to": "link.PC+1",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          240,
+          680
+        ],
+        [
+          290,
+          680
+        ],
+        [
+          290,
+          980
+        ],
+        [
+          870,
+          980
+        ],
+        [
+          870,
+          1050
+        ],
+        [
+          1510,
+          1050
+        ],
+        [
+          1510,
+          1110
+        ],
+        [
+          1960,
+          1110
+        ],
+        [
+          1960,
+          1140
+        ]
+      ]
+    },
+    {
+      "net": "branch relative",
+      "from": "reladd.PC+imm",
+      "to": "bt.relative",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          530,
+          690
+        ],
+        [
+          560,
+          690
+        ],
+        [
+          560,
+          720
+        ],
+        [
+          540,
+          720
+        ],
+        [
+          540,
+          750
+        ],
+        [
+          360,
+          750
+        ],
+        [
+          360,
+          776.6382978723404
+        ]
+      ]
+    },
+    {
+      "net": "branch target",
+      "from": "bt.target",
+      "to": "pcsel.branch target",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          530,
+          870
+        ],
+        [
+          560,
+          870
+        ],
+        [
+          560,
+          880
+        ],
+        [
+          540,
+          880
+        ],
+        [
+          540,
+          1010
+        ],
+        [
+          350,
+          1010
+        ],
+        [
+          350,
+          1040
+        ],
+        [
+          335,
+          1040
+        ]
+      ]
+    },
+    {
+      "net": "next PC",
+      "from": "pcsel.next",
+      "to": "pc.next",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          200,
+          1138.2264150943397
+        ],
+        [
+          200,
+          1170
+        ],
+        [
+          350,
+          1170
+        ],
+        [
+          350,
+          1100
+        ],
+        [
+          365,
+          1100
+        ]
+      ]
+    },
+    {
+      "net": "kernel_instruction",
+      "from": "rom.kernel_instruction",
+      "to": "imsel.kernel",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          820,
+          800
+        ],
+        [
+          820,
+          940
+        ],
+        [
+          880,
+          940
+        ]
+      ]
+    },
+    {
+      "net": "user_instruction",
+      "from": "cache.user_instruction",
+      "to": "imsel.user",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          1140,
+          800
+        ],
+        [
+          1140,
+          930
+        ],
+        [
+          1150,
+          930
+        ],
+        [
+          1150,
+          940
+        ],
+        [
+          1120,
+          940
+        ]
+      ]
+    },
+    {
+      "net": "selected instruction",
+      "from": "imsel.selected",
+      "to": "ireg.instruction",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          1000,
+          998.0
+        ],
+        [
+          1000,
+          1060
+        ]
+      ]
+    },
+    {
+      "net": "current_instr_code",
+      "from": "ireg.I[31:0]",
+      "to": "inmask.raw I",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          1150,
+          1140
+        ],
+        [
+          1180,
+          1140
+        ],
+        [
+          1180,
+          820
+        ],
+        [
+          680,
+          820
+        ],
+        [
+          680,
+          590
+        ],
+        [
+          670,
+          590
+        ],
+        [
+          670,
+          580
+        ],
+        [
+          700,
+          580
+        ]
+      ]
+    },
+    {
+      "net": "masked decoder instruction",
+      "from": "inmask.masked I",
+      "to": "uc.instruction",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          1300,
+          580
+        ],
+        [
+          1330,
+          580
+        ],
+        [
+          1330,
+          520
+        ],
+        [
+          670,
+          520
+        ],
+        [
+          670,
+          160
+        ],
+        [
+          700,
+          160
+        ]
+      ]
+    },
+    {
+      "net": "RhAddress",
+      "from": "uc.Rh",
+      "to": "rhmux.Rh",
+      "width": 5,
+      "kind": "field",
+      "points": [
+        [
+          1300,
+          200
+        ],
+        [
+          1480,
+          200
+        ],
+        [
+          1480,
+          610
+        ],
+        [
+          1580,
+          610
+        ],
+        [
+          1580,
+          626.2608695652174
+        ]
+      ]
+    },
+    {
+      "net": "RoAddress",
+      "from": "uc.Ro",
+      "to": "regs.RoAddress",
+      "width": 5,
+      "kind": "field",
+      "points": [
+        [
+          1300,
+          220
+        ],
+        [
+          1470,
+          220
+        ],
+        [
+          1470,
+          810
+        ],
+        [
+          1920,
+          810
+        ],
+        [
+          1920,
+          840
+        ]
+      ]
+    },
+    {
+      "net": "RdAddress",
+      "from": "uc.Rd",
+      "to": "regmux.Rd",
+      "width": 5,
+      "kind": "field",
+      "points": [
+        [
+          1300,
+          190
+        ],
+        [
+          1460,
+          190
+        ],
+        [
+          1460,
+          1120
+        ],
+        [
+          1610,
+          1120
+        ],
+        [
+          1610,
+          1147.2
+        ]
+      ]
+    },
+    {
+      "net": "Rh read address",
+      "from": "rhmux.read_addr",
+      "to": "regs.Rh read",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          1620,
+          749.5652173913044
+        ],
+        [
+          1620,
+          840
+        ]
+      ]
+    },
+    {
+      "net": "selected register write",
+      "from": "regmux.selected addr/data",
+      "to": "regs.write address / data",
+      "width": 37,
+      "kind": "data",
+      "points": [
+        [
+          1760,
+          1159.2
+        ],
+        [
+          1760,
+          1070
+        ],
+        [
+          1490,
+          1070
+        ],
+        [
+          1490,
+          990
+        ],
+        [
+          1520,
+          990
+        ]
+      ]
+    },
+    {
+      "net": "RhValue",
+      "from": "regs.RhValue",
+      "to": "alu.A = Rh",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2080,
+          920
+        ],
+        [
+          2670,
+          920
+        ]
+      ]
+    },
+    {
+      "net": "RoValue",
+      "from": "regs.RoValue",
+      "to": "opmux.Ro",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2080,
+          1000
+        ],
+        [
+          2340,
+          1000
+        ],
+        [
+          2340,
+          700
+        ],
+        [
+          2370,
+          700
+        ]
+      ]
+    },
+    {
+      "net": "extended_immediate",
+      "from": "uc.extended_immediate",
+      "to": "opmux.imm",
+      "width": 32,
+      "kind": "field",
+      "points": [
+        [
+          1300,
+          300
+        ],
+        [
+          1450,
+          300
+        ],
+        [
+          1450,
+          770
+        ],
+        [
+          2370,
+          770
+        ]
+      ]
+    },
+    {
+      "net": "extended_immediate",
+      "from": "uc.extended_immediate",
+      "to": "reladd.imm",
+      "width": 32,
+      "kind": "field",
+      "points": [
+        [
+          1300,
+          300
+        ],
+        [
+          1330,
+          300
+        ],
+        [
+          1330,
+          510
+        ],
+        [
+          1310,
+          510
+        ],
+        [
+          1310,
+          600
+        ],
+        [
+          490,
+          600
+        ],
+        [
+          490,
+          580
+        ],
+        [
+          480,
+          580
+        ],
+        [
+          480,
+          610
+        ]
+      ]
+    },
+    {
+      "net": "is_immediate",
+      "from": "uc.is_immediate",
+      "to": "opmux.I",
+      "width": 1,
+      "kind": "control",
+      "points": [
+        [
+          1300,
+          360
+        ],
+        [
+          1440,
+          360
+        ],
+        [
+          1440,
+          570
+        ],
+        [
+          2340,
+          570
+        ],
+        [
+          2340,
+          620
+        ],
+        [
+          2470,
+          620
+        ],
+        [
+          2470,
+          646.4285714285714
+        ]
+      ]
+    },
+    {
+      "net": "ALU B",
+      "from": "opmux.B",
+      "to": "alu.B",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2580,
+          740
+        ],
+        [
+          2640,
+          740
+        ],
+        [
+          2640,
+          1010
+        ],
+        [
+          2670,
+          1010
+        ]
+      ]
+    },
+    {
+      "net": "TypeCode/OpCode",
+      "from": "uc.alu_codes",
+      "to": "alu.Type / Op",
+      "width": 6,
+      "kind": "control",
+      "points": [
+        [
+          1300,
+          240
+        ],
+        [
+          1430,
+          240
+        ],
+        [
+          1430,
+          820
+        ],
+        [
+          2800,
+          820
+        ],
+        [
+          2800,
+          850
+        ]
+      ]
+    },
+    {
+      "net": "RoValue",
+      "from": "regs.RoValue",
+      "to": "bt.Ro",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2080,
+          1000
+        ],
+        [
+          2110,
+          1000
+        ],
+        [
+          2110,
+          1080
+        ],
+        [
+          1160,
+          1080
+        ],
+        [
+          1160,
+          1020
+        ],
+        [
+          550,
+          1020
+        ],
+        [
+          550,
+          930
+        ],
+        [
+          260,
+          930
+        ],
+        [
+          260,
+          870
+        ],
+        [
+          295,
+          870
+        ]
+      ]
+    },
+    {
+      "net": "link",
+      "from": "link.link",
+      "to": "bt.link",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          1870,
+          1280
+        ],
+        [
+          1830,
+          1280
+        ],
+        [
+          1830,
+          1090
+        ],
+        [
+          1170,
+          1090
+        ],
+        [
+          1170,
+          1030
+        ],
+        [
+          580,
+          1030
+        ],
+        [
+          580,
+          940
+        ],
+        [
+          380,
+          940
+        ],
+        [
+          380,
+          911.3191489361702
+        ]
+      ]
+    },
+    {
+      "net": "UC branch controls",
+      "from": "uc.branch",
+      "to": "bt.branch_to_link",
+      "width": 3,
+      "kind": "control",
+      "points": [
+        [
+          1040,
+          515
+        ],
+        [
+          1040,
+          520
+        ],
+        [
+          690,
+          520
+        ],
+        [
+          690,
+          920
+        ],
+        [
+          490,
+          920
+        ],
+        [
+          490,
+          930
+        ],
+        [
+          480,
+          930
+        ],
+        [
+          480,
+          901.1063829787234
+        ]
+      ]
+    },
+    {
+      "net": "UC write controls",
+      "from": "uc.writes",
+      "to": "gates.decode",
+      "width": 4,
+      "kind": "control",
+      "points": [
+        [
+          800,
+          515
+        ],
+        [
+          800,
+          520
+        ],
+        [
+          690,
+          520
+        ],
+        [
+          690,
+          100
+        ],
+        [
+          1460,
+          100
+        ],
+        [
+          1460,
+          200
+        ],
+        [
+          1490,
+          200
+        ]
+      ]
+    },
+    {
+      "net": "write_condition",
+      "from": "verify.write_condition",
+      "to": "gates.WC",
+      "width": 1,
+      "kind": "control",
+      "points": [
+        [
+          2420,
+          405
+        ],
+        [
+          2420,
+          430
+        ],
+        [
+          2140,
+          430
+        ],
+        [
+          2140,
+          200
+        ],
+        [
+          2110,
+          200
+        ]
+      ]
+    },
+    {
+      "net": "CondField/S",
+      "from": "uc.flags",
+      "to": "verify.CondField",
+      "width": 4,
+      "kind": "control",
+      "points": [
+        [
+          1300,
+          420
+        ],
+        [
+          1420,
+          420
+        ],
+        [
+          1420,
+          490
+        ],
+        [
+          2230,
+          490
+        ],
+        [
+          2230,
+          310
+        ],
+        [
+          2260,
+          310
+        ]
+      ]
+    },
+    {
+      "net": "current_flags",
+      "from": "cpsr.current_flags",
+      "to": "verify.flags",
+      "width": 4,
+      "kind": "data",
+      "points": [
+        [
+          2590,
+          310
+        ],
+        [
+          2530,
+          310
+        ]
+      ]
+    },
+    {
+      "net": "new_states",
+      "from": "fdecode.new_states",
+      "to": "cpsr.new_states",
+      "width": 4,
+      "kind": "data",
+      "points": [
+        [
+          2920,
+          310
+        ],
+        [
+          2860,
+          310
+        ]
+      ]
+    },
+    {
+      "net": "flags_hold",
+      "from": "gates.flags_hold",
+      "to": "cpsr.hold",
+      "width": 1,
+      "kind": "control",
+      "points": [
+        [
+          2020,
+          485
+        ],
+        [
+          2020,
+          510
+        ],
+        [
+          2580,
+          510
+        ],
+        [
+          2580,
+          200
+        ],
+        [
+          2770,
+          200
+        ],
+        [
+          2770,
+          225
+        ]
+      ]
+    },
+    {
+      "net": "set_cond_bit",
+      "from": "uc.flags",
+      "to": "cpsr.S",
+      "width": 1,
+      "kind": "control",
+      "points": [
+        [
+          1300,
+          420
+        ],
+        [
+          1340,
+          420
+        ],
+        [
+          1340,
+          120
+        ],
+        [
+          2660,
+          120
+        ],
+        [
+          2660,
+          225
+        ]
+      ]
+    },
+    {
+      "net": "alu_result",
+      "from": "alu.result",
+      "to": "wb.ALU",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2930,
+          960
+        ],
+        [
+          3460,
+          960
+        ],
+        [
+          3460,
+          720
+        ],
+        [
+          3580,
+          720
+        ]
+      ]
+    },
+    {
+      "net": "alu_result",
+      "from": "alu.result",
+      "to": "fdecode.ALUresult",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2930,
+          960
+        ],
+        [
+          2960,
+          960
+        ],
+        [
+          2960,
+          410
+        ],
+        [
+          3280,
+          410
+        ],
+        [
+          3280,
+          310
+        ],
+        [
+          3250,
+          310
+        ]
+      ]
+    },
+    {
+      "net": "alu_result",
+      "from": "alu.result",
+      "to": "out.alu_result",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2930,
+          960
+        ],
+        [
+          2960,
+          960
+        ],
+        [
+          2960,
+          1040
+        ],
+        [
+          3470,
+          1040
+        ]
+      ]
+    },
+    {
+      "net": "is_load_instruction",
+      "from": "uc.writes",
+      "to": "wb.is_load_instruction",
+      "width": 1,
+      "kind": "control",
+      "points": [
+        [
+          800,
+          515
+        ],
+        [
+          800,
+          520
+        ],
+        [
+          680,
+          520
+        ],
+        [
+          680,
+          610
+        ],
+        [
+          1480,
+          610
+        ],
+        [
+          1480,
+          830
+        ],
+        [
+          3570,
+          830
+        ],
+        [
+          3570,
+          880
+        ],
+        [
+          3700,
+          880
+        ],
+        [
+          3700,
+          853.0
+        ]
+      ]
+    },
+    {
+      "net": "WriteData",
+      "from": "wb.WriteData",
+      "to": "regmux.WriteData",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          3820,
+          760
+        ],
+        [
+          3850,
+          760
+        ],
+        [
+          3850,
+          950
+        ],
+        [
+          2940,
+          950
+        ],
+        [
+          2940,
+          1130
+        ],
+        [
+          1490,
+          1130
+        ],
+        [
+          1490,
+          1220
+        ],
+        [
+          1520,
+          1220
+        ]
+      ]
+    },
+    {
+      "net": "reg_we",
+      "from": "gates.reg_we",
+      "to": "regmux.reg_we",
+      "width": 1,
+      "kind": "control",
+      "points": [
+        [
+          1580,
+          485
+        ],
+        [
+          1580,
+          560
+        ],
+        [
+          1490,
+          560
+        ],
+        [
+          1490,
+          990
+        ],
+        [
+          1500,
+          990
+        ],
+        [
+          1500,
+          1340
+        ],
+        [
+          1670,
+          1340
+        ],
+        [
+          1670,
+          1313.0
+        ]
+      ]
+    },
+    {
+      "net": "link_we",
+      "from": "gates.link_we",
+      "to": "link.link_we",
+      "width": 1,
+      "kind": "control",
+      "points": [
+        [
+          1720,
+          485
+        ],
+        [
+          1720,
+          630
+        ],
+        [
+          2090,
+          630
+        ],
+        [
+          2090,
+          1350
+        ],
+        [
+          1930,
+          1350
+        ],
+        [
+          1930,
+          1325
+        ]
+      ]
+    },
+    {
+      "net": "RoValue",
+      "from": "regs.RoValue",
+      "to": "map.Ro",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2080,
+          1000
+        ],
+        [
+          2120,
+          1000
+        ],
+        [
+          2120,
+          1260
+        ],
+        [
+          2990,
+          1260
+        ],
+        [
+          2990,
+          1300
+        ],
+        [
+          3020,
+          1300
+        ]
+      ]
+    },
+    {
+      "net": "data_address",
+      "from": "map.address",
+      "to": "amux.normal addr",
+      "width": 12,
+      "kind": "data",
+      "points": [
+        [
+          3330,
+          1320
+        ],
+        [
+          3370,
+          1320
+        ],
+        [
+          3370,
+          1340
+        ],
+        [
+          3400,
+          1340
+        ]
+      ]
+    },
+    {
+      "net": "RhValue",
+      "from": "regs.RhValue",
+      "to": "dmux.Rh",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2080,
+          920
+        ],
+        [
+          2110,
+          920
+        ],
+        [
+          2110,
+          990
+        ],
+        [
+          2660,
+          990
+        ],
+        [
+          2660,
+          1200
+        ],
+        [
+          3690,
+          1200
+        ],
+        [
+          3690,
+          1276.5454545454545
+        ]
+      ]
+    },
+    {
+      "net": "store_we",
+      "from": "gates.store_we",
+      "to": "wemux.store_we",
+      "width": 1,
+      "kind": "control",
+      "points": [
+        [
+          1860,
+          485
+        ],
+        [
+          1860,
+          610
+        ],
+        [
+          3380,
+          610
+        ],
+        [
+          3380,
+          1250
+        ],
+        [
+          4000,
+          1250
+        ],
+        [
+          4000,
+          1281.7073170731708
+        ]
+      ]
+    },
+    {
+      "net": "RAM addr",
+      "from": "amux.addr",
+      "to": "ram.addr",
+      "width": 12,
+      "kind": "data",
+      "points": [
+        [
+          3490,
+          1428.0
+        ],
+        [
+          3490,
+          1540
+        ],
+        [
+          3600,
+          1540
+        ],
+        [
+          3600,
+          1570
+        ]
+      ]
+    },
+    {
+      "net": "RAM write data",
+      "from": "dmux.data",
+      "to": "ram.data",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          3730,
+          1429.090909090909
+        ],
+        [
+          3730,
+          1540
+        ],
+        [
+          3780,
+          1540
+        ],
+        [
+          3780,
+          1570
+        ]
+      ]
+    },
+    {
+      "net": "RAM write enable",
+      "from": "wemux.we",
+      "to": "ram.we",
+      "width": 1,
+      "kind": "control",
+      "points": [
+        [
+          4000,
+          1428.2926829268292
+        ],
+        [
+          4000,
+          1540
+        ],
+        [
+          3940,
+          1540
+        ],
+        [
+          3940,
+          1570
+        ]
+      ]
+    },
+    {
+      "net": "ram_output",
+      "from": "ram.ram_output",
+      "to": "wb.RAM",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          4020,
+          1680
+        ],
+        [
+          4110,
+          1680
+        ],
+        [
+          4110,
+          870
+        ],
+        [
+          3550,
+          870
+        ],
+        [
+          3550,
+          800
+        ],
+        [
+          3580,
+          800
+        ]
+      ]
+    },
+    {
+      "net": "ram_output",
+      "from": "ram.ram_output",
+      "to": "link.ram_output",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          4020,
+          1680
+        ],
+        [
+          4050,
+          1680
+        ],
+        [
+          4050,
+          1490
+        ],
+        [
+          2110,
+          1490
+        ],
+        [
+          2110,
+          1220
+        ],
+        [
+          2080,
+          1220
+        ]
+      ]
+    },
+    {
+      "net": "RhValue",
+      "from": "regs.RhValue",
+      "to": "div.dividend Rh",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2080,
+          920
+        ],
+        [
+          2120,
+          920
+        ],
+        [
+          2120,
+          980
+        ],
+        [
+          2310,
+          980
+        ],
+        [
+          2310,
+          1360
+        ],
+        [
+          2340,
+          1360
+        ]
+      ]
+    },
+    {
+      "net": "ALU B",
+      "from": "opmux.B",
+      "to": "div.divisor B",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2580,
+          740
+        ],
+        [
+          2610,
+          740
+        ],
+        [
+          2610,
+          1250
+        ],
+        [
+          2320,
+          1250
+        ],
+        [
+          2320,
+          1410
+        ],
+        [
+          2310,
+          1410
+        ],
+        [
+          2310,
+          1420
+        ],
+        [
+          2340,
+          1420
+        ]
+      ]
+    },
+    {
+      "net": "div_result",
+      "from": "div.quotient",
+      "to": "alu.div_result",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2730,
+          1270
+        ],
+        [
+          2730,
+          1110
+        ],
+        [
+          2750,
+          1110
+        ],
+        [
+          2750,
+          1080
+        ]
+      ]
+    },
+    {
+      "net": "division status",
+      "from": "div.status",
+      "to": "gates.div",
+      "width": 3,
+      "kind": "control",
+      "points": [
+        [
+          2800,
+          1485
+        ],
+        [
+          2800,
+          1510
+        ],
+        [
+          2100,
+          1510
+        ],
+        [
+          2100,
+          500
+        ],
+        [
+          1460,
+          500
+        ],
+        [
+          1460,
+          450
+        ],
+        [
+          1490,
+          450
+        ]
+      ]
+    },
+    {
+      "net": "out_we",
+      "from": "gates.out_we",
+      "to": "out.out_we",
+      "width": 1,
+      "kind": "control",
+      "points": [
+        [
+          2110,
+          420
+        ],
+        [
+          3560,
+          420
+        ],
+        [
+          3560,
+          930
+        ],
+        [
+          3760,
+          930
+        ],
+        [
+          3760,
+          955
+        ]
+      ]
+    },
+    {
+      "net": "output_value",
+      "from": "out.output_value",
+      "to": "display.number",
+      "width": 16,
+      "kind": "data",
+      "points": [
+        [
+          4060,
+          1040
+        ],
+        [
+          4120,
+          1040
+        ],
+        [
+          4120,
+          2100
+        ],
+        [
+          3760,
+          2100
+        ],
+        [
+          3760,
+          2130
+        ]
+      ]
+    },
+    {
+      "net": "current_instr_code",
+      "from": "ireg.I[31:0]",
+      "to": "osdecode.raw I",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          1150,
+          1140
+        ],
+        [
+          1180,
+          1140
+        ],
+        [
+          1180,
+          2130
+        ],
+        [
+          810,
+          2130
+        ],
+        [
+          810,
+          2160
+        ]
+      ]
+    },
+    {
+      "net": "os decoded",
+      "from": "osdecode.decoded",
+      "to": "exception.decoded",
+      "width": 10,
+      "kind": "context",
+      "points": [
+        [
+          1190,
+          2280
+        ],
+        [
+          1280,
+          2280
+        ]
+      ]
+    },
+    {
+      "net": "expired",
+      "from": "timer.expired",
+      "to": "exception.expired",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          1190,
+          2690
+        ],
+        [
+          1250,
+          2690
+        ],
+        [
+          1250,
+          2400
+        ],
+        [
+          1280,
+          2400
+        ]
+      ]
+    },
+    {
+      "net": "automatic_context",
+      "from": "exception.automatic_context",
+      "to": "fsm.exception",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          1730,
+          2320
+        ],
+        [
+          1810,
+          2320
+        ],
+        [
+          1810,
+          2300
+        ],
+        [
+          1840,
+          2300
+        ]
+      ]
+    },
+    {
+      "net": "PC snapshot",
+      "from": "pc.PC",
+      "to": "fsm.pc",
+      "width": 32,
+      "kind": "context",
+      "points": [
+        [
+          530,
+          1100
+        ],
+        [
+          560,
+          1100
+        ],
+        [
+          560,
+          2150
+        ],
+        [
+          1800,
+          2150
+        ],
+        [
+          1800,
+          2380
+        ],
+        [
+          1840,
+          2380
+        ]
+      ]
+    },
+    {
+      "net": "link",
+      "from": "link.link",
+      "to": "fsm.link",
+      "width": 32,
+      "kind": "context",
+      "points": [
+        [
+          1870,
+          1280
+        ],
+        [
+          1840,
+          1280
+        ],
+        [
+          1840,
+          2150
+        ],
+        [
+          1820,
+          2150
+        ],
+        [
+          1820,
+          2440
+        ],
+        [
+          1810,
+          2440
+        ],
+        [
+          1810,
+          2450
+        ],
+        [
+          1840,
+          2450
+        ]
+      ]
+    },
+    {
+      "net": "current_flags",
+      "from": "cpsr.flags snapshot",
+      "to": "fsm.flags",
+      "width": 4,
+      "kind": "context",
+      "points": [
+        [
+          2810,
+          405
+        ],
+        [
+          2810,
+          840
+        ],
+        [
+          2130,
+          840
+        ],
+        [
+          2130,
+          2140
+        ],
+        [
+          1830,
+          2140
+        ],
+        [
+          1830,
+          2510
+        ],
+        [
+          1810,
+          2510
+        ],
+        [
+          1810,
+          2520
+        ],
+        [
+          1840,
+          2520
+        ]
+      ]
+    },
+    {
+      "net": "reg_read_data",
+      "from": "regs.context_read_data",
+      "to": "fsm.reg_read_data",
+      "width": 32,
+      "kind": "context",
+      "points": [
+        [
+          1650,
+          1060
+        ],
+        [
+          1650,
+          1120
+        ],
+        [
+          2330,
+          1120
+        ],
+        [
+          2330,
+          2130
+        ],
+        [
+          2360,
+          2130
+        ],
+        [
+          2360,
+          2160
+        ]
+      ]
+    },
+    {
+      "net": "ram_output",
+      "from": "ram.ram_output",
+      "to": "fsm.ram_output",
+      "width": 32,
+      "kind": "context",
+      "points": [
+        [
+          4020,
+          1680
+        ],
+        [
+          4050,
+          1680
+        ],
+        [
+          4050,
+          2120
+        ],
+        [
+          2170,
+          2120
+        ],
+        [
+          2170,
+          2160
+        ]
+      ]
+    },
+    {
+      "net": "saved_pc",
+      "from": "fsm.saved_pc",
+      "to": "savemux.saved_pc",
+      "width": 32,
+      "kind": "context",
+      "points": [
+        [
+          1840,
+          2600
+        ],
+        [
+          1360,
+          2600
+        ],
+        [
+          1360,
+          2580
+        ],
+        [
+          1330,
+          2580
+        ],
+        [
+          1330,
+          2602.6666666666665
+        ]
+      ]
+    },
+    {
+      "net": "saved_link",
+      "from": "fsm.saved_link",
+      "to": "savemux.saved_link",
+      "width": 32,
+      "kind": "context",
+      "points": [
+        [
+          1840,
+          2660
+        ],
+        [
+          1740,
+          2660
+        ],
+        [
+          1740,
+          2580
+        ],
+        [
+          1440,
+          2580
+        ],
+        [
+          1440,
+          2608.5333333333333
+        ]
+      ]
+    },
+    {
+      "net": "saved_flags",
+      "from": "fsm.saved_flags",
+      "to": "savemux.saved_flags",
+      "width": 4,
+      "kind": "context",
+      "points": [
+        [
+          1840,
+          2720
+        ],
+        [
+          1750,
+          2720
+        ],
+        [
+          1750,
+          2590
+        ],
+        [
+          1550,
+          2590
+        ],
+        [
+          1550,
+          2614.4
+        ]
+      ]
+    },
+    {
+      "net": "reg_read_data",
+      "from": "regs.context_read_data",
+      "to": "savemux.register_read_data",
+      "width": 32,
+      "kind": "context",
+      "points": [
+        [
+          1650,
+          1060
+        ],
+        [
+          1650,
+          1100
+        ],
+        [
+          1850,
+          1100
+        ],
+        [
+          1850,
+          2130
+        ],
+        [
+          1740,
+          2130
+        ],
+        [
+          1740,
+          2570
+        ],
+        [
+          1670,
+          2570
+        ],
+        [
+          1670,
+          2620.8
+        ]
+      ]
+    },
+    {
+      "net": "os_memory_data",
+      "from": "savemux.os_memory_data",
+      "to": "dmux.os_memory_data",
+      "width": 32,
+      "kind": "context",
+      "points": [
+        [
+          1730,
+          2720
+        ],
+        [
+          1760,
+          2720
+        ],
+        [
+          1760,
+          1500
+        ],
+        [
+          3600,
+          1500
+        ],
+        [
+          3600,
+          1400
+        ],
+        [
+          3630,
+          1400
+        ]
+      ]
+    },
+    {
+      "net": "os_memory controls",
+      "from": "fsm.memory",
+      "to": "amux.os_memory_addr",
+      "width": 12,
+      "kind": "context",
+      "points": [
+        [
+          2460,
+          2380
+        ],
+        [
+          2530,
+          2380
+        ],
+        [
+          2530,
+          1520
+        ],
+        [
+          3370,
+          1520
+        ],
+        [
+          3370,
+          1400
+        ],
+        [
+          3400,
+          1400
+        ]
+      ]
+    },
+    {
+      "net": "os_memory controls",
+      "from": "fsm.memory",
+      "to": "wemux.os_memory_write",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          2460,
+          2380
+        ],
+        [
+          2490,
+          2380
+        ],
+        [
+          2490,
+          1530
+        ],
+        [
+          3870,
+          1530
+        ],
+        [
+          3870,
+          1400
+        ],
+        [
+          3900,
+          1400
+        ]
+      ]
+    },
+    {
+      "net": "os register controls",
+      "from": "fsm.regs",
+      "to": "rhmux.os_read_addr",
+      "width": 5,
+      "kind": "context",
+      "points": [
+        [
+          2460,
+          2270
+        ],
+        [
+          2500,
+          2270
+        ],
+        [
+          2500,
+          1520
+        ],
+        [
+          2140,
+          1520
+        ],
+        [
+          2140,
+          780
+        ],
+        [
+          1500,
+          780
+        ],
+        [
+          1500,
+          720
+        ],
+        [
+          1490,
+          720
+        ],
+        [
+          1490,
+          710
+        ],
+        [
+          1520,
+          710
+        ]
+      ]
+    },
+    {
+      "net": "os register controls",
+      "from": "fsm.regs",
+      "to": "regmux.ctx_write",
+      "width": 37,
+      "kind": "context",
+      "points": [
+        [
+          2460,
+          2270
+        ],
+        [
+          2490,
+          2270
+        ],
+        [
+          2490,
+          2260
+        ],
+        [
+          2470,
+          2260
+        ],
+        [
+          2470,
+          1530
+        ],
+        [
+          1860,
+          1530
+        ],
+        [
+          1860,
+          1280
+        ],
+        [
+          1820,
+          1280
+        ]
+      ]
+    },
+    {
+      "net": "os resume",
+      "from": "fsm.resume",
+      "to": "pcsel.os_pc",
+      "width": 32,
+      "kind": "context",
+      "points": [
+        [
+          2460,
+          2510
+        ],
+        [
+          2490,
+          2510
+        ],
+        [
+          2490,
+          2380
+        ],
+        [
+          2480,
+          2380
+        ],
+        [
+          2480,
+          1540
+        ],
+        [
+          360,
+          1540
+        ],
+        [
+          360,
+          1110
+        ],
+        [
+          335,
+          1110
+        ]
+      ]
+    },
+    {
+      "net": "os resume",
+      "from": "fsm.resume",
+      "to": "pcsel.os_resume",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          2460,
+          2510
+        ],
+        [
+          2510,
+          2510
+        ],
+        [
+          2510,
+          1550
+        ],
+        [
+          340,
+          1550
+        ],
+        [
+          340,
+          950
+        ],
+        [
+          140,
+          950
+        ],
+        [
+          140,
+          976.3396226415094
+        ]
+      ]
+    },
+    {
+      "net": "os_flags",
+      "from": "fsm.resume",
+      "to": "cpsr.os_flags",
+      "width": 4,
+      "kind": "context",
+      "points": [
+        [
+          2460,
+          2510
+        ],
+        [
+          2500,
+          2510
+        ],
+        [
+          2500,
+          2270
+        ],
+        [
+          2520,
+          2270
+        ],
+        [
+          2520,
+          1560
+        ],
+        [
+          2300,
+          1560
+        ],
+        [
+          2300,
+          440
+        ],
+        [
+          2670,
+          440
+        ],
+        [
+          2670,
+          405
+        ]
+      ]
+    },
+    {
+      "net": "os hold/block",
+      "from": "fsm.resume",
+      "to": "gates.holds",
+      "width": 4,
+      "kind": "context",
+      "points": [
+        [
+          2460,
+          2510
+        ],
+        [
+          2490,
+          2510
+        ],
+        [
+          2490,
+          2500
+        ],
+        [
+          2470,
+          2500
+        ],
+        [
+          2470,
+          2150
+        ],
+        [
+          2150,
+          2150
+        ],
+        [
+          2150,
+          520
+        ],
+        [
+          1410,
+          520
+        ],
+        [
+          1410,
+          420
+        ],
+        [
+          1490,
+          420
+        ]
+      ]
+    },
+    {
+      "net": "faults",
+      "from": "fault.fault inputs",
+      "to": "exception.faults",
+      "width": 3,
+      "kind": "context",
+      "points": [
+        [
+          3170,
+          1920
+        ],
+        [
+          3170,
+          2110
+        ],
+        [
+          1380,
+          2110
+        ],
+        [
+          1380,
+          2160
+        ]
+      ]
+    },
+    {
+      "net": "fault operands",
+      "from": "regs.RoValue",
+      "to": "fault.Ro",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2080,
+          1000
+        ],
+        [
+          2110,
+          1000
+        ],
+        [
+          2110,
+          1010
+        ],
+        [
+          2290,
+          1010
+        ],
+        [
+          2290,
+          1640
+        ],
+        [
+          3020,
+          1640
+        ]
+      ]
+    },
+    {
+      "net": "mapped_base",
+      "from": "mapreg.mapped_base",
+      "to": "map.mapped_base",
+      "width": 32,
+      "kind": "context",
+      "points": [
+        [
+          3300,
+          2590
+        ],
+        [
+          3340,
+          2590
+        ],
+        [
+          3340,
+          1410
+        ],
+        [
+          3160,
+          1410
+        ],
+        [
+          3160,
+          1380
+        ]
+      ]
+    },
+    {
+      "net": "INSTALL",
+      "from": "mapreg.install",
+      "to": "cache.cache_write",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          3300,
+          2710
+        ],
+        [
+          3330,
+          2710
+        ],
+        [
+          3330,
+          1930
+        ],
+        [
+          1190,
+          1930
+        ],
+        [
+          1190,
+          810
+        ],
+        [
+          990,
+          810
+        ],
+        [
+          990,
+          610
+        ],
+        [
+          1080,
+          610
+        ],
+        [
+          1080,
+          620
+        ]
+      ]
+    },
+    {
+      "net": "INSTALL",
+      "from": "mapreg.install",
+      "to": "cache.addr",
+      "width": 9,
+      "kind": "context",
+      "points": [
+        [
+          3300,
+          2710
+        ],
+        [
+          3330,
+          2710
+        ],
+        [
+          3330,
+          2700
+        ],
+        [
+          3310,
+          2700
+        ],
+        [
+          3310,
+          1940
+        ],
+        [
+          1280,
+          1940
+        ],
+        [
+          1280,
+          610
+        ],
+        [
+          1210,
+          610
+        ],
+        [
+          1210,
+          620
+        ]
+      ]
+    },
+    {
+      "net": "INSTALL",
+      "from": "mapreg.install",
+      "to": "cache.data",
+      "width": 32,
+      "kind": "context",
+      "points": [
+        [
+          3300,
+          2710
+        ],
+        [
+          3340,
+          2710
+        ],
+        [
+          3340,
+          2600
+        ],
+        [
+          3320,
+          2600
+        ],
+        [
+          3320,
+          1950
+        ],
+        [
+          1300,
+          1950
+        ],
+        [
+          1300,
+          730
+        ],
+        [
+          1270,
+          730
+        ]
+      ]
+    },
+    {
+      "net": "RX FIFO",
+      "from": "spi.rx",
+      "to": "osio.fifo",
+      "width": 34,
+      "kind": "context",
+      "points": [
+        [
+          545,
+          2250
+        ],
+        [
+          700,
+          2250
+        ],
+        [
+          700,
+          2120
+        ],
+        [
+          2160,
+          2120
+        ],
+        [
+          2160,
+          2140
+        ],
+        [
+          2510,
+          2140
+        ],
+        [
+          2510,
+          2270
+        ],
+        [
+          2540,
+          2270
+        ]
+      ]
+    },
+    {
+      "net": "TX FIFO",
+      "from": "osio.fifo",
+      "to": "spi.tx",
+      "width": 34,
+      "kind": "context",
+      "points": [
+        [
+          2540,
+          2270
+        ],
+        [
+          2500,
+          2270
+        ],
+        [
+          2500,
+          2150
+        ],
+        [
+          2460,
+          2150
+        ],
+        [
+          2460,
+          2100
+        ],
+        [
+          990,
+          2100
+        ],
+        [
+          990,
+          2140
+        ],
+        [
+          570,
+          2140
+        ],
+        [
+          570,
+          2370
+        ],
+        [
+          545,
+          2370
+        ]
+      ]
+    },
+    {
+      "net": "SCK",
+      "from": "uno.SCK",
+      "to": "spi.SCK",
+      "width": 1,
+      "kind": "data",
+      "points": [
+        [
+          160,
+          2680
+        ],
+        [
+          160,
+          2460
+        ]
+      ]
+    },
+    {
+      "net": "MOSI",
+      "from": "uno.MOSI",
+      "to": "spi.MOSI",
+      "width": 1,
+      "kind": "data",
+      "points": [
+        [
+          240,
+          2680
+        ],
+        [
+          240,
+          2460
+        ]
+      ]
+    },
+    {
+      "net": "CS_N",
+      "from": "uno.CS_N",
+      "to": "spi.CS_N",
+      "width": 1,
+      "kind": "data",
+      "points": [
+        [
+          320,
+          2680
+        ],
+        [
+          320,
+          2460
+        ]
+      ]
+    },
+    {
+      "net": "MISO",
+      "from": "spi.MISO",
+      "to": "uno.MISO",
+      "width": 1,
+      "kind": "data",
+      "points": [
+        [
+          400,
+          2460
+        ],
+        [
+          400,
+          2680
+        ]
+      ]
+    },
+    {
+      "net": "os_memory_active",
+      "from": "fsm.mem_active",
+      "to": "rhmux.select",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          2460,
+          2590
+        ],
+        [
+          2520,
+          2590
+        ],
+        [
+          2520,
+          2130
+        ],
+        [
+          2360,
+          2130
+        ],
+        [
+          2360,
+          1570
+        ],
+        [
+          2160,
+          1570
+        ],
+        [
+          2160,
+          620
+        ],
+        [
+          1730,
+          620
+        ],
+        [
+          1730,
+          610
+        ],
+        [
+          1710,
+          610
+        ],
+        [
+          1710,
+          639.8260869565217
+        ]
+      ]
+    },
+    {
+      "net": "os_memory_active",
+      "from": "fsm.mem_active",
+      "to": "amux.select",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          2460,
+          2590
+        ],
+        [
+          2490,
+          2590
+        ],
+        [
+          2490,
+          2520
+        ],
+        [
+          2530,
+          2520
+        ],
+        [
+          2530,
+          2400
+        ],
+        [
+          3390,
+          2400
+        ],
+        [
+          3390,
+          1240
+        ],
+        [
+          3490,
+          1240
+        ],
+        [
+          3490,
+          1282.0
+        ]
+      ]
+    },
+    {
+      "net": "os_memory_active",
+      "from": "fsm.mem_active",
+      "to": "dmux.select",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          2460,
+          2590
+        ],
+        [
+          2490,
+          2590
+        ],
+        [
+          2490,
+          2580
+        ],
+        [
+          2480,
+          2580
+        ],
+        [
+          2480,
+          2410
+        ],
+        [
+          3380,
+          2410
+        ],
+        [
+          3380,
+          1260
+        ],
+        [
+          3790,
+          1260
+        ],
+        [
+          3790,
+          1287.4545454545455
+        ]
+      ]
+    },
+    {
+      "net": "os_memory_active",
+      "from": "fsm.mem_active",
+      "to": "wemux.select",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          2460,
+          2590
+        ],
+        [
+          2500,
+          2590
+        ],
+        [
+          2500,
+          2480
+        ],
+        [
+          3460,
+          2480
+        ],
+        [
+          3460,
+          1450
+        ],
+        [
+          3890,
+          1450
+        ],
+        [
+          3890,
+          1260
+        ],
+        [
+          4070,
+          1260
+        ],
+        [
+          4070,
+          1289.9024390243903
+        ]
+      ]
+    },
+    {
+      "net": "os_reg_write",
+      "from": "fsm.reg_enable",
+      "to": "regmux.ctx_enable",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          2460,
+          2640
+        ],
+        [
+          2490,
+          2640
+        ],
+        [
+          2490,
+          2850
+        ],
+        [
+          1770,
+          2850
+        ],
+        [
+          1770,
+          1305.0
+        ]
+      ]
+    },
+    {
+      "net": "os_link_write",
+      "from": "fsm.link_enable",
+      "to": "link.ctx_enable",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          2460,
+          2690
+        ],
+        [
+          2510,
+          2690
+        ],
+        [
+          2510,
+          2470
+        ],
+        [
+          2540,
+          2470
+        ],
+        [
+          2540,
+          2400
+        ],
+        [
+          2530,
+          2400
+        ],
+        [
+          2530,
+          2150
+        ],
+        [
+          2540,
+          2150
+        ],
+        [
+          2540,
+          1580
+        ],
+        [
+          2020,
+          1580
+        ],
+        [
+          2020,
+          1325
+        ]
+      ]
+    },
+    {
+      "net": "os_restore_flags",
+      "from": "fsm.flags_enable",
+      "to": "cpsr.restore",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          2460,
+          2740
+        ],
+        [
+          2490,
+          2740
+        ],
+        [
+          2490,
+          2730
+        ],
+        [
+          2470,
+          2730
+        ],
+        [
+          2470,
+          2410
+        ],
+        [
+          2480,
+          2410
+        ],
+        [
+          2480,
+          2160
+        ],
+        [
+          2530,
+          2160
+        ],
+        [
+          2530,
+          2140
+        ],
+        [
+          2970,
+          2140
+        ],
+        [
+          2970,
+          430
+        ],
+        [
+          2870,
+          430
+        ],
+        [
+          2870,
+          200
+        ],
+        [
+          2830,
+          200
+        ],
+        [
+          2830,
+          225
+        ]
+      ]
+    },
+    {
+      "net": "user_mode",
+      "from": "fsm.user_mode",
+      "to": "map.user_mode",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          2000,
+          2840
+        ],
+        [
+          2000,
+          2870
+        ],
+        [
+          1790,
+          2870
+        ],
+        [
+          1790,
+          1590
+        ],
+        [
+          3010,
+          1590
+        ],
+        [
+          3010,
+          1180
+        ],
+        [
+          3120,
+          1180
+        ],
+        [
+          3120,
+          1210
+        ]
+      ]
+    },
+    {
+      "net": "user_mode",
+      "from": "fsm.user_mode",
+      "to": "timer.user_mode",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          2000,
+          2840
+        ],
+        [
+          2000,
+          2890
+        ],
+        [
+          1010,
+          2890
+        ],
+        [
+          1010,
+          2860
+        ]
+      ]
+    },
+    {
+      "net": "user_mode",
+      "from": "fsm.user_mode",
+      "to": "fault.user_mode",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          2000,
+          2840
+        ],
+        [
+          2000,
+          2870
+        ],
+        [
+          3360,
+          2870
+        ],
+        [
+          3360,
+          1640
+        ],
+        [
+          3330,
+          1640
+        ]
+      ]
+    },
+    {
+      "net": "mapped_valid",
+      "from": "mapreg.mapped_valid",
+      "to": "fault.mapped_valid",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          3300,
+          2770
+        ],
+        [
+          3370,
+          2770
+        ],
+        [
+          3370,
+          1780
+        ],
+        [
+          3330,
+          1780
+        ]
+      ]
+    },
+    {
+      "net": "PC",
+      "from": "pc.PC",
+      "to": "fault.PC",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          530,
+          1100
+        ],
+        [
+          560,
+          1100
+        ],
+        [
+          560,
+          1110
+        ],
+        [
+          670,
+          1110
+        ],
+        [
+          670,
+          1710
+        ],
+        [
+          3020,
+          1710
+        ]
+      ]
+    },
+    {
+      "net": "ALU B",
+      "from": "opmux.B",
+      "to": "fault.B",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2580,
+          740
+        ],
+        [
+          2620,
+          740
+        ],
+        [
+          2620,
+          1250
+        ],
+        [
+          2980,
+          1250
+        ],
+        [
+          2980,
+          1780
+        ],
+        [
+          3020,
+          1780
+        ]
+      ]
+    },
+    {
+      "net": "current_instr_code",
+      "from": "ireg.I[31:0]",
+      "to": "fault.instruction",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          1150,
+          1140
+        ],
+        [
+          1510,
+          1140
+        ],
+        [
+          1510,
+          1840
+        ],
+        [
+          3020,
+          1840
+        ]
+      ]
+    },
+    {
+      "net": "write_condition",
+      "from": "verify.write_condition",
+      "to": "fault.WC",
+      "width": 1,
+      "kind": "control",
+      "points": [
+        [
+          2420,
+          405
+        ],
+        [
+          2420,
+          570
+        ],
+        [
+          3350,
+          570
+        ],
+        [
+          3350,
+          1700
+        ],
+        [
+          3360,
+          1700
+        ],
+        [
+          3360,
+          1710
+        ],
+        [
+          3330,
+          1710
+        ]
+      ]
+    },
+    {
+      "net": "division_busy",
+      "from": "div.status",
+      "to": "exception.div",
+      "width": 1,
+      "kind": "control",
+      "points": [
+        [
+          2800,
+          1485
+        ],
+        [
+          2800,
+          2090
+        ],
+        [
+          1570,
+          2090
+        ],
+        [
+          1570,
+          2160
+        ]
+      ]
+    },
+    {
+      "net": "instruction_complete",
+      "from": "gates.complete",
+      "to": "timer.instruction_complete",
+      "width": 1,
+      "kind": "control",
+      "points": [
+        [
+          1940,
+          485
+        ],
+        [
+          1940,
+          800
+        ],
+        [
+          1290,
+          800
+        ],
+        [
+          1290,
+          2140
+        ],
+        [
+          1200,
+          2140
+        ],
+        [
+          1200,
+          2570
+        ],
+        [
+          810,
+          2570
+        ],
+        [
+          810,
+          2600
+        ]
+      ]
+    },
+    {
+      "net": "PC hold",
+      "from": "gates.pc_hold",
+      "to": "pcsel.hold / enable",
+      "width": 1,
+      "kind": "control",
+      "points": [
+        [
+          1490,
+          480
+        ],
+        [
+          1320,
+          480
+        ],
+        [
+          1320,
+          850
+        ],
+        [
+          590,
+          850
+        ],
+        [
+          590,
+          960
+        ],
+        [
+          260,
+          960
+        ],
+        [
+          260,
+          987.2075471698113
+        ]
+      ]
+    },
+    {
+      "net": "branch enable",
+      "from": "gates.pc_branch",
+      "to": "pcsel.branch_enable",
+      "width": 2,
+      "kind": "control",
+      "points": [
+        [
+          2110,
+          450
+        ],
+        [
+          2140,
+          450
+        ],
+        [
+          2140,
+          550
+        ],
+        [
+          1340,
+          550
+        ],
+        [
+          1340,
+          840
+        ],
+        [
+          550,
+          840
+        ],
+        [
+          550,
+          910
+        ],
+        [
+          440,
+          910
+        ],
+        [
+          440,
+          920
+        ],
+        [
+          340,
+          920
+        ],
+        [
+          340,
+          940
+        ],
+        [
+          50,
+          940
+        ],
+        [
+          50,
+          1110
+        ],
+        [
+          40,
+          1110
+        ],
+        [
+          40,
+          1120
+        ],
+        [
+          70,
+          1120
+        ]
+      ]
+    },
+    {
+      "net": "clock",
+      "from": "clock.clock",
+      "to": "pc.clock",
+      "width": 1,
+      "kind": "clock",
+      "points": [
+        [
+          300,
+          440
+        ],
+        [
+          300,
+          600
+        ],
+        [
+          280,
+          600
+        ],
+        [
+          280,
+          970
+        ],
+        [
+          360,
+          970
+        ],
+        [
+          360,
+          1150
+        ],
+        [
+          430,
+          1150
+        ],
+        [
+          430,
+          1170
+        ],
+        [
+          440,
+          1170
+        ],
+        [
+          440,
+          1145
+        ]
+      ]
+    },
+    {
+      "net": "PC",
+      "from": "pc.PC",
+      "to": "imsel.full_pc",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          530,
+          1100
+        ],
+        [
+          580,
+          1100
+        ],
+        [
+          580,
+          1040
+        ],
+        [
+          860,
+          1040
+        ],
+        [
+          860,
+          830
+        ],
+        [
+          1000,
+          830
+        ],
+        [
+          1000,
+          872.0
+        ]
+      ]
+    },
+    {
+      "net": "user_mode",
+      "from": "fsm.user_mode",
+      "to": "inmask.user_mode",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          2000,
+          2840
+        ],
+        [
+          2000,
+          2870
+        ],
+        [
+          1990,
+          2870
+        ],
+        [
+          1990,
+          2860
+        ],
+        [
+          1780,
+          2860
+        ],
+        [
+          1780,
+          1330
+        ],
+        [
+          1350,
+          1330
+        ],
+        [
+          1350,
+          530
+        ],
+        [
+          1310,
+          530
+        ],
+        [
+          1310,
+          520
+        ],
+        [
+          1000,
+          520
+        ],
+        [
+          1000,
+          530
+        ]
+      ]
+    },
+    {
+      "net": "user_mode",
+      "from": "fsm.user_mode",
+      "to": "mapreg.user_mode",
+      "width": 1,
+      "kind": "context",
+      "points": [
+        [
+          2000,
+          2840
+        ],
+        [
+          2000,
+          2880
+        ],
+        [
+          2920,
+          2880
+        ],
+        [
+          2920,
+          2840
+        ]
+      ]
+    },
+    {
+      "net": "write_condition",
+      "from": "verify.write_condition",
+      "to": "cpsr.WC",
+      "width": 1,
+      "kind": "control",
+      "points": [
+        [
+          2420,
+          405
+        ],
+        [
+          2420,
+          430
+        ],
+        [
+          2740,
+          430
+        ],
+        [
+          2740,
+          405
+        ]
+      ]
+    },
+    {
+      "net": "RhValue",
+      "from": "regs.RhValue",
+      "to": "mapreg.Rh",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2080,
+          920
+        ],
+        [
+          2110,
+          920
+        ],
+        [
+          2110,
+          930
+        ],
+        [
+          2280,
+          930
+        ],
+        [
+          2280,
+          2080
+        ],
+        [
+          2450,
+          2080
+        ],
+        [
+          2450,
+          2150
+        ],
+        [
+          2490,
+          2150
+        ],
+        [
+          2490,
+          2420
+        ],
+        [
+          2550,
+          2420
+        ],
+        [
+          2550,
+          2470
+        ],
+        [
+          2540,
+          2470
+        ],
+        [
+          2540,
+          2480
+        ],
+        [
+          2530,
+          2480
+        ],
+        [
+          2530,
+          2580
+        ],
+        [
+          2510,
+          2580
+        ],
+        [
+          2510,
+          2590
+        ],
+        [
+          2540,
+          2590
+        ]
+      ]
+    },
+    {
+      "net": "RoValue",
+      "from": "regs.RoValue",
+      "to": "mapreg.Ro",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2080,
+          1000
+        ],
+        [
+          2110,
+          1000
+        ],
+        [
+          2110,
+          1020
+        ],
+        [
+          2270,
+          1020
+        ],
+        [
+          2270,
+          2070
+        ],
+        [
+          2440,
+          2070
+        ],
+        [
+          2440,
+          2140
+        ],
+        [
+          2470,
+          2140
+        ],
+        [
+          2470,
+          2400
+        ],
+        [
+          2480,
+          2400
+        ],
+        [
+          2480,
+          2660
+        ],
+        [
+          2540,
+          2660
+        ]
+      ]
+    },
+    {
+      "net": "RhValue",
+      "from": "regs.RhValue",
+      "to": "fsm.Rh",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2080,
+          920
+        ],
+        [
+          2110,
+          920
+        ],
+        [
+          2110,
+          910
+        ],
+        [
+          2170,
+          910
+        ],
+        [
+          2170,
+          2080
+        ],
+        [
+          1810,
+          2080
+        ],
+        [
+          1810,
+          2780
+        ],
+        [
+          1840,
+          2780
+        ]
+      ]
+    },
+    {
+      "net": "RoValue",
+      "from": "regs.RoValue",
+      "to": "fsm.Ro",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2080,
+          1000
+        ],
+        [
+          2110,
+          1000
+        ],
+        [
+          2110,
+          1010
+        ],
+        [
+          2090,
+          1010
+        ],
+        [
+          2090,
+          1070
+        ],
+        [
+          1840,
+          1070
+        ],
+        [
+          1840,
+          1290
+        ],
+        [
+          1830,
+          1290
+        ],
+        [
+          1830,
+          2140
+        ],
+        [
+          1750,
+          2140
+        ],
+        [
+          1750,
+          2590
+        ],
+        [
+          1800,
+          2590
+        ],
+        [
+          1800,
+          2810
+        ],
+        [
+          1840,
+          2810
+        ]
+      ]
+    },
+    {
+      "net": "RhValue",
+      "from": "regs.RhValue",
+      "to": "osio.Rh",
+      "width": 32,
+      "kind": "data",
+      "points": [
+        [
+          2080,
+          920
+        ],
+        [
+          2110,
+          920
+        ],
+        [
+          2110,
+          940
+        ],
+        [
+          2260,
+          940
+        ],
+        [
+          2260,
+          2060
+        ],
+        [
+          2740,
+          2060
+        ],
+        [
+          2740,
+          2160
+        ]
+      ]
+    },
+    {
+      "net": "os decoded",
+      "from": "osdecode.decoded",
+      "to": "fsm.decoded",
+      "width": 10,
+      "kind": "context",
+      "points": [
+        [
+          1190,
+          2280
+        ],
+        [
+          1220,
+          2280
+        ],
+        [
+          1220,
+          2130
+        ],
+        [
+          1730,
+          2130
+        ],
+        [
+          1730,
+          2140
+        ],
+        [
+          1750,
+          2140
+        ],
+        [
+          1750,
+          2230
+        ],
+        [
+          1840,
+          2230
+        ]
+      ]
+    },
+    {
+      "net": "os decoded",
+      "from": "osdecode.decoded",
+      "to": "mapreg.decoded",
+      "width": 10,
+      "kind": "context",
+      "points": [
+        [
+          1190,
+          2280
+        ],
+        [
+          1220,
+          2280
+        ],
+        [
+          1220,
+          2880
+        ],
+        [
+          2010,
+          2880
+        ],
+        [
+          2010,
+          2860
+        ],
+        [
+          2520,
+          2860
+        ],
+        [
+          2520,
+          2460
+        ],
+        [
+          2940,
+          2460
+        ],
+        [
+          2940,
+          2490
+        ]
+      ]
+    },
+    {
+      "net": "os decoded",
+      "from": "osdecode.decoded",
+      "to": "osio.decoded",
+      "width": 10,
+      "kind": "context",
+      "points": [
+        [
+          1190,
+          2280
+        ],
+        [
+          1230,
+          2280
+        ],
+        [
+          1230,
+          2050
+        ],
+        [
+          2940,
+          2050
+        ],
+        [
+          2940,
+          2160
+        ]
+      ]
+    },
+    {
+      "net": "IO result",
+      "from": "osio.result",
+      "to": "fsm.io_result",
+      "width": 37,
+      "kind": "context",
+      "points": [
+        [
+          3040,
+          2390
+        ],
+        [
+          3040,
+          2450
+        ],
+        [
+          2490,
+          2450
+        ],
+        [
+          2490,
+          2580
+        ],
+        [
+          2500,
+          2580
+        ],
+        [
+          2500,
+          2800
+        ],
+        [
+          2460,
+          2800
+        ]
+      ]
+    }
+  ],
+  "source": "processor/Processor_home_testing/integrated.v e módulos instanciados",
+  "note": "Conexões ramificadas compartilham nome de rede; grupos de portas relacionados preservam nomes e larguras nos terminais."
+}

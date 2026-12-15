@@ -7,5 +7,6 @@
 
 - 05-entrega-sem-testes/: redução do pacote para construção, programação e demonstração, sem infraestrutura de testes.
 - [06-apresentacao/entrega/](06-apresentacao/entrega/): apresentação e apoio em HTML; PDF somente dos 24 slides principais.
+- [08-relatorio-final/](08-relatorio-final/README.md): relatório LaTeX do microOS, PDF, rastreabilidade PC4 e site complementar do datapath.
 
 A entrega para construir e demonstrar fica em projeto_final/README.md, na raiz do repositório. A sequência dos marcos técnicos está em versoes/README.md. Arquivos de desenvolvimento e relatórios não participam da execução nas placas.
