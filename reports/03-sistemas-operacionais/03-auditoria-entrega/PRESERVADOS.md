@@ -16,8 +16,8 @@ Os caminhos existentes foram mantidos para evitar romper scripts. O inventário 
 
 Checkpoints externos anteriores registrados na memória:
 
-- D:/LocalVSCodes/_checkpoints/cminus_compiler/2026-11-02_205147_shell-cooperativa-validada (workspace anterior).
-- D:/LocalVSCodes/_checkpoints/cminus_compiler/2026-11-02_preemptivo-primeiro-lote-fontes-imagem (parcial, primeiro lote físico).
-- D:/LocalVSCodes/_checkpoints/cminus_compiler/2026-11-03_auditoria_200427 (workspace anterior a esta auditoria; manifesto e10805entradas verificadas).
+- D:/LocalVSCodes/cminus_compiler/.local/checkpoints/cminus_compiler/2026-11-02_205147_shell-cooperativa-validada (workspace anterior).
+- D:/LocalVSCodes/cminus_compiler/.local/checkpoints/cminus_compiler/2026-11-02_preemptivo-primeiro-lote-fontes-imagem (parcial, primeiro lote físico).
+- D:/LocalVSCodes/cminus_compiler/.local/checkpoints/cminus_compiler/2026-11-03_auditoria_200427 (workspace anterior a esta auditoria; manifesto e10805entradas verificadas).
 
 Não restaurar por cima do workspace. Extrair em diretório vazio e conferir os hashes. Nenhum checkpoint contém EEPROM física ou estado vivo da FPGA. O checkpoint desta auditoria exclui reference/ e um lock ativo documentado.

@@ -280,7 +280,7 @@ Nenhum upload/ensaiofisico da shell foi executado pelo agente.
 **Antes:** o funcionamento aprovado estava no worktree com muitas alteracoes
 locais, alem de imagens geradas e ferramentas ignoradas pelo Git. Um commit
 isolado nao representaria essa versao inteira. **Agora:** existe checkpoint
-verificado em `D:/LocalVSCodes/_checkpoints/cminus_compiler/2026-11-02_205147_shell-cooperativa-validada/`:
+verificado em `D:/LocalVSCodes/cminus_compiler/.local/checkpoints/cminus_compiler/2026-11-02_205147_shell-cooperativa-validada/`:
 `workspace.zip`, `manifest.json` e instrucoes de retorno em `README.md`.
 9685 arquivos,436858818 bytes ZIP; todos os hashes das entradas conferidos.
 Inclui Git/alteracoes locais/imagens/ferramentas, sem acessar reference/ e sem
@@ -493,7 +493,7 @@ a propria implementacao como revisao independente; depois foi encerrado.
 
 Antes de editar foi preservado checkpoint **parcial** das fontes/catalogo/
 MIF/SOF do primeiro lote, em
-`D:/LocalVSCodes/_checkpoints/cminus_compiler/2026-11-02_preemptivo-primeiro-lote-fontes-imagem/`.
+`D:/LocalVSCodes/cminus_compiler/.local/checkpoints/cminus_compiler/2026-11-02_preemptivo-primeiro-lote-fontes-imagem/`.
 Seus40hashes originais foram conferidos. O backup completo cooperativo
 continua separado; nenhum deles captura o conteudo fisico da EEPROM.
 

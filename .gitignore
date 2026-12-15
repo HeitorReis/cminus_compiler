@@ -118,7 +118,19 @@ entrega1
 !/processor/Processor_home_testing/PreemptOS*.qpf
 !/processor/Processor_home_testing/PreemptOS*.qsf
 **/__pycache__/
+/.local/
 !/processor/Processor_home_testing/SoftwareOS*.v
 !/processor/Processor_home_testing/SoftwareOS*.qpf
 !/processor/Processor_home_testing/SoftwareOS*.qsf
 !/processor/Processor_home_testing/SoftwareOS*.sdc
+
+# Builds locais da entrega; preservar fontes, MIFs e programacao_original/.
+/projeto_final/build/
+/projeto_final/compiler/build/
+/projeto_final/compiler/bin/
+/projeto_final/processor/Processor_home_testing/db/
+/projeto_final/processor/Processor_home_testing/incremental_db/
+/projeto_final/processor/Processor_home_testing/preempt_os_ep4ce10_output/
+# Cadeia local do Programmer, com caminho absoluto desta maquina.
+/projeto_final/processor/Processor_home_testing/Chain1.cdf
+/projeto_final/processor/Processor_home_testing/*.qws

@@ -54,6 +54,11 @@ Ao pesquisar o repositório, exclua `reference/` por padrão.
 
 - Preserve mudanças existentes no worktree; inspecione `git status` e diffs
   relevantes antes de editar arquivos já modificados.
+- Mantenha arquivos de trabalho dentro deste projeto. `D:/LocalVSCodes/` é
+  somente o diretório que reúne projetos: não crie scripts, logs, builds,
+  cópias de auditoria ou checkpoints diretamente nele. Use `.local/` para
+  artefatos locais e checkpoints, excluindo essa pasta de novos backups;
+  mantenha entregas e registros duráveis nos caminhos canônicos.
 - Considere o código e os testes atuais como fonte de verdade. Documentação e
   memória devem acompanhar o comportamento comprovado, não substituí-lo.
 - Diferencie fontes editáveis de arquivos gerados. Não corrija a origem de um

@@ -4,7 +4,7 @@ Origem: transcricao do usuario recebida em2026-11-02. O agente nao realizou
 upload nem operou as placas. Imagem anterior a inclusao de `run auto`:
 kernel8186/8192, catalogo10, firmware20820flash/1351SRAM.
 Checkpoint parcial de fontes/MIF/catalogo/SOF em
-`D:/LocalVSCodes/_checkpoints/cminus_compiler/2026-11-02_preemptivo-primeiro-lote-fontes-imagem/`.
+`D:/LocalVSCodes/cminus_compiler/.local/checkpoints/cminus_compiler/2026-11-02_preemptivo-primeiro-lote-fontes-imagem/`.
 Esse checkpoint nao substitui o backup completo cooperativo.
 
 ## Resultado observado

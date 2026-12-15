@@ -10,7 +10,7 @@ funciona somente como terminal. Nao e um SO Python nem escalonador RTL.
 
 ## Checkpoint anterior
 
-`D:/LocalVSCodes/_checkpoints/cminus_compiler/2026-11-02_205147_shell-cooperativa-validada/`
+`D:/LocalVSCodes/cminus_compiler/.local/checkpoints/cminus_compiler/2026-11-02_205147_shell-cooperativa-validada/`
 contem workspace.zip/manifest.json/README.md:9685arquivos,816135401bytes
 originais,436858818bytesZIP, SHA256
 `d8a23e9bd90af83ac1f96e76d5012bd7197e6ec493271b0521146829cc0c53e5`.

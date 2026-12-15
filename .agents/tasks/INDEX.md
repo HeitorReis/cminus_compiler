@@ -8,5 +8,5 @@ Consulte somente ao retomar ou planejar trabalho persistente. O pedido atual pre
 | [02-microos-cooperativo](02-microos-cooperativo.md) | done | 2026-11-03 | Baseline C-minus preservado em versoes/02; suporte compartilhado em target; pendências físicas seguem tarefa03. |
 | [03-microos-preemptivo](03-microos-preemptivo.md) | active | 2026-11-04 | Perfil atual20imagens; pendências físicas/serial; mapa virtual0 futuro; perguntar ao professor sobre BIOS e programas/arquivos no mesmo armazenamento, sem implementação. |
 | [04-auditoria-entrega](04-auditoria-entrega.md) | done | 2026-11-03 | Primeira entrega autocontida e validação isolada; manifestos históricos em reports/03-sistemas-operacionais/03-auditoria-entrega. |
-| [05-limpeza-organizacao](05-limpeza-organizacao.md) | done | 2026-11-03 | Limpeza posterior, versões numeradas e relatórios por disciplina;60+71testes e assemblerPASS. |
+| [05-limpeza-organizacao](05-limpeza-organizacao.md) | done | 2026-11-20 | Versões e relatórios organizados; artefatos externos recolhidos para .local/,556arquivos SHA256 conferidos; LocalVSCodes somente com projetos. |
 | [06-entrega-sem-testes](06-entrega-sem-testes.md) | done | 2026-11-03 | Entrega reduzida a91arquivos; sem testes/simuladores/evidências; build isolado aprovado. |

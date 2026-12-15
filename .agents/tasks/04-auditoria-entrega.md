@@ -2,14 +2,14 @@
 title: Auditoria e entrega acadêmica autocontida
 status: done
 created: 2026-11-03
-last_updated: 2026-11-03
+last_updated: 2026-11-20
 ---
 
 # Primeira auditoria da entrega
 
 Registro desta primeira etapa. A organização atual e a limpeza posterior estão na tarefa05; caminhos antigos nos manifestos preservam a rastreabilidade.
 
-Checkpoint prévio verificado: D:/LocalVSCodes/_checkpoints/cminus_compiler/2026-11-03_auditoria_200427. ZIP10805entradas SHA256; reference preservada sem exploração e fora ZIP; um lock Quartus ativo não capturado. Git e mudanças locais incluídos. Restaurar em pasta vazia.
+Checkpoint prévio verificado: D:/LocalVSCodes/cminus_compiler/.local/checkpoints/cminus_compiler/2026-11-03_auditoria_200427. ZIP10805entradas SHA256; reference preservada sem exploração e fora ZIP; um lock Quartus ativo não capturado. Git e mudanças locais incluídos. Restaurar em pasta vazia.
 
 Entrega em projeto_final/README.md. Inventário por arquivo, exclusões e hashes em reports/03-sistemas-operacionais/03-auditoria-entrega/. Somente46caches Python comprovados removidos; baselines/checkpoints permanecem nos caminhos originais para não romper referências. Usuário tinha alterações de debriefing/figuras, preservadas. Nenhum commit/push/upload.
 

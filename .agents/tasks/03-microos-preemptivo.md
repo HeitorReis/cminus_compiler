@@ -2,7 +2,7 @@
 title: Dez programas no Arduino, microOS C-minus preemptivo na FPGA
 status: active
 created: 2026-11-02
-last_updated: 2026-11-04
+last_updated: 2026-11-20
 ---
 
 ## Objetivo e divisao obrigatoria
@@ -14,7 +14,7 @@ serve de terminal durante a operacao. Nao delegar interpretacao ao Arduino.
 
 ## Backup antes de editar
 
-`D:/LocalVSCodes/_checkpoints/cminus_compiler/2026-11-02_205147_shell-cooperativa-validada/`
+`D:/LocalVSCodes/cminus_compiler/.local/checkpoints/cminus_compiler/2026-11-02_205147_shell-cooperativa-validada/`
 contem ZIP, manifesto e README de retorno. 9685 arquivos; ZIP436858818 bytes;
 SHA256 `d8a23e9bd90af83ac1f96e76d5012bd7197e6ec493271b0521146829cc0c53e5`.
 Todos os hashes internos verificados. Inclui Git, dirty/untracked, imagens e
@@ -38,7 +38,7 @@ A primeira tentativa de snapshot anterior falhou em lock: nao e checkpoint valid
   quebrando palavras. Ainda nao corrigido. Nao confundir com calculo incorreto.
 - Antes de alterar foi salvo checkpoint PARCIAL de fontes/SDC/QSF/QPF/MIF/
   catalogo/sketch/SOF do primeiro lote,40 hashes verificados, em
-  D:/LocalVSCodes/_checkpoints/cminus_compiler/2026-11-02_preemptivo-primeiro-lote-fontes-imagem/.
+  D:/LocalVSCodes/cminus_compiler/.local/checkpoints/cminus_compiler/2026-11-02_preemptivo-primeiro-lote-fontes-imagem/.
   Nao inclui workspace completo,Git ou EEPROM; backup completo anterior segue acima.
 
 ## Implementacao atual

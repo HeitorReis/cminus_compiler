@@ -1,0 +1,273 @@
+{
+  "date": "2026-11-20",
+  "base": "D:\\LocalVSCodes",
+  "project": "D:\\LocalVSCodes\\cminus_compiler",
+  "untouched_projects": [
+    "3ds-linuxed",
+    "CV_generation",
+    "FRAI-project",
+    "OS_codes",
+    "PROJETOS",
+    "RPG_AI",
+    "TimeLapse",
+    "alginate-bead-simulator",
+    "archive_emma",
+    "audio_transcrpt",
+    "cminus_compiler",
+    "emma-flutter",
+    "hello-code",
+    "judge_PAA",
+    "modeloEmmaSiteLuisa",
+    "pec_projeto_em",
+    "portfolio",
+    "print3d",
+    "rea"
+  ],
+  "items": [
+    {
+      "source": "D:\\LocalVSCodes\\_checkpoints",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\checkpoints",
+      "file_count": 24,
+      "bytes": 1832860268,
+      "tree_sha256": "4ae87bd1999601ebd6f6fe12c4fce5d7630dbc5a95c82a6f873d72eec35befd5"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\_auditoria_arduino_build",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\auditorias\\_auditoria_arduino_build",
+      "file_count": 71,
+      "bytes": 1503154,
+      "tree_sha256": "b1580db57102cb3a2131ded1b5558b3346895fcf0129ad838fec72cf230dbe5b"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\_auditoria_isolada_20261103",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\auditorias\\_auditoria_isolada_20261103",
+      "file_count": 324,
+      "bytes": 21283564,
+      "tree_sha256": "c71455d9849cbc8b156f0a88f22a14c70784dde5de714b0258e20ab4b9ca2096"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\_entrega_sem_testes_20261103",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\auditorias\\_entrega_sem_testes_20261103",
+      "file_count": 109,
+      "bytes": 2261421,
+      "tree_sha256": "13ad244b2e38e2d51495a38076ec1da2beec290f4d06699e25f16f2d324bc5d9"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\auditoria-checkpoint.txt",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\auditoria-checkpoint.txt",
+      "file_count": 1,
+      "bytes": 72,
+      "tree_sha256": "a453674a674260e224d77ad084db0886a7192206a176c12ecc2492034abcf7c4"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\auditoria-organizacao.md",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\auditoria-organizacao.md",
+      "file_count": 1,
+      "bytes": 10354,
+      "tree_sha256": "46a84aa5859920b2b142d5ab6616c2274e8fcf38f4b3004cff4de3fe0ca059a9"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\check-preservation.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\check-preservation.py",
+      "file_count": 1,
+      "bytes": 834,
+      "tree_sha256": "80ba9683435437608b02dfc72a87140c2865f5cb66e887853548a451fe2dd801"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\checkpoint-auditoria.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\checkpoint-auditoria.py",
+      "file_count": 1,
+      "bytes": 1532,
+      "tree_sha256": "8d027e43644c6679bd5734302030c9baa6c2d0a4beb82d0c9ca18afd1820f613"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\checkpoint-delivery-only.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\checkpoint-delivery-only.py",
+      "file_count": 1,
+      "bytes": 918,
+      "tree_sha256": "ab92cd2c8bf49341ebd7ecc9138d15fa705d11181cd2e2de0af3db235f44515e"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\close-auditoria.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\close-auditoria.py",
+      "file_count": 1,
+      "bytes": 2603,
+      "tree_sha256": "e3ac7aa7d6dc1bf988730a1f3f24206f5cbc00d19fa59a8ba83fabfdc8bc8ddf"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\close-cleanup.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\close-cleanup.py",
+      "file_count": 1,
+      "bytes": 6182,
+      "tree_sha256": "9586798047040e508af9f879f810934197454029df8687a90ac45d84e7f5edfa"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\correct-package.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\correct-package.py",
+      "file_count": 1,
+      "bytes": 931,
+      "tree_sha256": "38de3e9f42ccc7cea73c374a62c002541f0eb9eb23e8c4e06e04335972bb91a0"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\entrega-sem-testes-checkpoint.txt",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\entrega-sem-testes-checkpoint.txt",
+      "file_count": 1,
+      "bytes": 81,
+      "tree_sha256": "8320476792b3cc3762c9b19b3ba4d6f96e103d9a1b4b9c9270443822dd6b5c07"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\execute-cleanup.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\execute-cleanup.py",
+      "file_count": 1,
+      "bytes": 4679,
+      "tree_sha256": "33152d7b0b8ed28df31de6007b08a9708954cb3b71474d11c820f014003cdabf"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\finish-cleanup-docs.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\finish-cleanup-docs.py",
+      "file_count": 1,
+      "bytes": 2309,
+      "tree_sha256": "7d2f73098a5be5b6df80023be00e751044df9c8c27f3c496e8dbae626b0f8b20"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\finish-delivery-no-tests.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\finish-delivery-no-tests.py",
+      "file_count": 1,
+      "bytes": 5399,
+      "tree_sha256": "4b76e3537c2e7e1eb53be3b5ed61d6a069a866d21ae748ce54b2f428303f9448"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\finish-package.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\finish-package.py",
+      "file_count": 1,
+      "bytes": 759,
+      "tree_sha256": "e09df0034d582339469e01987b86d65bf9b5e3d51506898c5146d3b1c99453d3"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\inventory-auditoria.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\inventory-auditoria.py",
+      "file_count": 1,
+      "bytes": 2970,
+      "tree_sha256": "db9b00b793a23435af0ce0130a181e641a57ce25cd0f87f128c41bd25e1ef2b0"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\limpeza-profissional-plan.json",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\limpeza-profissional-plan.json",
+      "file_count": 1,
+      "bytes": 1193635,
+      "tree_sha256": "62152f1eef420bfb5e6cb3d1c464d17cad7f5749126ebba4bb8ffeedb3e51427"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\organize-docs.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\organize-docs.py",
+      "file_count": 1,
+      "bytes": 8946,
+      "tree_sha256": "e31bae2047fbc119d9c2783ca739e504ed795c9862f97a0cdc9e31801bfb17de"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\package-auditoria.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\package-auditoria.py",
+      "file_count": 1,
+      "bytes": 2801,
+      "tree_sha256": "3a386d51691e70673e798a45ff3333339580c9b21fd1ca1c31babc1fe03e516a"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\plan-cleanup.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\plan-cleanup.py",
+      "file_count": 1,
+      "bytes": 5951,
+      "tree_sha256": "41664a943bebd54dddbc1c8ab23e2fa562bb35e78fe185ebe6eccc1670c2c21d"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\post-cleanup.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\post-cleanup.py",
+      "file_count": 1,
+      "bytes": 3913,
+      "tree_sha256": "42bf1de0dca46fa777554fab059c64534b9fb9ccfdc83d196b385dd83cb0e1cf"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\prune-delivery-tests.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\prune-delivery-tests.py",
+      "file_count": 1,
+      "bytes": 4944,
+      "tree_sha256": "bf89cce55919b49448e1bfff9d3c8de316812c507fa049089ef575185e319e53"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\quartus-auditoria.log",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\quartus-auditoria.log",
+      "file_count": 1,
+      "bytes": 54834,
+      "tree_sha256": "9fcd29856b431dd870179ee2c4e2e9e29d30acb68dcc9eb1dfe3be52de7b2597"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\refine-package.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\refine-package.py",
+      "file_count": 1,
+      "bytes": 1524,
+      "tree_sha256": "d6cf0df897856d83542e5fec31fec5dcfe1c2ffd710c1781b42df653380ef9a0"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\rtl-auditoria.log",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\rtl-auditoria.log",
+      "file_count": 1,
+      "bytes": 3758,
+      "tree_sha256": "1e4f6bbedd79672461ebc8a7c4f0ca3076a2dd89439c6c6acf0050c4b0dc17b0"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\rtl-interativo-auditoria.log",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\rtl-interativo-auditoria.log",
+      "file_count": 1,
+      "bytes": 3757,
+      "tree_sha256": "45e624657a885813fd3b453e2d91a125ff46176846d67c40681814b3592379f4"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\sync-auditoria.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\sync-auditoria.py",
+      "file_count": 1,
+      "bytes": 1371,
+      "tree_sha256": "66e6726501dc9b7dc43741f2b965d361c8a9a4e62916937ef4f21c817f7a1528"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\timing-auditoria.log",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\timing-auditoria.log",
+      "file_count": 1,
+      "bytes": 2297,
+      "tree_sha256": "110fafdb6552a125278e07d1e8ae3e7a92233222e45065abd32875caad301493"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\verify-cleanup.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\verify-cleanup.py",
+      "file_count": 1,
+      "bytes": 1853,
+      "tree_sha256": "8285bb5dca3f9c997fd30c898288ceeb0481ec0302ec84284ac9dab5eaca1b6a"
+    },
+    {
+      "source": "D:\\LocalVSCodes\\verify-package.py",
+      "destination": "D:\\LocalVSCodes\\cminus_compiler\\.local\\historico-organizacao\\verify-package.py",
+      "file_count": 1,
+      "bytes": 1532,
+      "tree_sha256": "ad449820af63d08ba810811449e462a5d434d3e3f6b9a4e4cf12448f98aa6261"
+    }
+  ],
+  "verified": {
+    "files": 556,
+    "sha256": "PASS",
+    "root_files_remaining": 0,
+    "other_project_directories": "unchanged"
+  },
+  "documentation_updated": [
+    ".agents/tasks/02-microos-cooperativo.md",
+    ".agents/tasks/03-microos-preemptivo.md",
+    ".agents/tasks/04-auditoria-entrega.md",
+    ".agents/tasks/05-limpeza-organizacao.md",
+    "operating_system/preempt/CONTRACT.md",
+    "operating_system/preempt/README.md",
+    "reports/03-sistemas-operacionais/02-evolucao-cminus/evidencias/2026-11-02-preemptiva-fisica-primeiro-lote.md",
+    "reports/03-sistemas-operacionais/02-evolucao-cminus/relatorio-correcao-arquitetura.md",
+    "reports/03-sistemas-operacionais/03-auditoria-entrega/PRESERVADOS.md",
+    "reports/03-sistemas-operacionais/03-auditoria-entrega/README.md",
+    "reports/03-sistemas-operacionais/03-auditoria-entrega/checkpoint.txt",
+    "reports/03-sistemas-operacionais/04-limpeza-definitiva/README.md",
+    "reports/03-sistemas-operacionais/05-entrega-sem-testes/README.md"
+  ]
+}

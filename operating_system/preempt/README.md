@@ -22,7 +22,7 @@ continua em [target/](../target/README.md), sem trocar suas fontes ou firmware.
 ## Versao salva para retorno
 
 Checkpoint anterior a estas alteracoes:
-`D:/LocalVSCodes/_checkpoints/cminus_compiler/2026-11-02_205147_shell-cooperativa-validada/`.
+`D:/LocalVSCodes/cminus_compiler/.local/checkpoints/cminus_compiler/2026-11-02_205147_shell-cooperativa-validada/`.
 Contem `workspace.zip`, `manifest.json` e `README.md` com restauracao.
 Inclui as mudancas locais, fontes, Git, ferramentas e imagens existentes:
 9685 arquivos, ZIP de 436858818 bytes, entradas verificadas por SHA256.
@@ -31,7 +31,7 @@ e locks temporarios Quartus ficaram fora. Restaurar em outra pasta vazia.
 
 O primeiro lote preemptivo interativo tambem foi preservado antes desta
 atualizacao, em checkpoint **parcial** de fontes/catalogo/MIF/SOF:
-`D:/LocalVSCodes/_checkpoints/cminus_compiler/2026-11-02_preemptivo-primeiro-lote-fontes-imagem/`.
+`D:/LocalVSCodes/cminus_compiler/.local/checkpoints/cminus_compiler/2026-11-02_preemptivo-primeiro-lote-fontes-imagem/`.
 Seus40 hashes foram verificados; nao inclui Git/workspace completo ou EEPROM.
 
 ## Arquivos a carregar

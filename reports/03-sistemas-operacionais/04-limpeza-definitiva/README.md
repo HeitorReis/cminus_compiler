@@ -2,7 +2,7 @@
 
 Excluídos3404arquivos (302.93MiB) nesta etapa, além dos46caches da primeira auditoria. Movidos208arquivos. operacoes.json registra caminho, motivo, tamanho e hash de cada exclusão, além do mapa completo de movimentações.
 
-Checkpoint recuperável: D:\LocalVSCodes\_checkpoints\cminus_compiler\2026-11-03_auditoria_204439.10949entradas ZIP verificadas por SHA256, incluindo alterações locais e projeto_final. reference/ ficou preservada no lugar sem exploração e fora do ZIP; um lock ativo Quartus não foi copiado. Restaurar em diretório vazio. Git e backups não foram reescritos.
+Checkpoint recuperável: D:\LocalVSCodes\cminus_compiler\.local\checkpoints\cminus_compiler\2026-11-03_auditoria_204439.10949entradas ZIP verificadas por SHA256, incluindo alterações locais e projeto_final. reference/ ficou preservada no lugar sem exploração e fora do ZIP; um lock ativo Quartus não foi copiado. Restaurar em diretório vazio. Git e backups não foram reescritos.
 
 Removidos: implementação descontinuada de SO/serviços/arquivos no PC, seus testes e firmware/HDL exclusivos; produtos de compilação e simulação antigos; caches de instalação já instalada; tentativa de fit reprovada. Mantidos: compiler/codegen Python, modelos de instruções e periféricos target/preempt e bibliotecas compartilhadas que suportam o SO C-minus. Compatibilidade de encoding microos=True no compilador permanece coberta por testes; retirá-la seria alteração funcional adicional, não exclusão de diretórios.
 
