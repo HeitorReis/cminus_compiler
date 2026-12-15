@@ -11,131 +11,81 @@ enum : uint8_t { OP_INPUT = 1, OP_OUTPUT = 2, OP_READBLOCK = 3, OP_WRITEBLOCK = 
 // Resultados: 0 sucesso, -5 falha de entrada/saída, -16 ocupado, -22 argumento inválido.
 enum : int32_t { STATUS_OK = 0, STATUS_EIO = -5, STATUS_EBUSY = -16, STATUS_EINVAL = -22 };
 const uint8_t CS_PIN = 10;
+const uint8_t HEADER_SIZE = 8;
 const uint16_t PAYLOAD_SIZE = 448; // Sete blocos de 64 bytes.
+const uint16_t VOLUME_SIZE = HEADER_SIZE + PAYLOAD_SIZE;
+const uint8_t DISK_VERSION = 2;
 
 struct Disk {
-  // A EEPROM tem dois bancos de 512 bytes; um preserva os dados enquanto o outro é gravado.
-  // Cabeçalho: byte 0 marca a validade, 1..2 guardam 'C' e 'B', 3 guarda a versão 1.
-  // Bytes 4..5 guardam o número da gravação; 6..7 são reservados; 8..455 guardam os dados.
-  enum Phase : uint8_t { IDLE, SNAPSHOT, INVALIDATE, CHECK_INVALID, BODY, VERIFY, PUBLISH, CONFIRM };
-  uint8_t image[PAYLOAD_SIZE];
-  int8_t active = -1; // -1 indica que nenhum banco está montado.
-  uint8_t target = 0;
-  uint16_t sequence = 0; // Número da gravação no banco ativo; volta a zero após 65535.
-  uint16_t nextSequence = 0;
-  uint16_t offset = 0; // Próximo byte a copiar, gravar ou conferir na etapa atual.
+  // Área fixa: cabeçalho nos bytes 0..7 e sete blocos nos bytes 8..455.
+  // O cabeçalho contém A5 'C' 'B' 02; os bytes 4..7 ficam reservados.
+  // IDLE aguarda pedidos; WRITE grava um bloco; FORMAT apaga os dados e recria o cabeçalho.
+  enum Phase : uint8_t { IDLE, WRITE, FORMAT };
+  uint8_t data[64]; // Preserva o bloco enquanto outras requisições chegam pelo SPI.
+  uint16_t address = 0;
+  uint16_t offset = 0;
   Phase phase = IDLE; // IDLE indica que não há gravação em andamento.
+  bool mounted = false; // true indica cabeçalho reconhecido e armazenamento disponível.
+  bool waiting = false; // O byte do passo anterior precisa terminar de gravar e ser conferido.
+  uint8_t expectedByte = 0;
   bool completed = false; // true indica que o resultado da gravação já pode ser enviado.
-  bool formatting = false; // true apaga os dados; false altera apenas um bloco.
-  uint8_t modifiedBlock = 0;
   int32_t result = STATUS_OK;
 
-  uint16_t read16(uint16_t address) const {
-    return uint16_t(EEPROM.read(address)) | (uint16_t(EEPROM.read(address + 1)) << 8);
-  }
-
-  bool valid(uint8_t bank) const {
-    uint16_t base = uint16_t(bank) * 512;
-    // 0xA5 marca um banco utilizável; 'C' e 'B' identificam o formato; 1 é sua versão.
-    return EEPROM.read(base) == 0xA5 && EEPROM.read(base + 1) == 'C' &&
-           EEPROM.read(base + 2) == 'B' && EEPROM.read(base + 3) == 1;
-  }
-
   void mount() {
-    active = -1;
-    sequence = 0;
-    bool a = valid(0), b = valid(1);
-    if (a && b) {
-      sequence = read16(516); // 516 = início do banco 1 (512) + posição do número da gravação (4).
-      uint16_t delta = uint16_t(read16(516) - read16(4));
-      // Diferença de 32768 (0x8000): a volta do contador impede saber qual gravação é mais recente.
-      if (delta == 0x8000) return;
-      if (delta == 0) { // Mesmo número de gravação exige dados iguais nos dois bancos.
-        for (uint16_t i = 8; i < 456; ++i)
-          if (EEPROM.read(i) != EEPROM.read(512 + i)) return;
-      }
-      active = (delta != 0 && delta < 0x8000) ? 1 : 0; // Seleciona o banco mais novo, considerando a volta da sequência a zero.
-    } else if (a || b) active = b ? 1 : 0;
-    if (active >= 0) sequence = read16(uint16_t(active) * 512 + 4);
+    // 0xA5 marca um volume utilizável; 'C' 'B' e versão 2 identificam este formato.
+    mounted = EEPROM.read(0) == 0xA5 && EEPROM.read(1) == 'C' &&
+              EEPROM.read(2) == 'B' && EEPROM.read(3) == DISK_VERSION;
   }
 
   bool busy() const { return phase != IDLE; }
 
-  uint8_t expected(uint16_t index) const {
-    switch (index) {
-      case 0: return 0xA5;
-      case 1: return 'C';
-      case 2: return 'B';
-      case 3: return 1;
-      case 4: return uint8_t(nextSequence);
-      case 5: return uint8_t(nextSequence >> 8);
-      case 6: case 7: return 0; // Opções reservadas para adições futuras
-      default: return image[index - 8];
-    }
-  }
-
-  void start(bool format, uint8_t block, const uint8_t *data) {
-    target = active < 0 ? 0 : uint8_t(1 - active); // Grava no outro banco e preserva a cópia atual.
-    nextSequence = uint16_t(sequence + 1);
-    formatting = format;
-    modifiedBlock = block;
-    if (!format) memcpy(image + uint16_t(block) * 64, data, 64);
+  void start(bool format, uint8_t block, const uint8_t *bytes) {
+    phase = format ? FORMAT : WRITE;
+    if (format) mounted = false;
+    else memcpy(data, bytes, sizeof(data));
+    address = HEADER_SIZE + uint16_t(block) * 64;
     offset = 0;
+    waiting = false;
     completed = false;
-    phase = SNAPSHOT;
   }
 
   void finish(int32_t status) {
+    if (phase == FORMAT) mounted = status == STATUS_OK;
+    else if (status != STATUS_OK) mounted = false;
     result = status;
     completed = true;
     phase = IDLE; // Sem gravação em andamento.
   }
 
+  uint16_t location() const {
+    if (phase == WRITE) return address + offset;
+    // A formatação invalida o byte 0 primeiro e só o publica novamente no último passo.
+    return offset == VOLUME_SIZE ? 0 : offset;
+  }
+
   void step() {
     if (!busy() || !eeprom_is_ready()) return;
-    uint16_t base = uint16_t(target) * 512;
-    switch (phase) {
-      case SNAPSHOT: // Prepara a cópia dos dados em memória.
-        // Copia até 8 bytes por passo para continuar atendendo o SPI e o terminal.
-        for (uint8_t i = 0; i < 8 && offset < PAYLOAD_SIZE; ++i, ++offset) {
-          if (formatting) image[offset] = 0;
-          else if (offset / 64 != modifiedBlock) // Preserva os outros blocos de 64 bytes.
-            image[offset] = EEPROM.read(uint16_t(active) * 512 + 8 + offset);
-        }
-        if (offset == PAYLOAD_SIZE) phase = INVALIDATE;
-        break;
-      case INVALIDATE: // Retira a validade do banco que será gravado.
-        EEPROM.update(base, 0);
-        phase = CHECK_INVALID;
-        break;
-      case CHECK_INVALID: // Confirma que o banco foi invalidado.
-        if (EEPROM.read(base) != 0) { finish(STATUS_EIO); break; } // Zero marca o banco como inválido durante a gravação.
-        offset = 1;
-        phase = BODY;
-        break;
-      case BODY: // Grava cabeçalho e dados.
-        EEPROM.update(base + offset, expected(offset));
-        if (++offset == 456) { offset = 1; phase = VERIFY; } // Cabeçalho de 8 bytes + 448 bytes de dados.
-        break;
-      case VERIFY:
-        // Confere os bytes 1..455, até 8 por passo; publica a validade no byte 0 depois.
-        for (uint8_t i = 0; i < 8 && offset < 456; ++i, ++offset) {
-          if (EEPROM.read(base + offset) != expected(offset)) { finish(STATUS_EIO); return; }
-        }
-        if (offset == 456) phase = PUBLISH;
-        break;
-      case PUBLISH: // Marca o novo banco como válido.
-        EEPROM.update(base, 0xA5);
-        phase = CONFIRM;
-        break;
-      case CONFIRM: // Confirma a validade antes de trocar o banco ativo.
-        if (EEPROM.read(base) != 0xA5) { finish(STATUS_EIO); break; }
-        active = int8_t(target);
-        sequence = nextSequence;
-        finish(STATUS_OK);
-        break;
-      default: break;
+    if (waiting) {
+      if (EEPROM.read(location()) != expectedByte) { finish(STATUS_EIO); return; }
+      waiting = false;
+      // A formatação inclui uma segunda escrita no byte 0 para publicar a validade.
+      uint16_t length = phase == WRITE ? 64 : VOLUME_SIZE + 1;
+      if (++offset == length) { finish(STATUS_OK); return; }
     }
+    if (phase == WRITE) expectedByte = data[offset];
+    else {
+      switch (offset) {
+        case 1: expectedByte = 'C'; break;
+        case 2: expectedByte = 'B'; break;
+        case 3: expectedByte = DISK_VERSION; break;
+        case 4: case 5: case 6: case 7:
+          expectedByte = 0; break; // Opções reservadas para adições futuras
+        default: expectedByte = offset == VOLUME_SIZE ? 0xA5 : 0;
+      }
+    }
+    // Grava um byte por passo para continuar atendendo o SPI e o terminal.
+    EEPROM.update(location(), expectedByte);
+    waiting = true;
   }
 };
 
@@ -278,9 +228,9 @@ struct Device {
       // Blocos válidos da EEPROM: 0..6; cada valor gravado deve caber em um byte.
       if ((op != OP_FORMAT && arg >= 7) || (op == OP_WRITEBLOCK && badByte)) r.status = STATUS_EINVAL;
       else if (disk.busy()) r.status = STATUS_EBUSY;
-      else if (op != OP_FORMAT && disk.active < 0) r.status = STATUS_EIO;
+      else if (op != OP_FORMAT && !disk.mounted) r.status = STATUS_EIO;
       else if (op == OP_READBLOCK) {
-        uint16_t base = uint16_t(disk.active) * 512 + 8 + uint16_t(arg) * 64;
+        uint16_t base = HEADER_SIZE + uint16_t(arg) * 64;
         for (uint8_t i = 0; i < 64; ++i) r.data[i] = EEPROM.read(base + i);
       } else {
         disk.start(op == OP_FORMAT, uint8_t(arg), writeData);

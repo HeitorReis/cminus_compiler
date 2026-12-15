@@ -144,6 +144,8 @@ com nome literal `*`; não significa remover todos.
 Lê o bloco de metadados, valida entradas, nomes e tamanhos e disponibiliza o
 volume quando consistente. A shell já tenta montar no boot. `mount` não
 formata nem cria arquivos, e não recebe `/dev/...` ou ponto de montagem.
+O Arduino reconhece o cabeçalho EEPROM da área fixa, versão2. Volumes antigos
+de dois bancos precisam da conversão descrita no README; `mount` não os converte.
 
 ### `format`
 
@@ -151,7 +153,9 @@ formata nem cria arquivos, e não recebe `/dev/...` ou ponto de montagem.
 Apaga os arquivos do volume e reinicializa seus metadados. Não apaga o catálogo
 de programas na flash, não muda o firmware e não reinicia os processos.
 Não há `format 12345`: confirmação é uma segunda linha, após o pedido.
-Não é necessário formatar ao atualizar o firmware ou o SOF.
+Atualizações com o mesmo formato não exigem formatação. Ao migrar do formato
+de dois bancos para a área fixa, preserve e converta o dump conforme o README.
+Escritas agora alteram o próprio bloco; uma interrupção de energia pode deixá-lo parcial.
 
 ### Limites comuns dos arquivos
 

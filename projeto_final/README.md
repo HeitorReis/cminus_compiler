@@ -24,9 +24,23 @@ Na IDE Arduino abrir operating_system/io_module/preempt_os_io/preempt_os_io.ino 
 
 ## Arduino simplificado
 
-O sketch não calcula nem verifica CRC. O oitavo byte das mensagens SPI e os bytes6..7 de cada banco EEPROM ficam reservados, escritos como zero e ignorados nas verificações de integridade. O frame continua com8bytes e o cabeçalho EEPROM com8bytes; os dados mantêm suas posições. A FPGA deste pacote usa a mesma convenção. Volumes anteriores continuam legíveis, mas novas gravações não têm CRC válido para o firmware antigo. Sem CRC, alterações acidentais nos dados podem passar despercebidas.
+O sketch não calcula nem verifica CRC. O oitavo byte das mensagens SPI e os bytes4..7 do cabeçalho EEPROM ficam reservados, preenchidos com zero ao criar o novo formato e ignorados na montagem. Os antigos campos de sequência e CRC não possuem implementação. O frame continua com8bytes; a FPGA deste pacote usa a mesma convenção. Sem CRC, alterações acidentais nos dados podem passar despercebidas.
 
-Foram retirados os contadores de diagnóstico e a opção de desligar o eco. O eco de texto fica sempre ativo; desative o eco local do terminal. INPUT/OUTPUT com PID/token, prompts da shell, serviços de E/S, filas, confirmação de recebimento, limites de entrada e gravação em dois bancos EEPROM continuam funcionando. A conferência da gravação EEPROM também permanece.
+O armazenamento usa uma área fixa de456bytes: cabeçalho `A5 43 42 02` nos bytes0..3, quatro bytes reservados e sete blocos de64bytes nos bytes8..455. Os demais bytes da EEPROM não são usados. `mount()` apenas reconhece esse cabeçalho; não escolhe bancos nem compara números de gravação. Escritas alteram diretamente o bloco pedido, com um buffer de64bytes e conferência de cada byte gravado. Não há cópia anterior nem recuperação de escrita interrompida: uma queda de energia durante a escrita pode deixar dados parciais. A formatação só publica a validade do volume depois de concluída.
+
+Foram retirados os contadores de diagnóstico e a opção de desligar o eco. O eco de texto fica sempre ativo; desative o eco local do terminal. INPUT/OUTPUT com PID/token, prompts da shell, serviços de E/S, filas, confirmação de recebimento e limites de entrada continuam funcionando. O kernel mantém `fs_mount()` para validar os metadados dos arquivos. Nenhuma montagem formata automaticamente a EEPROM.
+
+### Conversão do armazenamento anterior
+
+O firmware reconhece apenas a versão2. Antes de trocar um firmware com bancos da versão1, leia e preserve um dump binário bruto de1024bytes da EEPROM do Uno com sua ferramenta de programação. Na raiz de `projeto_final`, converta uma cópia com:
+
+```text
+python -B tools/convert_eeprom.py eeprom_antes.bin eeprom_v2.bin
+```
+
+A ferramenta seleciona o banco válido mais recente e copia seus448bytes de dados para a área fixa. Usa a sequência antiga apenas nessa conversão; não calcula nem verifica CRC. Recusa bancos ambíguos, dumps de tamanho incorreto e qualquer arquivo de saída já existente. O original não é alterado. Os bytes fora da área fixa são preservados no dump, mas ficam sem uso pelo firmware novo.
+
+Depois, grave explicitamente o dump convertido na EEPROM pela ferramenta de programação e carregue o novo sketch. A conversão só cria um arquivo no PC; não acessa nem programa placas. Não use `format` para migrar: ele apaga os arquivos. Não volte ao firmware de dois bancos com o dump convertido; preserve o original para essa finalidade. O formato dos blocos visto pelo kernel e os comandos da shell permanecem iguais.
 
 O diagnóstico serial é simples, sem estatísticas:
 

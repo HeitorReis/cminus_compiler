@@ -4,9 +4,9 @@ int free_process(void) {
     int pid;
     pid = 1;
     while (pid < 11) {
-        if (pending[pid] == 0) {
-            if (state[pid] == 0) return pid;
-            if (state[pid] == 4) return pid;
+        if (pending[pid] == 0) { /* 0: nenhuma operação de entrada ou saída continua pendente. */
+            if (state[pid] == 0) return pid; /* 0: posição livre para criar um processo. */
+            if (state[pid] == 4) return pid; /* 4: processo terminado; sua posição pode ser reutilizada. */
         }
         pid = pid + 1;
     }
@@ -185,9 +185,9 @@ void service_users(void) {
     int pid;
     pid = 1;
     while (pid < 11) {
-        if (syscall[pid] == 2) {
-            if (state[pid] == 1) {
-                if (pending[pid] == 0) {
+        if (syscall[pid] == 2) { /* 2: chamada de saída cujo resultado deve ser entregue ao processo. */
+            if (state[pid] == 1) { /* 1: processo desbloqueado e pronto para retomar. */
+                if (pending[pid] == 0) { /* 0: a resposta da operação já chegou. */
                     processctx[(pid - 1) * 35] = result[pid];
                     syscall[pid] = 0; /* Nenhuma chamada de sistema continua pendente. */
                 }
@@ -237,7 +237,7 @@ void main(void) {
         while (scanned < 11) {
             pid = pid + 1;
             if (pid == 11) pid = 0;
-            if (state[pid] == 1) {
+            if (state[pid] == 1) { /* 1: somente processos prontos podem ser escolhidos pelo escalonador. */
                 if (pid == 0) {
                     current[0] = 0;
                     last[0] = 0;
